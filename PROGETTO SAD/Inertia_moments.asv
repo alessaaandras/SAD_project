@@ -1,0 +1,405 @@
+
+%% SAD-53 - MASS PROPERTIES AND INERTIA MATRIX
+% AEO-980 - Simplified spacecraft geometry
+%
+% Model:
+%   - Uniform regular hexagonal prism (bus)
+%   - Three identical thin rectangular solar panels
+%   - Telescope, CMGs and equipment included in bus mass
+%
+% Units: SI (kg, m, kg*m^2)
+%
+% Reference O:
+%   Origin at geometric centre of the hexagonal bus
+%   z along the spacecraft longitudinal axis
+%
+% Reference G:
+%   Origin at total spacecraft centre of mass
+%   Axes parallel to the axes of O
+%
+% Assumptions:
+%   - Rigid spacecraft
+%   - Uniform mass distribution in each component
+%   - Three panels in the xy plane
+%   - Direct attachment to three alternate bus faces
+%   - No separate brackets or support arms
+
+clear;
+clc;
+close all;
+
+
+%% =========================================================
+% 1 - MASSES [kg]
+% ==========================================================
+
+m_bus   = 905;       % Bus + telescope + CMGs + equipment
+m_panel = 25;        % Each solar panel
+
+N_panel = 3;
+
+M = m_bus + N_panel*m_panel;
+
+assert(abs(M - 980) < 1e-10, ...
+    'Total spacecraft mass is incorrect.');
+
+%% =========================================================
+% 2 - BUS GEOMETRY [m]
+% ==========================================================
+
+R_bus = 0.854;       % Hexagon circumradius
+h_bus = 1.85;        % Hexagonal prism height
+
+% Bus centre with respect to geometric origin O
+r_bus_O = [0; 0; 0];
+
+% Hexagon apothem: centre-to-flat-face distance
+apothem = R_bus*cos(pi/6);
+
+%% =========================================================
+% 3 - SOLAR PANEL GEOMETRY [m]
+% ==========================================================
+
+a_panel = 1.35;      % Radial dimension
+b_panel = 1.00;      % Tangential dimension
+
+z_panel = -0.20;     % Panel centres relative to O
+
+theta = deg2rad([0 120 240]);
+
+% Panels are attached directly to the flat bus faces:
+% inner edge = hexagonal bus apothem
+
+r_panel = apothem + a_panel/2;
+
+% Position of each panel centre relative to O
+r_panel_O = zeros(3,N_panel);
+
+for k = 1:N_panel
+
+    r_panel_O(:,k) = [ ...
+        r_panel*cos(theta(k));
+        r_panel*sin(theta(k));
+        z_panel ];
+
+end
+
+%% =========================================================
+% 4 - TOTAL CENTRE OF MASS
+% ==========================================================
+
+% Mass-weighted average of component positions
+
+rG = (m_bus*r_bus_O ...
+    + m_panel*sum(r_panel_O,2))/M;
+
+% Centre of mass numerical check:
+% first mass moment about G must vanish
+
+first_mass_moment = m_bus*(r_bus_O-rG) ...
+    + m_panel*sum( ...
+      r_panel_O-repmat(rG,1,N_panel),2);
+
+assert(norm(first_mass_moment) < 1e-9, ...
+    'Centre of mass verification failed.');
+
+%% =========================================================
+% 5 - BUS INERTIA ABOUT ITS OWN CENTRE
+% ==========================================================
+
+% Uniform regular hexagonal prism.
+%
+% Polar inertia about the longitudinal axis:
+% Jzz = (5/12)*m*R^2
+%
+% Transverse moments:
+% Jxx = Jyy = m*h^2/12 + Jzz/2
+
+Jzz_bus_C = (5/12)*m_bus*R_bus^2;
+
+Jxx_bus_C = m_bus*h_bus^2/12 ...
+    + Jzz_bus_C/2;
+
+Jyy_bus_C = Jxx_bus_C;
+
+J_bus_C = diag([ ...
+    Jxx_bus_C, ...
+    Jyy_bus_C, ...
+    Jzz_bus_C ]);
+
+%% =========================================================
+% 6 - BUS INERTIA ABOUT SPACECRAFT COM G
+% ==========================================================
+
+% Parallel axis theorem (Huygens-Steiner)
+
+d_bus = r_bus_O-rG;
+
+J_bus_G = J_bus_C + m_bus*( ...
+    (d_bus.'*d_bus)*eye(3) ...
+    - d_bus*d_bus.' );
+
+%% =========================================================
+% 7 - SINGLE PANEL: LOCAL INERTIA MATRIX
+% ==========================================================
+
+% Local panel axes:
+% u -> radial direction, length a_panel
+% v -> tangential direction, width b_panel
+% w -> normal to the panel, parallel to z
+%
+% Each panel is a thin uniform rectangular plate.
+
+Juu = m_panel*b_panel^2/12;
+
+Jvv = m_panel*a_panel^2/12;
+
+Jww = m_panel*(a_panel^2+b_panel^2)/12;
+
+J_panel_C = diag([Juu,Jvv,Jww]);
+
+%% =========================================================
+% 8 - INERTIA OF THE THREE PANELS ABOUT G
+% ==========================================================
+
+J_panels_G = zeros(3,3);
+
+% Store individual panel contributions for inspection
+J_panel_each_G = zeros(3,3,N_panel);
+
+for k = 1:N_panel
+
+    angle = theta(k);
+
+    % Local panel axes -> common spacecraft axes
+    Rz = [ cos(angle), -sin(angle), 0;
+           sin(angle),  cos(angle), 0;
+           0,           0,          1 ];
+
+    % Rotate local inertia into common axes
+    J_panel_rot = Rz*J_panel_C*Rz.';
+
+    % Position of panel COM relative to spacecraft COM
+    d = r_panel_O(:,k)-rG;
+
+    % Parallel axis theorem
+    J_panel_each_G(:,:,k) = J_panel_rot ...
+        + m_panel*((d.'*d)*eye(3)-d*d.');
+
+    % Add current panel
+    J_panels_G = J_panels_G ...
+        + J_panel_each_G(:,:,k);
+
+end
+
+%% =========================================================
+% 9 - TOTAL SPACECRAFT INERTIA MATRIX
+% ==========================================================
+
+J_G = J_bus_G + J_panels_G;
+
+%% =========================================================
+% 10 - INDEPENDENT ANALYTICAL VERIFICATION
+% ==========================================================
+
+% Due to 120-degree symmetry:
+% Jxx = Jyy, and off-diagonal elements vanish.
+%
+% This independent calculation is used to check
+% the matrix rotation and Steiner implementation.
+
+zG = rG(3);
+
+Jxx_check = Jxx_bus_C ...
+    + m_bus*zG^2 ...
+    + (3/2)*(Juu+Jvv) ...
+    + (3/2)*m_panel*r_panel^2 ...
+    + N_panel*m_panel*(z_panel-zG)^2;
+
+Jzz_check = Jzz_bus_C ...
+    + N_panel*(Jww+m_panel*r_panel^2);
+
+J_check = diag([Jxx_check,Jxx_check,Jzz_check]);
+
+assert(norm(J_G-J_check,'fro') < 1e-8, ...
+    'Independent analytical inertia check failed.');
+
+%% =========================================================
+% 11 - PHYSICAL VALIDATION
+% ==========================================================
+
+% Symmetric inertia tensor
+assert(norm(J_G-J_G.','fro') < 1e-9, ...
+    'Inertia matrix is not symmetric.');
+
+% Positive principal moments
+principal_moments = eig(J_G);
+
+assert(all(principal_moments > 0), ...
+    'Inertia matrix is not positive definite.');
+
+% Products of inertia vanish by model symmetry
+J_offdiag = J_G-diag(diag(J_G));
+
+assert(norm(J_offdiag,'fro') < 1e-9, ...
+    'Unexpected non-zero products of inertia.');
+
+% Triangle inequalities for principal moments
+I = sort(principal_moments);
+
+assert(I(1)+I(2) >= I(3)-1e-9, ...
+    'Inertia triangle inequality violated.');
+
+%% =========================================================
+% 12 - PRINT RESULTS
+% ==========================================================
+
+fprintf('\n========================================\n');
+fprintf('SAD-53 - MASS AND INERTIA PROPERTIES\n');
+fprintf('========================================\n');
+
+fprintf('Total mass: %.6f kg\n',M);
+
+fprintf('Hexagon apothem: %.8f m\n',apothem);
+fprintf('Panel radial centre: %.8f m\n',r_panel);
+
+fprintf('\nCentre of mass relative to O [m]:\n');
+disp(rG);
+
+fprintf('Bus inertia about bus centre [kg*m^2]:\n');
+disp(J_bus_C);
+
+fprintf('Bus inertia about G [kg*m^2]:\n');
+disp(J_bus_G);
+
+fprintf('Single panel local inertia [kg*m^2]:\n');
+disp(J_panel_C);
+
+for k = 1:N_panel
+    fprintf('Panel %d inertia about G [kg*m^2]:\n',k);
+    disp(J_panel_each_G(:,:,k));
+end
+
+fprintf('Total solar-panel inertia about G:\n');
+disp(J_panels_G);
+
+fprintf('TOTAL SPACECRAFT INERTIA ABOUT G:\n');
+disp(J_G);
+
+fprintf('Independent analytical inertia result:\n');
+disp(J_check);
+
+fprintf('Principal inertia moments [kg*m^2]:\n');
+disp(principal_moments);
+
+fprintf('All physical checks PASSED.\n');
+
+%% =========================================================
+% 13 - GEOMETRY VISUALIZATION
+% ==========================================================
+
+figure('Color','w','Name','SAD-53 Geometry');
+hold on;
+grid on;
+axis equal;
+
+% Hexagonal bus vertices.
+% 30-degree offset ensures face normals at:
+% 0, 60, 120, 180, 240, 300 degrees.
+
+phi = deg2rad(30 + (0:5)*60);
+
+xb = R_bus*cos(phi);
+yb = R_bus*sin(phi);
+
+z_bottom = -h_bus/2;
+z_top    =  h_bus/2;
+
+% Draw the six lateral faces of the bus
+
+for k = 1:6
+
+    j = mod(k,6)+1;
+
+    patch( ...
+        [xb(k) xb(j) xb(j) xb(k)], ...
+        [yb(k) yb(j) yb(j) yb(k)], ...
+        [z_bottom z_bottom z_top z_top], ...
+        [0.60 0.65 0.72], ...
+        'FaceAlpha',0.28, ...
+        'EdgeColor',[0.35 0.40 0.48]);
+
+end
+
+% Upper and lower hexagonal bases
+
+patch(xb,yb,z_top*ones(1,6), ...
+    [0.60 0.65 0.72], ...
+    'FaceAlpha',0.18);
+
+patch(xb,yb,z_bottom*ones(1,6), ...
+    [0.60 0.65 0.72], ...
+    'FaceAlpha',0.18);
+
+% Panel corners expressed in local coordinates
+
+panel_corners_local = [ ...
+   -a_panel/2,  a_panel/2,  a_panel/2, -a_panel/2;
+   -b_panel/2, -b_panel/2,  b_panel/2,  b_panel/2;
+    0,          0,          0,          0 ];
+
+% Draw the solar panels
+
+for k = 1:N_panel
+
+    angle = theta(k);
+
+    Rz = [ cos(angle), -sin(angle), 0;
+           sin(angle),  cos(angle), 0;
+           0,           0,          1 ];
+
+    panel_corners = ...
+        Rz*panel_corners_local ...
+        + repmat(r_panel_O(:,k),1,4);
+
+    patch( ...
+        panel_corners(1,:), ...
+        panel_corners(2,:), ...
+        panel_corners(3,:), ...
+        [0.08 0.38 0.76], ...
+        'FaceAlpha',0.80, ...
+        'EdgeColor',[0.03 0.18 0.38], ...
+        'LineWidth',1.3);
+
+    scatter3( ...
+        r_panel_O(1,k), ...
+        r_panel_O(2,k), ...
+        r_panel_O(3,k), ...
+        30,'b','filled');
+
+end
+
+% Geometric centre of bus
+scatter3(0,0,0,65,'k','filled');
+
+% Spacecraft centre of mass
+scatter3(rG(1),rG(2),rG(3), ...
+    100,[0.95 0.45 0.05],'filled');
+
+% Optical boresight +z
+quiver3( ...
+    rG(1),rG(2),rG(3), ...
+    0,0,1.25, ...
+    'Color',[0.10 0.62 0.33], ...
+    'LineWidth',2);
+
+xlabel('x [m]');
+ylabel('y [m]');
+zlabel('z [m]');
+
+title('SAD-53: Hexagonal bus + three solar panels');
+
+view(35,25);
+
+hold off;
+
