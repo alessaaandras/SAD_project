@@ -1,113 +1,108 @@
 
 %% SAD-53 | ORBIT
-clear; clc; close all;
+clear; 
+clc;
+close all;
+
+addpath("functions\")
+
+% Ode options
+options = odeset('RelTol',1e-12,'AbsTol',1e-12);
 
 %% 1. Constants and orbital parameters
-
 mu = 398600.4418;       % Earth gravitational parameter [km^3/s^2]
 RE = 6378.137;          % Earth equatorial radius [km]
 J2 = 1.08263e-3;
 
-t0 = datetime(2027,3,20,20,25,0,'TimeZone','UTC');
+t0 = datetime(2027,3,20,20,25,0,'TimeZone','UTC'); % March Equinox -> for alphaSun0 = 0
 
 h = 694;                % Nominal altitude [km]
 a = RE + h;             % Semimajor axis [km]
 e = 0;                  % Initial eccentricity
 
-LTDN = 10.5;            % Local time of descending node [h]
-alphaSun0 = 0;          % Sun RA at equinox (approx.) [deg]
-u0 = pi;                % Initial argument of latitude [rad]
-
-J_B = diag([482.2501923, 482.2501923, 442.7324849]);
-
-
-%% Attitude dynamics parameters
-
-Jinv_B = inv(J_B);
-
-omega0_B = [0;0;0];   % Initial angular velocity [rad/s]
-A0 = eye(3);           % Initial attitude DCM
-
-
-% Initial RAAN from apparent solar-time geometry
-RAAN_deg = mod(alphaSun0 + 15*(LTDN-12) - 180,360);
-RAAN = deg2rad(RAAN_deg);
-
 n = sqrt(mu/a^3);       % Mean motion [rad/s]
 T = 2*pi/n;             % Keplerian period [s]
 vc = sqrt(mu/a);        % Circular velocity [km/s]
 
+LTDN      = 10.5;       % Local time of descending node [h]
+alphaSun0 = 0;          % Sun RA at equinox (approx.) [deg]
+u0        = pi;         % Initial argument of latitude [rad] - descending node
+
+% Inertia Matrix
+J_B    = inertiaMomentsMatrix;
+Jinv_B = inv(J_B);
+I = J_B;
+
+%% Attitude dynamics parameters
+% Initial Conditions
+omega0_B = [0;0;0];    % Initial angular velocity [rad/s]
+% w0 = [1, 0.2, 0.4];
+w0 = omega0_B;
+A0       = eye(3);     % Initial attitude DCM (body reference = ECI reference for t0)
+
+% Initial RAAN from apparent solar-time geometry (imposing LTDN = 10.5)
+RAAN_deg = mod(alphaSun0 + 15 * (LTDN - 12) - 180, 360); % [deg]
+RAAN     = deg2rad(RAAN_deg);                            % [rad]
+
 % Parameters for Simulink Sun Geometry
-omegaSun = 2*pi/(365.2422*86400);
-epsilon = deg2rad(23.4393);
+secondsPerDay     = 86400;     % Seconds in one day [s/day]
+tropicalYearDays = 365.2422;   % Mean tropical year (equinox to equinox) [days]
 
-options = odeset('RelTol',1e-12,'AbsTol',1e-12);
-
+omegaSun = 2 * pi / (tropicalYearDays * secondsPerDay);  % [rad/s] - Angular velocity of Earth wrt Sun
+epsilon  = deg2rad(23.4393);                             % Earth's axis inclination
 
 %% 2. Sun-synchronous orbit design
-
-rateSSO = 360/365.2422;                 % Required RAAN rate [deg/day]
-rateSSO_rad = deg2rad(rateSSO)/86400;  % [rad/s]
+rateSSO     = 360 / 365.2422;           % Required RAAN rate: 360 deg per tropical year [deg/day]
+rateSSO_rad = deg2rad(rateSSO) / secondsPerDay; % [rad/s]
 
 % Analytical inclination: first-order secular J2 model
-iTheory = acosd(-rateSSO_rad / ...
-    (1.5*J2*n*(RE/a)^2));
+iTheory = acosd(- rateSSO_rad / (1.5 * J2 * n * (RE / a) ^ 2));
 
 % Numerical inclination: J2 propagation
-rateFunction = @(iDeg) nodalRateJ2( ...
-    iDeg,RAAN,u0,a,vc,mu,RE,J2,options);
+rateFunction = @(iDeg) nodalRateJ2(iDeg, RAAN, u0, a, vc, mu, RE, J2, options);
 
-iDeg = fzero(@(iDeg) rateFunction(iDeg)-rateSSO, ...
-    [98.0 98.2]);
+iDeg = fzero(@(iDeg) rateFunction(iDeg)-rateSSO, [98.0 98.2]);
 
 i = deg2rad(iDeg);
 
-
 %% 3. Initial orbital state
-
-[r0,v0] = circularStateECI(a,vc,i,RAAN,u0);
+[r0,v0] = circularStateECI(a, vc, i, RAAN, u0);
 
 y0 = [r0;v0];
 
-
 %% 4. Orbit propagation - one period
-
 nOrbits = 1;
-tEnd = nOrbits*T;
+tEnd    = nOrbits * T;
 
-tspan = linspace(0,tEnd,1200*nOrbits+1);
+tspan = linspace(0, tEnd, 1200 * nOrbits + 1);
 
-[tOrbit,YOrbit] = ode113( ...
-    @(t,y) twoBodyJ2(t,y,mu,RE,J2), ...
-    tspan,y0,options);
+[tOrbit, YOrbit] = ode113(@(t,y) twoBodyJ2(t, y, mu, RE, J2), ...
+    tspan, y0, options);
 
 rN = YOrbit(:,1:3);
 vN = YOrbit(:,4:6);
 
 % Signals for Simulink
-rN_ts = timeseries(rN,tOrbit);
-vN_ts = timeseries(vN,tOrbit);
-
+rN_ts = timeseries(rN, tOrbit);
+vN_ts = timeseries(vN, tOrbit);
 
 %% 5. SSO validation - 30 days
+tspanCheck = linspace(0, 30 * secondsPerDay, 5000);
 
-tspanCheck = linspace(0,30*86400,5000);
+[tCheck, YCheck] = ode113(@(t,y) twoBodyJ2(t,y,mu,RE,J2), ...
+    tspanCheck, y0, options);
 
-[tCheck,YCheck] = ode113( ...
-    @(t,y) twoBodyJ2(t,y,mu,RE,J2), ...
-    tspanCheck,y0,options);
+hCheck = cross(YCheck(:, 1:3), YCheck(:, 4:6), 2);
 
-hCheck = cross(YCheck(:,1:3),YCheck(:,4:6),2);
+RAAN_Check = rad2deg(unwrap(atan2(hCheck(:,1), - hCheck(:,2))));
 
-RAAN_Check = rad2deg(unwrap(atan2( ...
-    hCheck(:,1),-hCheck(:,2))));
-
-timeDays = tCheck/86400;
-p = polyfit(timeDays,RAAN_Check,1);
+timeDays = tCheck / secondsPerDay;
+p = polyfit(timeDays, RAAN_Check, 1);
 
 rateNum = p(1);
 
-fprintf('\n--- SAD-53 ORBIT ---\n');
+% Printing results
+fprintf('\n--- ORBIT ---\n');
 fprintf('Altitude: %.1f km\n',h);
 fprintf('RAAN: %.3f deg\n',RAAN_deg);
 fprintf('Analytical inclination: %.6f deg\n',iTheory);
@@ -123,7 +118,7 @@ fprintf('Difference: %.3e deg/day\n',rateNum-rateSSO);
 %% 6. Visualization
 
 % Orbit in ECI
-figure('Color','w');
+figure('Name', 'Orbit');
 hold on;
 
 [Xe,Ye,Ze] = sphere(180);
@@ -131,115 +126,144 @@ hold on;
 if isfile('earth_texture.png')
     earth_img = imread('earth_texture.png');
 
-    surf(RE*Xe,RE*Ye,RE*Ze,earth_img, ...
+    surf(RE*Xe, RE*Ye, RE*Ze, earth_img, ...
         'FaceColor','texturemap','EdgeColor','none');
 else
     surf(RE*Xe,RE*Ye,RE*Ze, ...
         'FaceColor',[0.2 0.5 0.9],'EdgeColor','none');
 end
 
-plot3(rN(:,1),rN(:,2),rN(:,3), ...
-    'r','LineWidth',1.8);
-
-plot3(r0(1),r0(2),r0(3), ...
-    'ro','MarkerFaceColor','r','MarkerSize',7);
-
+plot3(rN(:,1), rN(:,2), rN(:,3), 'r', 'LineWidth', 1.8);
+plot3(r0(1), r0(2), r0(3), 'ro', 'MarkerFaceColor', 'r', 'MarkerSize', 7);
 axis equal;
 grid on;
 view(3);
-
-xlabel('X ECI [km]');
-ylabel('Y ECI [km]');
-zlabel('Z ECI [km]');
-title('SAD-53 | Orbit with J2');
-
+xlabel('$X_{ECI}$ [km]', 'Interpreter','latex');
+ylabel('$Y_{ECI}$ [km]', 'Interpreter','latex');
+zlabel('$Z_{ECI}$ [km]', 'Interpreter','latex');
+title('Orbit with J2', 'Interpreter','latex');
 lighting gouraud;
-camlight('headlight');
+% camlight('headlight');
 rotate3d on;
 
 
 % RAAN evolution
-figure('Color','w');
+figure('Name', 'SSO VALIDATION');
 hold on;
-
 plot(timeDays,RAAN_Check,'LineWidth',1.2);
-plot(timeDays,polyval(p,timeDays), ...
-    '--','LineWidth',1.5);
-
+plot(timeDays,polyval(p,timeDays), '--','LineWidth',1.5);
 grid on;
-xlabel('Time [days]');
-ylabel('RAAN [deg]');
-title('SAD-53 | SSO Validation');
+xlabel('Time [days]', 'Interpreter', 'latex');
+ylabel('RAAN [deg]', 'Interpreter', 'latex');
+title('SSO Validation', 'Interpreter', 'latex');
+legend('Numerical RAAN','Secular trend', 'Location','best', 'Interpreter', 'latex');
 
-legend('Numerical RAAN','Secular trend', ...
-    'Location','best');
+%% SIMULINK MODEL (GOVERNING EQUATION + DYNAMICS + DISTURBANCE)
+% SRP
+% Exagonal Bus dimensions
+R = 0.854;       % [m] - Radius
+h = 1.85;        % [m] - Height 
 
+a = rad2deg(60);
+N_body1 = [1 0 0];
+N_body2 = [cos(a) sin(a) 0];
+N_body3 = [-cos(a) sin(a) 0];
+N_body4 = [-1 0 0];
+N_body5 = [-cos(a) -sin(a) 0];
+N_body6 = [cos(a) -sin(a) 0];
+N_body7 = [0 0 1];
+N_body8 = [0 0 -1];
 
-%% Local functions
-
-function [r0,v0] = circularStateECI(a,vc,i,RAAN,u0)
-
-    rOrb = a*[cos(u0);sin(u0);0];
-    vOrb = vc*[-sin(u0);cos(u0);0];
-
-    R3 = [cos(RAAN) -sin(RAAN) 0;
-          sin(RAAN)  cos(RAAN) 0;
-          0          0         1];
-
-    R1 = [1 0       0;
-          0 cos(i) -sin(i);
-          0 sin(i)  cos(i)];
-
-    Q = R3*R1;
-
-    r0 = Q*rOrb;
-    v0 = Q*vOrb;
-
-end
-
-
-function dy = twoBodyJ2(~,y,mu,RE,J2)
-
-    r = y(1:3);
-    v = y(4:6);
-
-    rnorm = norm(r);
-
-    a2B = -mu/rnorm^3*r;
-
-    factor = 1.5*J2*mu*RE^2/rnorm^5;
-    z2_r2 = (r(3)/rnorm)^2;
-
-    aJ2 = factor*[
-        r(1)*(5*z2_r2-1);
-        r(2)*(5*z2_r2-1);
-        r(3)*(5*z2_r2-3)
-    ];
-
-    dy = [v;a2B+aJ2];
-
-end
+A_body1 = R*h;
+A_body2 = R*h;
+A_body3 = R*h;
+A_body4 = R*h;
+A_body5 = R*h;
+A_body6 = R*h;
+A_body7 =  3*sqrt(3)/2 * R^2;
+A_body8 =  3*sqrt(3)/2 * R^2;
 
 
-function rate = nodalRateJ2(iDeg,RAAN,u0,a,vc,mu,RE,J2,options)
+rho_s_body   = 0.5;  % Specular reflection
+rho_d_body   = 0.1;  % Diffuse reflection
 
-    [r0,v0] = circularStateECI( ...
-        a,vc,deg2rad(iDeg),RAAN,u0);
+rho_s_panel  = 0.1;
+rho_d_panel  = 0.1;
 
-    y0 = [r0;v0];
-    tspan = linspace(0,10*86400,1500);
+% Initial assumption: CM centred in [0 0 0] ( = geometric centre)
+rCM_B = [0 0 0]';
 
-    [t,Y] = ode113( ...
-        @(t,y) twoBodyJ2(t,y,mu,RE,J2), ...
-        tspan,y0,options);
+% Distance from geometric centre
+rF_body1 = R * cos(a/2) * N_body1;
+rF_body2 = R * cos(a/2) * N_body2;
+rF_body3 = R * cos(a/2) * N_body3;
+rF_body4 = R * cos(a/2) * N_body4;
+rF_body5 = R * cos(a/2) * N_body5;
+rF_body6 = R * cos(a/2) * N_body6;
+rF_body7 = h/2 * N_body7;
+rF_body8 = h/2 * N_body8;
 
-    h = cross(Y(:,1:3),Y(:,4:6),2);
+Fe = 1358;     % [W / m ^ 2]
+c = 299792458; % [m/s]
+P_srp = Fe / c;    % [N/m^2]
 
-    RAAN = rad2deg(unwrap(atan2( ...
-        h(:,1),-h(:,2))));
+% Solar panels (3 panels x 2 faces = 6 faces)
+a_pan = 1.35;     % [m] panel size along the radial direction
+b_pan = 1.00;     % [m] panel size along the tangential direction
+z_pan = -0.20;    % [m] height of the panel plane from the geometric centre of the bus
 
-    p = polyfit(t/86400,RAAN,1);
+% Radial distance of the panel centre from the bus axis:
+% hexagon apothem (panel root on a lateral face) + half of the panel length
+apothem = R*cosd(30);              % 0.7396 m
+r_pan   = apothem + a_pan/2;       % 1.4146 m
 
-    rate = p(1);
+% Panels are attached to lateral faces 1, 3 and 5
+phi_pan = deg2rad([0 120 240]);    % [rad]
 
-end
+% Normals: panels lie in the x_B-y_B plane, so each face points along +z_B or -z_B
+N_panel1 = [0;0; 1];  
+N_panel2 = [0;0;-1];   % panel 1 (phi = 0 deg): upper / lower face
+N_panel3 = [0;0; 1];  
+N_panel4 = [0;0;-1];   % panel 2 (phi = 120 deg)
+N_panel5 = [0;0; 1];  
+N_panel6 = [0;0;-1];   % panel 3 (phi = 240 deg)
+
+% Area of each face
+A_panel1 = a_pan*b_pan;                      
+A_panel2 = A_panel1;  
+A_panel3 = A_panel1;
+A_panel4 = A_panel1;  
+A_panel5 = A_panel1;  
+A_panel6 = A_panel1;
+
+% Face centres from the geometric centre (both faces of a panel share the
+% same centre because the panel thickness is neglected)
+rF_panel1 = [r_pan*cos(phi_pan(1)); r_pan*sin(phi_pan(1)); z_pan];  % [ 1.4146;  0.0000; -0.20]
+rF_panel2 = rF_panel1;
+rF_panel3 = [r_pan*cos(phi_pan(2)); r_pan*sin(phi_pan(2)); z_pan];  % [-0.7073;  1.2251; -0.20]
+rF_panel4 = rF_panel3;
+rF_panel5 = [r_pan*cos(phi_pan(3)); r_pan*sin(phi_pan(3)); z_pan];  % [-0.7073; -1.2251; -0.20]
+rF_panel6 = rF_panel5;
+
+% Run Simulink
+tf = 1000;
+dt = 0.1;
+
+sim_options.SolverType = 'Fixed-step';   % Set the solver type to Fixed-step
+sim_options.Solver     = 'ode4';         % Select ode4 as solver
+sim_options.FixedStep  = 'dt';           % Select a time step of 0.1 s
+sim_options.StartTime  = '0';            % Start from 0 seconds [default]
+sim_options.StopTime   = 'tf';           % End the simulation at t=100s
+
+res = sim('ProjectSimulink_v1.slx', sim_options);
+
+w = res.w;
+t = res.t;
+A = res.A;
+
+figure('Name','DCM kinematics simulation results (Omega)');
+plot(t, w, 'LineWidth', 1.5);
+grid on; 
+legend(["$\omega_{x}$", "$\omega_{y}$", "$\omega_{z}$"], 'Interpreter', 'latex');
+xlabel('t [s]', 'Interpreter','latex');
+ylabel('$\omega$ [rad/s]', 'Interpreter', 'latex');

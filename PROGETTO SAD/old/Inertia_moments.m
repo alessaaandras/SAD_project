@@ -3,24 +3,22 @@ clear; clc;
 
 %% 1. Dati del satellite
 
-% Masse [kg]
-mb = 905;          % Bus + telescopio + CMG
-mp = 25;           % Singolo pannello
-M = mb + 3*mp;
+% Masse
+mb = 905;          % [kg] - Mass Bus + telescope + CMG
+mp = 25;           % [kg] - Mass for a single Pannel
+M  = mb + 3 * mp;
 
-% Bus esagonale [m]
-R = 0.854;         % Raggio circoscritto
-h = 1.85;          % Altezza
+% Exagonal Bus dimensions
+R = 0.854;         % [m] - Radius
+h = 1.85;          % [m] - Height 
 
-% Pannelli solari [m]
-a = 1.35;          % Lunghezza radiale
-b = 1.00;          % Larghezza
-zp = -0.20;        % Quota rispetto al centro del bus
+% Solar Pannels Dimensions
+a  = 1.35;              % [m] - Length
+b  = 1.00;              % [m] - Width
+zp = -0.20;             % [m] - Distance from bus centre
+rp = R * cos(pi / 6) + a/2; % [m] - Radial Distance from pannel centre
 
-% Distanza radiale del centro dei pannelli
-rp = R*cos(pi/6) + a/2;
-
-%% 2. Centro di massa del satellite
+%% 2. Mass centre of the satellite
 
 zG = (3*mp*zp)/M;
 
