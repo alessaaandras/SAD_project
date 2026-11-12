@@ -36,8 +36,8 @@ I = J_B;
 %% Attitude dynamics parameters
 % Initial Conditions
 omega0_B = [0;0;0];    % Initial angular velocity [rad/s]
-% w0 = [1, 0.2, 0.4];
-w0 = omega0_B;
+w0 = [1, 0.2, 0.4];
+%w0 = omega0_B;
 A0       = eye(3);     % Initial attitude DCM (body reference = ECI reference for t0)
 
 % Initial RAAN from apparent solar-time geometry (imposing LTDN = 10.5)
