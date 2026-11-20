@@ -162,9 +162,9 @@ legend('Numerical RAAN','Secular trend', 'Location','best', 'Interpreter', 'late
 % SRP
 % Exagonal Bus dimensions
 R = 0.854;       % [m] - Radius
-h = 1.85;        % [m] - Height 
+h_bus = 1.85;        % [m] - Height 
 
-a = rad2deg(60);
+a = deg2rad(60);
 N_body1 = [1 0 0];
 N_body2 = [cos(a) sin(a) 0];
 N_body3 = [-cos(a) sin(a) 0];
