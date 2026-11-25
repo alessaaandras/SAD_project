@@ -1,10 +1,18 @@
 # SAD-53 — Spacecraft Attitude Dynamics & Control
 
 **Politecnico di Milano · Gruppo 53 · Documento operativo e passaggio di consegne**  
-**Aggiornato all'8 novembre 2026** · Stato: sviluppo e validazione del modello *Dynamics–Kinematics–Environment*
+**Revisione 2.0 — 23 novembre 2026** · Stato: *Orbit–Dynamics–Kinematics–Environment* come baseline precedente + **Sun Sensor ideali, cinque unità, verificati in test isolato**. **Non ancora integrati nel modello ADCS completo**
 
 > **Scopo di questo README**  
-> Permettere a tutti e quattro i membri del gruppo di capire la baseline del satellite, riprodurre i test già eseguiti e proseguire il lavoro sulle perturbazioni ambientali senza ricostruire le scelte precedenti. **Un blocco presente in Simulink non è automaticamente un blocco validato.** Le sezioni seguenti distinguono ciò che funziona, ciò che è stato verificato e ciò che resta da completare.
+> Fonte operativa di continuità per SAD-53, da usare all'avvio delle nuove conversazioni. Integra il documento originale dell'8/11, preservando la baseline orbitale e dinamica e registrando l'avanzamento sui sensori fino al **test dei cinque Sun Sensor del 23/11**. **Un blocco presente in Simulink non è automaticamente un blocco validato.** I file `.m` e `.slx` locali aggiornati, come pure i commit GitHub dei colleghi, **non sono stati aperti direttamente** per questa revisione: i risultati più recenti dei sensori derivano da codice mostrato, output e screenshot forniti in chat.
+
+## Stato rapido — checkpoint del 23/11/2026
+
+**Missione corrente:** dimostratore ADCS **Sun-pointing** (`+z_B` verso il Sole); `P95(theta_sun) <= 0.5°` **proposto, non ancora dimostrato**. Sensori scelti: **5× AQUILA-H02**, **1× ARIETIS-NS**, **1× PEGASUS-30K**; **niente Star Tracker**. La selezione dei **due** momenti perturbativi dominanti e il modello CMG/controllo restano aperti.
+
+**Checkpoint verificato dall'utente:** modello isolato `SAD53_SunSensor_Ideal_Test` con cinque sottosistemi, `SAD53_Sensors_Init.m` in workspace, `Sun_N=[0;0;1]`, `A_BN=eye(3)` => **visibilità `[0,0,0,1,0]`**. Test su SS1 a 0°, 20° (misura valida) e 80° (fuori FOV) superati. **Eclissi non ancora collegata ai sensori**, rumore e campionamento non ancora implementati.
+
+**Ripartenza:** andare alla **§15**, introdurre `sunVisible` nella logica AND di validità e nei due Switch di ciascun sensore, testare luce/eclissi e solo poi campionamento ed errori secondo il Lab 8. **Prima dell'integrazione con il Simulink del gruppo**, controllare le versioni GitHub modificate dai colleghi: non ispezionate in questa revisione.
 
 ## Indice
 
@@ -18,6 +26,12 @@
 8. [Criteri per scegliere le perturbazioni dominanti](#8-criteri-per-scegliere-le-perturbazioni-dominanti)
 9. [Organizzazione GitHub e decisioni aperte](#9-organizzazione-github-e-decisioni-aperte)
 10. [Riferimenti](#10-riferimenti)
+11. [Sensori — architettura e hardware selezionati](#11-sensori--architettura-e-hardware-selezionati)
+12. [Implementazione MATLAB/Simulink dei cinque Sun Sensor](#12-implementazione-matlabsimulink-dei-cinque-sun-sensor)
+13. [Test dei Sun Sensor, risultati e limiti di validità](#13-test-dei-sun-sensor-risultati-e-limiti-di-validità)
+14. [Attitude determination, integrazione e problemi aperti](#14-attitude-determination-integrazione-e-problemi-aperti)
+15. [Punto esatto di ripartenza — nuova conversazione](#15-punto-esatto-di-ripartenza--nuova-conversazione)
+16. [Cronologia delle decisioni e registro delle fonti](#16-cronologia-delle-decisioni-e-registro-delle-fonti)
 
 ---
 
@@ -34,7 +48,7 @@ Le specifiche del corso richiedono:
 - Confronto tra prestazioni controllate e non controllate, almeno un parametro di prestazione e analisi statistica.
 - Simulazione di **almeno un'orbita completa**.
 
-**Missione operativa adottata nel lavoro più recente:** dimostratore ADCS con orientamento dell'asse **`+z_B` verso il Sole**. Il riferimento completo di assetto su tre assi, compresa la rotazione attorno alla direzione solare, deve ancora essere specificato. Il documento interno *Specifiche_Missione_Satellite_SAD_Gruppo53.pdf* (baseline v1.0, 3/11/2026) descriveva invece una missione prevalentemente di imaging/nadir: **quel testo non va usato per sovrascrivere automaticamente le successive scelte di geometria, inerzia o puntamento**. L'allineamento definitivo della missione andrà concordato dal gruppo.
+**Missione operativa corrente (scelta di lavoro del gruppo):** dimostratore ADCS con asse **`+z_B` rivolto al Sole** durante il puntamento stabilizzato. **Requisito progettuale proposto, ancora da dimostrare:** percentile 95 dell'errore di Sun-pointing ≤ **0.5°**, valutato **in luce, dopo il transitorio d'acquisizione**. L'errore solare misura l'allineamento di un asse; la **stabilizzazione su tre assi**, richiesta dal corso, necessita anche di un riferimento completo di rollio attorno al Sole, ancora **da formalizzare**. Il documento interno *Specifiche_Missione_Satellite_SAD_Gruppo53.pdf* (baseline v1.0, 3/11/2026) descriveva invece una missione imaging/nadir con Star Tracker: è **obsoleto per missione e sensori** e va mantenuto soltanto come storico. Il gruppo deve ratificare la specifica aggiornata prima del report finale.
 
 **Scadenze:** prima verifica di Dynamics–Kinematics–Environment indicata dal gruppo per il **10 novembre 2026**; consegna ufficiale del progetto (report PDF e modelli Simulink in ZIP) il **7 gennaio 2027**, secondo *00 - Instructions for projects.pdf*.
 
@@ -108,9 +122,12 @@ La RAAN iniziale di `157.5°` deriva da una geometria semplificata di **ora sola
 | Atmospheric Drag | **In sviluppo da altro membro** | Verificare file, ipotesi, unità e momenti prodotti |
 | Magnetic Torque | **Realizzato separatamente da altro membro** | Non ancora verificato né integrato nel modello comune |
 | Selezione delle due perturbazioni | **Aperta** | Confronto quantitativo GG / SRP / drag / magnetico |
-| Sensori, determinazione, CMG e controllo | **Fasi successive** | Non sono parte del modello accoppiato già validato |
+| **Sun Sensor ideali (5 AQUILA-H02)** | **Sviluppati in modello Simulink isolato e verificati su casi di prova** (23/11) | FOV, angoli locali e validità; test integrato visibilità `[0,0,0,1,0]`. **Mancano eclissi, rumore e campionamento**; vedere §§11–13 |
+| Gyro e magnetometro | **Hardware di riferimento selezionato, nessun sottosistema implementato/confermato** | ARIETIS-NS e PEGASUS-30K, da tradurre in modelli ideali/reali |
+| Attitude determination | **TRIAD scelto come prima implementazione, non codificato** | Proposta di propagazione gyro e stima del bias da valutare dopo TRIAD |
+| CMG e controllo | **Da sviluppare** | Attuatori CMG assegnati; architettura di dettaglio e controllori non verificati |
 
-> **Non dichiarare completata la SRP solo perché il sottosistema `SRP_Torque` compare nel file.** Il vecchio Lab 7 descriveva **6 facce del corpo + 4 facce di pannelli**, con geometria e inerzia differenti. SAD-53 richiede un adeguamento esplicito.
+> **Stato dei rami paralleli:** il modello **isolato** dei Sun Sensor ora esiste come architettura mostrata in chat; ciò **non** convalida né integra automaticamente la SRP, il drag, il momento magnetico o la versione del modello condiviso aggiornata dalla collega. Il vecchio Lab 7 descriveva **6 facce del corpo + 4 facce di pannelli**, con geometria e inerzia differenti: la SRP di SAD-53 richiede ancora un adeguamento esplicito.
 
 ---
 
@@ -272,9 +289,9 @@ Il massimo teorico orientazionale del **modulo** GG, con inerzia nominale e quot
 
 ---
 
-## 7. Handoff: lavori da completare
+## 7. Handoff: lavori ambientali da completare in parallelo
 
-### Priorità 1 — Completare la SRP di SAD-53
+### Workstream ambientale A — Completare la SRP di SAD-53
 
 **Situazione di partenza:** `SRP_Torque` e `Body1_SRP` del Lab 7 sono stati recuperati/analizzati. **Le 14 superfici e il momento totale non sono ancora stati verificati nel modello SAD-53.**
 
@@ -313,7 +330,7 @@ rCM_B = [0;0;-0.01530612];  % m
 
 **Ipotesi geometriche da dichiarare:** pannelli piani nel piano `x_By_B`, normali `±z_B`, nessun auto-ombreggiamento reciproco, nessuna penombra; superfici ideali senza modellazione dettagliata di telescopio e supporti.
 
-### Priorità 2 — Audit di Atmospheric Drag e Magnetic Torque
+### Workstream ambientale B — Audit di Atmospheric Drag e Magnetic Torque
 
 Questi modelli sono stati sviluppati separatamente da un altro membro: **non integrarli come validati senza ispezionare gli script `.m`, i sottosistemi `.slx`, gli input e almeno un test numerico indipendente**.
 
@@ -322,7 +339,7 @@ Questi modelli sono stati sviluppati separatamente da un altro membro: **non int
 
 **Output richiesti a chi sviluppa un perturbatore:** file MATLAB e Simulink, modello matematico, tabella dei parametri con fonte/unità, vettore del momento in `B` su un'orbita e almeno un caso-test controllabile analiticamente.
 
-### Priorità 3 — Selezione delle due perturbazioni e test integrato
+### Workstream ambientale C — Selezione delle due perturbazioni e test integrato
 
 Eseguire GG, SRP, drag e magnetico con **stessa orbita, stessa epoca, stesso assetto e stesse ipotesi di simulazione**. Quindi confrontare i vettori risultanti per:
 
@@ -332,7 +349,7 @@ Eseguire GG, SRP, drag e magnetico con **stessa orbita, stessa epoca, stesso ass
 
 Selezionare e motivare **i due momenti più rilevanti**. Il fatto che GG e SRP siano stati sviluppati per primi **non implica** che siano necessariamente i due dominanti.
 
-Dopo la selezione: modello accoppiato con `M_ext = M_1 + M_2`, simulazione di almeno un'orbita, grafici di `M_ext`, `omega_B`, errore DCM e verifica numerica con controllo di passo. **Non aggiungere ancora sensori/CMG/controllo a un modello ambientale non verificato.**
+Dopo la selezione: modello accoppiato con `M_ext = M_1 + M_2`, simulazione di almeno un'orbita, grafici di `M_ext`, `omega_B`, errore DCM e verifica numerica con controllo di passo. **I sensori si possono sviluppare e testare in isolamento prima di questa integrazione** (e così si è proceduto); non collegarli però in **closed loop** a un Environment/Dynamics non revisionato.
 
 ### Definizione di “completato” per il prossimo passaggio di consegne
 
@@ -370,7 +387,7 @@ In caso di risultati vicini, eseguire un controllo di sensitività sulle ipotesi
 2. Scegliere/provare coefficienti ottici, densità atmosferica e dipolo residuo con fonti esplicite.
 3. Confermare che il repository contenga tutti gli script di inizializzazione richiesti e aggiornare qui i percorsi effettivi.
 4. Se necessario, raffinare epoca, frame solare e RAAN per LTDN di **ora solare media** esatta.
-5. Progettare in una fase successiva Sun sensor, eventuali gyro/magnetometro, determinazione, quattro CMG, controllo e prestazioni dei tre scenari.
+5. **Proseguire** dal modello ideale dei **cinque Sun Sensor già costruito**: eclissi, campionamento e rumore; poi gyro/magnetometro, TRIAD, CMG, controllo e metriche dei tre scenari.
 
 ---
 
@@ -387,4 +404,273 @@ In caso di risultati vicini, eseguire un controllo di sensitività sulle ipotesi
 
 ---
 
-**Sintesi operativa:** il nucleo Orbit–Dynamics–Kinematics–Gravity Gradient è funzionante e ha superato i primi controlli. Il passaggio successivo è **completare e validare SRP**, verificare indipendentemente **drag e magnetic torque**, confrontare i quattro disturbi e integrare **i due effettivamente dominanti** nel modello comune. La fase completa ADCS (sensori, CMG, controllo e metriche di prestazione) verrà dopo.
+**Sintesi operativa aggiornata al 23/11/2026:** il nucleo Orbit–Dynamics–Kinematics–Gravity Gradient ha superato i controlli descritti in questo README **sulla vecchia baseline**, ma la revisione GitHub dei colleghi non è stata ancora verificata. I **cinque Sun Sensor ideali** sono stati costruiti e testati in un modello isolato; **prossima azione immediata: aggiungere l'eclissi alla validità**. In parallelo, restano l'audit di SRP/drag/magnetico, la selezione dei due perturbatori e poi l'integrazione dell'ADCS completo.
+
+
+---
+
+## 11. Sensori — architettura e hardware selezionati
+
+### 11.1 Stato della decisione e motivazione
+
+**Decisione progettuale corrente, non requisito assegnato dal docente:** tre famiglie sensoriali, senza Star Tracker e senza Earth Horizon Sensor nella baseline iniziale. Si vuole una soluzione realistica e difendibile ma proporzionata ai laboratori e a una missione **Sun-pointing**, senza introdurre filtri avanzati prima di averne dimostrato la necessità.
+
+| Famiglia | Hardware di riferimento | Quantità | Funzione e stato |
+|---|---|---:|---|
+| Sun Sensor digitale | **NewSpace Systems AQUILA-H02** | **5** | Modello geometrico e ideale in Simulink isolato già verificato nei test; accuratezza/comportamento reali da introdurre |
+| Giroscopio triassiale | **InnaLabs ARIETIS-NS** | **1** | Selezionato come riferimento per misura di rotazione; **non ancora modellato** |
+| Magnetometro triassiale | **NewSpace Systems PEGASUS-30K** | **1** | Selezionato come riferimento per seconda direzione d'assetto; **non ancora modellato** |
+
+La scelta di 5 Sun Sensor è la **baseline di simulazione**: è motivata quantitativamente dai test nel §13, **non è ancora una qualificazione ottica/meccanica dell'installazione**. I cinque modelli commerciali non implicano già una spesa o un progetto di acquisto reale. L'asse `+z_B` dovrà essere rivolto al Sole durante il puntamento stabilizzato; SS4 (asse `+z_B`) sarà normalmente il Sun Sensor principale. SS1–SS3 e SS5 servono principalmente per acquisizione/riacquisizione e slew da assetti arbitrari. **In eclissi nessuno dei cinque misura il Sole**.
+
+Dati di prima scelta **da verificare sulla revisione esatta del datasheet prima di fissare il rumore Simulink**:
+
+- AQUILA-H02: FOV commerciale nominale **140°**, accuratezza dichiarata nell'ordine di **≤0.2° RMS**; il modello usa una **calotta sferica di semiapertura 70°** per convenienza. Non dedurre automaticamente dal numero 140° la forma esatta del FOV in due assi o la distribuzione statistica degli errori; il valore RMS non definisce da solo la deviazione standard di `alpha_x` e `alpha_y`.
+- ARIETIS-NS: giroscopio triassiale, intervallo di misura nominale **±12°/s**, ARW di riferimento **≤0.005°/√h**, stabilità del bias in-run di riferimento **≤0.1°/h**. **Bias iniziale**, campionamento, unità effettivamente fornite dall'interfaccia e modelli di calibrazione vanno trattati separatamente. In particolare l'unità può esporre **incrementi angolari** anziché semplicemente `omega_B` istantanea: verificare la scheda prima di scegliere il blocco di acquisizione.
+- PEGASUS-30K: magnetometro a tre assi; sensore di campo **non** sensore di assetto completo. Risoluzione e range vanno estratti dalla variante del datasheet effettivamente usata; non usare la sola risoluzione in nT come accuratezza angolare o rumore gaussiano senza conversione motivata. Verificare possibile interferenza dei CMG e delle elettroniche.
+
+Fonti commerciali da consultare per il modello di hardware: `https://www.newspacesystems.com/products/sun-sensors/`, `https://www.innalabs.com/arietis-ns`, `https://www.newspacesystems.com/products/magnetometers/`. Questi dati non provengono dalle Lecture Notes; sono dati esterni di produttore e alcune parametrizzazioni rimangono **assunzioni**.
+
+### 11.2 Requisiti e modalità operative
+
+- **Richiesta del corso:** sensore solare assegnato, DCM assegnata, CMG assegnati, de-tumbling, slew, puntamento stabilizzato su tre assi, almeno una rivoluzione, confronto controllato/non controllato, indicatori statistici e due momenti perturbativi motivati.
+- **Obiettivo proposto dal gruppo, non dimostrato:** `P95(theta_sun) <= 0.5 deg` in condizioni **illuminate e di regime**, **dopo il transitorio**; 0.1° solo eventuale obiettivo migliorativo.
+- `theta_sun = acos( e3' * A_BN * sunN )` in radianti, con limitazione numerica del prodotto scalare a `[-1,1]`; convertire in gradi per report. `sunN` è dal satellite verso il Sole, `e3 = [0;0;1]`.
+- **Attenzione:** minimizzare `theta_sun` controlla **due** gradi di libertà di orientamento, ma non l'angolo attorno alla direzione solare. Serve ancora la definizione di `A_ref_BN(t)` completa (ad esempio mediante una seconda direzione orbitale proiettata ortogonalmente al Sole, verificandone le singolarità) per soddisfare il puntamento a tre assi.
+- Durante l'eclissi il requisito solare non si verifica con misure solari: si monitorano stima/deriva e prestazioni di riacquisizione all'uscita dall'ombra.
+
+### 11.3 Metodo imposto/suggerito dalle fonti del corso
+
+- `Lab8 - attitude sensors.pdf` (slide 3–7): **tipo/posizione/accuratezza → misura ideale → errori coerenti**; trasformare i vettori nel frame corretto; misalignment, `Zero-Order Hold`, rumore; per gyro separare rumore di misura e random walk del bias.
+- `Lab 09 - attitude determination.pdf` (slide 3–5): misure ideali continue → reali discrete e perturbate → unità di elaborazione discreta → **assetto stimato**; confronto DCM stimata vs verità cinematica, valutazione errore e adeguatezza sensori. Il titolo della copertina riporta 'Spacecraft Attitude Dynamics', ma **il contenuto del Lab 9 è attitude sensing and determination**.
+- `Lecture_notes_prof_Bernelli_part2.pdf`, sezione **Spacecraft attitude sensors** (pagine interne 1 ss.) e **Attitude determination** (pagine interne 32–36): FOV e riferimento locale del sensore, singoli vettori di riferimento, necessità di più informazioni non parallele per determinare l'orientamento completo; soluzione algebrica con due vettori e terne ortonormali, `A = S V^T`.
+- **Preferenza esplicita riportata dall'utente:** il docente **sconsiglia `MATLAB Function` per implementazioni che sarebbe facile realizzare con blocchi Simulink**. Perciò usare prevalentemente `Constant`, `Matrix Multiply`, `Dot Product`, `Demux`, `Trigonometric Function`, `Gain`, `Compare To Constant`, `Switch`, `Logical Operator`, `Zero-Order Hold`, blocchi di rumore e integratori, motivando ciascuno. Gli script MATLAB restano appropriati per inizializzazioni e verifiche.
+
+---
+
+## 12. Implementazione MATLAB/Simulink dei cinque Sun Sensor
+
+### 12.1 File effettivamente citati/mostrati nella conversazione
+
+| Nome | Tipo e funzione | Stato delle evidenze |
+|---|---|---|
+| `SAD53_SunSensor_Coverage.m` | Script MATLAB: 4 vs 5 sensori, 50,000 direzioni, FOV, ostacolo pannelli | **Eseguito dall'utente**, output riportato nella chat; file `.m` non direttamente aperto qui |
+| `SAD53_Sensors_Init.m` | Script MATLAB di parametri geometrici e cinque DCM locali | Parte del sorgente incollata dall'utente, sezione `A_SB` proposta e apparentemente utilizzata; **file finale non direttamente aperto** |
+| `SAD53_SunSensor_Ideal_Test` | Modello Simulink **separato** dal progetto principale: cinque sottosistemi ideali | Screenshot e test di visibilità mostrati dall'utente; **`.slx` non fornito e non ispezionato byte per byte** |
+| `SAD53_Orbit.m` e `environment.slx` | Modello Orbit/Environment/Dynamics/Kinematics già descritto nel README precedente | **Vecchie verifiche disponibili, revisione GitHub successiva della collega non ispezionata** |
+
+**Riproducibilità:** per avviare `SAD53_SunSensor_Ideal_Test`, eseguire prima lo script `SAD53_Sensors_Init.m` in MATLAB e verificare che `Sensors.Sun.axes_B`, `Sensors.Sun.A_SB` e `Sensors.Sun.FOV_half_deg` esistano nel Workspace. Non utilizzare il vecchio campo `Sensors.Sun.A_S1B` come dipendenza del modello: è stato sostituito dalla matrice multidimensionale `A_SB`. Il blocco esterno `Sun_N` può contenere ancora espressioni dei test a 20° o 80° costruite con quel **vecchio** nome: nel test nominale usare `[0;0;1]`.
+
+**Avvertenza per integrazione:** la versione dello script mostrata dall'utente iniziava con `clc; clear; close`. `clear` svuota il workspace e, in un progetto integrato, potrebbe eliminare `rN_ts`, `J_B` e gli altri parametri definiti dallo script orbitale. Rimuovere `clear` dagli script di inizializzazione richiamati in sequenza oppure orchestrare con uno script principale che gestisca un solo `clear` iniziale. `close` non è richiesto per generare variabili di sensori.
+
+### 12.2 Parametri e posizioni adottati
+
+```matlab
+Sensors.Sun.model = 'AQUILA-H02';
+Sensors.Sun.N = 5;
+Sensors.Sun.FOV_half_deg = 70;  % deg, CONO IDEALIZZATO
+az = [60 180 300];             % deg: assi dei 3 sensori laterali
+n_side = [cosd(az); sind(az); zeros(1,3)];
+Sensors.Sun.axes_B = [n_side, [0;0;1], [0;0;-1]]; % 3 x 5
+R_bus = 0.854;                  % m, vertice esagono
+H_bus = 1.85;                   % m, altezza
+apothem = R_bus*cos(pi/6);
+Sensors.Sun.pos_B = [apothem*n_side, [0;0;H_bus/2], [0;0;-H_bus/2]]; % 3 x 5 [m]
+```
+
+I commenti nel codice originale dell'utente su `n_side` usavano impropriamente la parola **'pannelli'**: i tre vettori sono assi dei **Sun Sensor montati sulle facce laterali del bus**, non normali dei tre pannelli fotovoltaici. Le posizioni sono assunte al centro delle tre facce laterali alternate (`z = 0`) e dei coperchi superiore/inferiore (`z = ±0.925 m`). Le coordinate numeriche osservate:
+
+```text
+axes_B (colonne SS1..SS5):
+  0.5000  -1.0000   0.5000    0        0
+  0.8660   0       -0.8660    0        0
+  0        0        0         1       -1
+
+pos_B [m]:
+  0.3698  -0.7396   0.3698    0        0
+  0.6405   0       -0.6405    0        0
+  0        0        0         0.9250  -0.9250
+```
+
+**Riferimenti di ogni sensore:** per `i=1:5`, asse ottico locale `z_i = Sensors.Sun.axes_B(:,i)`, scegliere `ref = [0;0;1]` quando `abs(z_i(3)) < 0.9`, altrimenti `ref = [1;0;0]`. Poi `x_i = unit(cross(ref,z_i))`, `y_i = cross(z_i,x_i)`, `A_i = [x_i'; y_i'; z_i']`, `Sensors.Sun.A_SB(:,:,i) = A_i`. Sono DCM **Body → Sensor_i**: `s_Si = A_SB(:,:,i) * s_B`. Il frame locale ha asse ottico `+z_Si`. `A_SB` ha dimensioni **3×3×5**. Controlli raccomandati `A_i*A_i' ≈ I`, `det(A_i) ≈ +1`.
+
+L'orientamento degli assi locali `x_Si,y_Si` è una **convenzione del modello**; un datasheet potrà richiedere una mappatura differente. **Le matrici `A_SB` non sostituiscono la DCM globale `A_BN`.**
+
+### 12.3 Architettura Simulink isolata confermata dagli screenshot
+
+```text
+Constant Sun_N (3x1) ------┐
+                           Matrix Multiply ---- s_B (3x1) ---+---- SunSensor_1
+Constant A_BN (3x3) -------┘                                 +---- SunSensor_2
+                                                             +---- SunSensor_3
+                                                             +---- SunSensor_4
+                                                             +---- SunSensor_5
+
+Per ogni SunSensor_i:
+  ingresso: s_B (3x1), versore satellite -> Sole espresso in B
+  parametri interni: Axis_B(:,i), A_SB(:,:,i), FOV_half_deg
+  uscite: visible_i (booleano), alpha_x_i (deg), alpha_y_i (deg)
+```
+
+Dentro ogni `SunSensor_i`, usando **blocchi standard Simulink**:
+
+1. `Dot Product`: `c_i = n_i^T * s_B` (coseno dell'angolo fra Sole e asse ottico).
+2. `Compare To Constant`, `>= cosd(Sensors.Sun.FOV_half_deg)`: visibilità **geometrica del FOV**, non ancora visibilità fisica in eclissi.
+3. `Matrix Multiply`: `s_Si = A_SB(:,:,i) * s_B`, vettore solare nel frame locale.
+4. `Demux` e due `Trigonometric Function (atan2)`: `alpha_x = atan2(s_Si(1), s_Si(3)) * 180/pi`; `alpha_y = atan2(s_Si(2), s_Si(3)) * 180/pi`. Sono **angoli di incidenza secondo la convenzione scelta dal gruppo**, non ancora un modello dell'interfaccia nativa AQUILA-H02.
+5. `Switch` separato per ciascun angolo (`u2 >= 0.5`), governato da `visible_i`, con `0` come uscita convenzionale quando invalido. **Lo zero non è una misura: il bit `visible_i` deve sempre accompagnare gli angoli.** Il blocco `Switch` va aggiornato quando si aggiunge `sunVisible`.
+6. Uscite `visible`, `alpha_x`, `alpha_y`; nello screenshot di alcune copie la terza `Outport` era etichettata **`3`**, da rinominare `alpha_y` per leggibilità se non è già stato fatto.
+
+**Valori dei soli due Constant interni che cambiano da una copia all'altra:**
+
+| Subsystem | Asse ottico `Constant` | DCM locale `Constant` |
+|---|---|---|
+| `SunSensor_1` | `Sensors.Sun.axes_B(:,1)` | `Sensors.Sun.A_SB(:,:,1)` |
+| `SunSensor_2` | `Sensors.Sun.axes_B(:,2)` | `Sensors.Sun.A_SB(:,:,2)` |
+| `SunSensor_3` | `Sensors.Sun.axes_B(:,3)` | `Sensors.Sun.A_SB(:,:,3)` |
+| `SunSensor_4` | `Sensors.Sun.axes_B(:,4)` | `Sensors.Sun.A_SB(:,:,4)` |
+| `SunSensor_5` | `Sensors.Sun.axes_B(:,5)` | `Sensors.Sun.A_SB(:,:,5)` |
+
+**Perché un solo `Matrix Multiply` esterno:** `s_B=A_BN*sunN` è **comune a tutti e cinque i sensori**, mentre FOV e misure locali dipendono da `A_SiB`. Non creare cinque cinematiche indipendenti.
+
+### 12.4 Limite intenzionale del modello attuale
+
+L'architettura modellata è ancora **ideale, statica nei test e separata dal Simulink condiviso**: `Sun_N` e `A_BN` sono `Constant` per verificare i blocchi. Mancano: (i) `sunVisible` come ingresso temporale di eclissi; (ii) esecuzione con `sunN(t)` e `A_BN(t)` dinamiche; (iii) zero-order hold e rumore/misalignment/quantizzazione; (iv) occultamenti di bus/pannelli **dentro** Simulink (la verifica geometrica è stata svolta solo nello script MATLAB esterno); (v) selezione/fusione dei sensori disponibili; (vi) magnetometro/gyro, TRIAD, controllo.
+
+---
+
+## 13. Test dei Sun Sensor, risultati e limiti di validità
+
+### 13.1 Test MATLAB di copertura 4 vs 5
+
+**Condizione:** `Ntest=50000` direzioni solari uniformemente campionate mediante sequenza quasi-uniforme su sfera, ipotesi di FOV conico di semiapertura `70°`.
+
+| Quantità | Configurazione 4 (tetraedrica) | Configurazione 5 (3 laterali + ±z_B) |
+|---|---:|---:|
+| Copertura numerica delle direzioni campionate | **99.98600%** | **100.00000%** |
+| Peggior angolo fra direzione campionata e sensore più vicino | **70.345°** | **63.321°** (laterali 60°,180°,300°) |
+| Massimo angolare teorico della geometria ideale | **70.5288°** | **≈63.435°** |
+| FOV modellato | 70° | 70° |
+
+Una precedente configurazione con azimut laterali `[0 120 240]` dava anch'essa `100%`, peggior angolo campionato `63.352°`. Il cambiamento a `[60 180 300]` serve a **collocare i sensori su facce alternate rispetto alle direzioni radiali dei pannelli**, **non** a migliorare teoricamente la copertura: la variazione di 0.031° è un effetto del campionamento.
+
+- 4 sensori: non coprono l'intera sfera con semiapertura 70°, essendo `70.5288° > 70°`; il campionamento potrebbe **non** toccare tutte le piccole regioni scoperte.
+- 5 sensori: margine teorico ideale `70° − 63.435° ≈ 6.565°`; copertura completa nel **modello geometrico**, non dimostrazione della copertura dell'hardware reale.
+
+**Test di intersezione dei raggi con tre pannelli**, rettangoli sottili coplanari, raggio e larghezza dai parametri del bus/pannelli. Output osservato:
+
+```text
+PANEL OBSTRUCTION TEST
+Coverage before: 100.00000 %
+Coverage after:  100.00000 %
+Directions lost: 0 / 50000
+Sensor 1: 40 rays obstructed
+Sensor 2: 42 rays obstructed
+Sensor 3: 41 rays obstructed
+Sensor 4: 0 rays obstructed
+Sensor 5: 0 rays obstructed
+```
+
+**Limiti:** non è stata effettuata una verifica ottica dettagliata del FOV AQUILA-H02; i pannelli sono senza spessore, senza staffe/ombrandamenti multipli, e **il test non esegue intersezioni generali con tutte le superfici del bus**. Il test sui 50,000 campioni non è prova matematica di tutti i casi possibili. Il test *non simula* una vera traiettoria orbitale o un slew.
+
+### 13.2 Test Simulink del sensore SS1 (riportati dall'utente)
+
+| Test | Ingresso | Output osservato/atteso | Esito |
+|---|---|---|---|
+| Perfetto allineamento SS1 | `sunN = axes_B(:,1)`, `A_BN=eye(3)` | `s_S1 ≈ [5.551e-17;0;1]`; `alpha_x ≈ 3.181e-15°`, `alpha_y=0°`, `visible=1` | **Superato** |
+| Incidenza nel piano `x_S1-z_S1` | `sunN = A_SB(:,:,1)' * [sind(20);0;cosd(20)]` | `alpha_x=20°`, `alpha_y=0°`, `visible=1`, `alpha_x_valid=20°` | **Superato** |
+| Fuori FOV | `sunN = A_SB(:,:,1)' * [sind(80);0;cosd(80)]` | `alpha_x=80°` matematico, `visible=0`, `alpha_x_valid=0°` convenzionale | **Superato** |
+| Visibilità delle 5 unità | `sunN=[0;0;1]`, `A_BN=eye(3)` | **`[visible_1,...,visible_5] = [0,0,0,1,0]`** | **Superato**, dichiarato dall'utente il 23/11 |
+
+Gli esempi a 20° e 80° sono riportati qui usando il **nuovo** nome `A_SB(:,:,1)`; quando furono lanciati per la prima volta la costante MATLAB utilizzava ancora `A_S1B`. L'orientamento è equivalente. Nella fase di passaggio al nuovo script si è verificato l'errore `Unrecognized field name 'A_S1B'` nel blocco esterno **`Sun_N`**; è stato risolto reimpostando `Sun_N=[0;0;1]`. Questo errore non proveniva dalla DCM in `SunSensor_1`.
+
+**Cosa NON risulta verificato:** valori angolari di SS2–SS5 con Sole inclinato, funzionamento in eclissi, output reali discretizzati, prestazioni TRIAD o accuratezza del puntamento 0.5°. I test dipendono da screenshot/output riferiti dall'utente, non da un audit del file `.slx` finale.
+
+---
+
+## 14. Attitude determination, integrazione e problemi aperti
+
+### 14.1 Algoritmo e vincoli di osservabilità
+
+**Baseline d'implementazione pianificata:** prima **TRIAD**, poi propagazione con gyro e, se richiesta dalle prestazioni, un osservatore complementare con correzione del bias. **Non sono ancora stati implementati**. La formula delle terne algebriche delle Lecture Notes, parte 2, sezione Attitude determination (p. interna 34 ss.): date due direzioni non parallele misurate nel body `p,q` e due corrispondenti direzioni inerziali `a,b`, si costruiscono terne ortonormali `S` e `V` e si ottiene `A_BN = S V'`.
+
+Per il progetto si proporranno `p = sunB_meas`, `q = B_B_meas/||B_B_meas||`, `a = sunN`, `b = B_N/||B_N||`. **Il magnetometro senza un modello coerente del campo terrestre di riferimento `B_N` non basta**; durante l'eclissi manca `p` e non si può applicare TRIAD istantaneo Sole+campo. Un solo vettore magnetico non determina da solo tutte le tre rotazioni istantanee. La propagazione gyro e l'eventuale filtro devono essere trattati separatamente. Quando i due riferimenti sono quasi paralleli, l'algoritmo è mal condizionato.
+
+**Non usare la DCM vera `A_BN` come ingresso del determinatore**: la DCM vera è lecita solo nel *generatore delle misure sensoriali* e per confronto a posteriori con la stima. I controllori devono usare le misure/stime e non la verità di simulazione.
+
+### 14.2 Dipendenze dalla versione aggiornata del modello dei colleghi
+
+La collega ha riferito di aver aggiornato sul GitHub del gruppo `SAD53_Orbit.m` e il Simulink comune, includendo o rivedendo cinematica, dinamica e momenti perturbativi. **Non sono stati aperti direttamente i file aggiornati**. Prima di collegare i sensori al modello principale occorre **un audit limitato ma tassativo** su:
+
+- Verso e validità della DCM: `s_B = A_BN * s_N`, non `A_NB*s_N`.
+- `omega_B` in **rad/s**, con frame e verso di rotazione coerenti con `dA/dt = -[omega_B]x*A_BN`.
+- `rN_ts` / `vN_ts` in **km e km/s**, tempi/orbite coerenti; vettori del Sole `sunN` **unitari**, corretti nella direzione satellite→Sole.
+- Segnale `sunVisible`: **1 in luce, 0 in eclissi**, sincronizzato con `sunN` e `rN`.
+- Campo `B_N`: frame, modello, unità **Tesla** (o conversioni esplicite da nT) e coerenza con l'eventuale Magnetic Torque.
+- `J_B`, frame di tutti i momenti ambientali, equazioni di Eulero, condizioni iniziali, solver/tempi di campionamento.
+- Revisione SRP, drag e magnetic torque: termini **non automaticamente validati**, anche se i blocchi sono già presenti sul GitHub.
+
+**Decisione di workflow:** i test isolati dei sensori sono indipendenti dalle modifiche del modello comune; **l'integrazione dei sensori e qualsiasi verifica closed-loop devono usare una baseline condivisa, unica e controllata**.
+
+### 14.3 Altre questioni aperte
+
+1. Verificare il **FOV effettivo** AQUILA-H02, la definizione dei suoi due angoli e la possibilità meccanica di montaggio; modellare eventuali occultamenti effettivi nel Simulink se il loro effetto è importante.
+2. Validare datasheet effettivi, sampling time e conversione specifiche di accuratezza/ARW/RRW/bias in parametri discreti; verificare l'interfaccia ARIETIS-NS.
+3. Definire il **riferimento completo a tre assi** `A_ref_BN(t)` evitando singolarità e documentando il requisito solare `P95 <= 0.5 deg` come **proposto**.
+4. Modellare campo magnetico inerziale coerente con orbita, contaminazioni magnetiche e calibrazione PEGASUS.
+5. Scegliere come gestire temporanee indisponibilità, misure non valide, riacquisizione, stima bias durante eclissi, e condizionamento TRIAD.
+6. Audit del codice aggiornato GitHub, modellazione/validazione dei due momenti perturbativi scelti, integrazione del cluster CMG e controller.
+7. Aggiornare il PDF missione v1.0 (Pléiades/nadir/Star Tracker) come **attività documentale distinta**; non usare il vecchio PDF come baseline attuale.
+8. Verificare codice `.m` e file `.slx` reali salvati, inclusi nomi delle `Outport`, prima di considerarli revisionati riga-per-riga.
+
+---
+
+## 15. Punto esatto di ripartenza — nuova conversazione
+
+### Stato al termine della chat del 23 novembre 2026
+
+**ULTIMA ATTIVITÀ VALIDATA:** modello isolato `SAD53_SunSensor_Ideal_Test`, cinque unità `SunSensor_1`…`SunSensor_5`, tutte alimentate dallo stesso `s_B=A_BN*sunN`. Con `Sun_N=[0;0;1]`, `A_BN=eye(3)` e `SAD53_Sensors_Init.m` eseguito, visibilità **`0,0,0,1,0`** osservata. La verifica non riguarda ancora l'eclissi.
+
+**PROSSIMA ATTIVITÀ IMMEDIATA — Lab 8, introduzione della validità in eclissi** (evitare di chiamarla automaticamente *glitch*):
+
+1. Aprire `SAD53_SunSensor_Ideal_Test` e mantenere `Sun_N` e `A_BN` come ingressi di test **Costanti**. Verificare che lo script `SAD53_Sensors_Init.m` sia stato eseguito, che esistano `Sensors.Sun.A_SB(:,:,1:5)` e che non restino vecchi riferimenti al campo `A_S1B`.
+2. Nel solo `SunSensor_1`, **aggiungere un ingresso** `sunVisible` (1 luce, 0 eclissi); nel modello isolato pilotarlo temporaneamente con un `Constant` esterno, inizialmente `1`, poi `0`. Il segnale reale dell'Environment verrà collegato **dopo** l'audit del Simulink comune.
+3. Con un blocco **`Logical Operator` = AND**, combinare `visible_FOV` e `sunVisible`: `valid_SS1 = visible_FOV && sunVisible`. Questo **nuovo** segnale deve controllare **entrambi gli Switch** degli angoli e andare alla `Outport visible` (che significa ora `valid`, non solo FOV).
+4. **Due test obbligatori**: `Sun_N=[0;0;1]`, `A_BN=eye(3)`, `sunVisible=1` ⇒ SS4 `valid=1`, gli altri `0`; `sunVisible=0` ⇒ tutti `valid=0`, gli angoli validi devono essere ignorabili/azzerati convenzionalmente.
+5. Solo dopo il controllo su SS1, propagare il nuovo Inport e la logica AND a SS2–SS5, riutilizzando **lo stesso** `sunVisible`; fare un test di illuminazione e uno d'eclissi per tutte le uscite di validità. Se comodo, aggiornare tutte le copie tramite duplicazione della prima corretta, **ripristinando i Constant di orientamento del sensore `i`**.
+6. Successivo blocco: **campionamento discreto**, usando `Zero-Order Hold` e sample time coerenti con i sensori (valori da verificare), poi **errore angolare** con rumore, bias/misalignment se necessari, test nominale e fuori FOV; non introdurre un filtro complesso in questa fase.
+7. Prima dell'integrazione globale, audit delle modifiche dei colleghi su `SAD53_Orbit.m` e `.slx` e allineamento unità/frame/port interfaces.
+8. Successivamente: misura ideal/reale gyro e magnetometro, TRIAD e confronto `Ahat_BN` vs `A_BN`; poi CMG, controllo e statistiche di puntamento.
+
+**Regola di lavoro nella nuova chat:** procedure a **blocchi brevi e coerenti**, linguaggio chiaro con significato fisico delle equazioni, spiegazione dei blocchi Simulink, **senza `MATLAB Function`** se sostituibili con blocchi standard; non introdurre cinque cambi simultanei senza almeno un controllo intermedio. Usare Lecture Notes Bernelli come fonte teorica e Lab 8/9 come sequenza pratica.
+
+**Cosa allegare idealmente alla nuova chat** (non sono file effettivamente inclusi in questo documento): `SAD53_Sensors_Init.m` salvato, `SAD53_SunSensor_Coverage.m`, `SAD53_SunSensor_Ideal_Test.slx` e, prima dell'integrazione, `SAD53_Orbit.m` e il modello GitHub comune. Le immagini nella vecchia chat dimostrano i passaggi fatti, ma non sostituiscono l'audit dei file finali.
+
+---
+
+## 16. Cronologia delle decisioni e registro delle fonti
+
+### 16.1 Cronologia sintetica delle revisioni
+
+| Quando | Decisione/evento | Stato e implicazione |
+|---|---|---|
+| Prima di novembre 2026 | Missione imaging/nadir *Pléiades-inspired*, inclusi 3 Star Tracker, alcuni parametri originali e scenari orientati al nadir | **Storico superato**; vedere PDF v1.0, non reintrodurre queste scelte silenziosamente |
+| 8 novembre 2026 | README operativo Orbit–Dynamics–Kinematics–Environment, perturbazioni GG verificate; SRP/drag/magnetico in esame | Baseline precedente **preservata**, da revisionare quando si ricevono i file GitHub aggiornati |
+| Novembre 2026 | Scelta del dimostratore **Sun-pointing** con `+z_B` verso il Sole, requisito di progetto `P95(theta_sun)<=0.5°` in luce/regime | Decisione missione + requisito **proposto** non ancora verificato in closed-loop |
+| Novembre 2026 | Suite **AQUILA-H02, ARIETIS-NS, PEGASUS-30K**, senza Star Tracker e senza Earth Sensor | Baseline hardware modellistica; dati specifici dei datasheet/qualifiche da confermare |
+| 23 novembre 2026 | Confronto MATLAB 4 vs 5 unità: 99.986% vs 100%; verifica occultamenti pannelli con 5: 0/50,000 direzioni completamente perse | **Cinque Sun Sensor** scelti come baseline geometrica idealizzata |
+| 23 novembre 2026 | Modello Simulink di SS1: allineamento, test 20° e 80°, FOV e Switch | Verificati con screenshot e output utente; matrice locale e angoli funzionanti nel modello ideale |
+| 23 novembre 2026 | Da singolo SS1 a cinque sottosistemi; verifica globale `0,0,0,1,0` | **Ultimo test superato** prima dell'integrazione eclissi |
+| 23 novembre 2026 | Revisione di `README.md` come documento di trasferimento e continuità | Documento aggiornato; **non dimostra** l'ispezione dei `.m/.slx` locali o del GitHub dei colleghi |
+
+### 16.2 Evidenze e grado di certezza
+
+- **[ASSEGNAZIONE CORSO]:** `00 - Instructions for projects.pdf` (requisiti, consegna del 7 gennaio 2027, report massimo 20 pagine oltre copertina/indice). Non attribuire al professore scelte libere del gruppo come **precisione 0.5°**, numero di Sun Sensor o missione Sun-pointing.
+- **[LECTURE NOTES]:** `Lecture_notes_prof_Bernelli_part1.pdf`, `Lecture_notes_prof_Bernelli_part2.pdf`, `Lecture_notes_prof_Bernelli_part3.pdf`. Parte 2: Sun Sensor e geometria locale, gyro, algebraic attitude determination; per formule avanzate consultare le note direttamente senza affidarsi a questo README come sostituto.
+- **[LABORATORI]:** `Lab8 - attitude sensors.pdf`, `Lab 09 - attitude determination.pdf`, `03 - Euler equations.pdf`, `06 - Kinematics.pdf`, `07 - LVLH stability and gravity gradient.pdf`, `08 - Magnetic Torque.pdf`, `09 - Solar Radiation Pressure and Atmospheric Drag.pdf`, `10 - sensors.pdf`.
+- **[MODELLO PRECEDENTE]:** `README.md` alla revisione 8/11/2026, contenuti Orbit–Dynamics–Kinematics–Environment; dati/risultati già documentati ma **non ricalcolati** in questa revisione.
+- **[CONVERSAZIONE/SCHERMATE]:** codice `SAD53_Sensors_Init.m` incollato dall'utente, output MATLAB su visibilità e panel obstruction, screenshot Simulink di conversione DCM, angoli, gating e cinque sottosistemi; ultimo esito di visibilità riportato esplicitamente dall'utente.
+- **[DOCUMENTO STORICO]:** `Specifiche_Missione_Satellite_SAD_Gruppo53.pdf`, **non** aggiornato al Sun-pointing, ancora utile per ricostruire i cambi di missione e i rischi di incoerenza.
+- **[CONTESTO NON DISPONIBILE]:** il testo integrale di altre conversazioni precedenti non è stato recuperato in questo documento; esistono soltanto le parti già riportate nell'originario README o nella cronologia corrente. Il codice finale sul computer dell'utente e i commit GitHub dei colleghi **non** sono stati esaminati direttamente. Queste lacune devono restare esplicite, non colmate con supposizioni.
+
+**Politica di versione e modifica:** mantenere `README.md` come fonte principale **per lo stato corrente**, aggiornandolo a ogni checkpoint che cambia la baseline. Il trasferimento dei laboratori precedenti resta in `SAD_Trasferimento_conoscenze_laboratori.md`. Quando si conclude l'audit del GitHub e si aggiornano i parametri nel modello condiviso, aggiornare anche questo documento. Il file storico PDF della missione si aggiornerà separatamente, conservando una copia della vecchia baseline per tracciabilità.
