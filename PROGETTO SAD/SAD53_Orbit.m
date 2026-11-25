@@ -24,7 +24,7 @@ n = sqrt(mu/a^3);       % Mean motion [rad/s]
 T = 2*pi/n;             % Keplerian period [s]
 vc = sqrt(mu/a);        % Circular velocity [km/s]
 
-LTDN      = 10.5;       % Local time of descending node [h]
+LTDN      = 10.5;       % Local time of descending node [h] --> this choice is related to the mission target: Earth observation
 alphaSun0 = 0;          % Sun RA at equinox (approx.) [deg]
 u0        = pi;         % Initial argument of latitude [rad] - descending node
 
@@ -34,13 +34,29 @@ Jinv_B = inv(J_B);
 I = J_B;
 
 %% Attitude dynamics parameters
+% Target Sun-pointing
+% In sun pointing the satellite follows the Sun which moves really slowly
+% wrt the inertial rf so we can assume w0=0
 % Initial Conditions
 omega0_B = [0;0;0];    % Initial angular velocity [rad/s]
-w0 = [1, 0.2, 0.4];
+% Since we chose Nadir pointing, 
+w0 = omega0_B;
 %w0 = omega0_B;
-A0       = eye(3);     % Initial attitude DCM (body reference = ECI reference for t0)
+A0 = [0 0 -1;
+    0 1  0;
+    1 0  0];    % since we chose sun-pointing, we want the Sun direction to be aligned with Zb
+% and since we chose as initial time the vernal equinox we have the sun
+% direction aligned with Xn, so we want A0 such that A0*[1,0,0]'=[0,0,1]'
 
+% Initial alignment verification
+sN0 = [1;0;0];
+sB0 = A0*sN0;
+
+disp('Initial Sun direction in body frame:');
+disp(sB0);
 % Initial RAAN from apparent solar-time geometry (imposing LTDN = 10.5)
+% This was chosen to orientate the orbital plane wrt Sun such that the
+% passage on the descending node is at 10:30 LT
 RAAN_deg = mod(alphaSun0 + 15 * (LTDN - 12) - 180, 360); % [deg]
 RAAN     = deg2rad(RAAN_deg);                            % [rad]
 
@@ -52,15 +68,18 @@ omegaSun = 2 * pi / (tropicalYearDays * secondsPerDay);  % [rad/s] - Angular vel
 epsilon  = deg2rad(23.4393);                             % Earth's axis inclination
 
 %% 2. Sun-synchronous orbit design
-rateSSO     = 360 / 365.2422;           % Required RAAN rate: 360 deg per tropical year [deg/day]
+rateSSO     = 360 / 365.2422;           % Required RAAN rate to have a SSO: 360 deg per tropical year [deg/day]
 rateSSO_rad = deg2rad(rateSSO) / secondsPerDay; % [rad/s]
 
 % Analytical inclination: first-order secular J2 model
 iTheory = acosd(- rateSSO_rad / (1.5 * J2 * n * (RE / a) ^ 2));
 
 % Numerical inclination: J2 propagation
+%anonymous function that, given iDeg, gives back the corresponding capital_omega
 rateFunction = @(iDeg) nodalRateJ2(iDeg, RAAN, u0, a, vc, mu, RE, J2, options);
 
+% This finds the iDeg such that the difference is 0, trying different
+% inclinations in the interval [98 98.2]
 iDeg = fzero(@(iDeg) rateFunction(iDeg)-rateSSO, [98.0 98.2]);
 
 i = deg2rad(iDeg);
@@ -87,6 +106,9 @@ rN_ts = timeseries(rN, tOrbit);
 vN_ts = timeseries(vN, tOrbit);
 
 %% 5. SSO validation - 30 days
+% In section 2 we evaluated inclination to obtain a SSO. Now we wnat to
+% verify that by propagating the orbit with J2, the OMEGA_DOT corresponds
+% to the one required
 tspanCheck = linspace(0, 30 * secondsPerDay, 5000);
 
 [tCheck, YCheck] = ode113(@(t,y) twoBodyJ2(t,y,mu,RE,J2), ...
@@ -148,6 +170,9 @@ rotate3d on;
 
 
 % RAAN evolution
+showRAANPlot = false;
+
+if showRAANPlot %questo è per disattivare un attimo la validazione SSO perche sec me è un po' inutile
 figure('Name', 'SSO VALIDATION');
 hold on;
 plot(timeDays,RAAN_Check,'LineWidth',1.2);
@@ -157,29 +182,29 @@ xlabel('Time [days]', 'Interpreter', 'latex');
 ylabel('RAAN [deg]', 'Interpreter', 'latex');
 title('SSO Validation', 'Interpreter', 'latex');
 legend('Numerical RAAN','Secular trend', 'Location','best', 'Interpreter', 'latex');
-
+end
 %% SIMULINK MODEL (GOVERNING EQUATION + DYNAMICS + DISTURBANCE)
 % SRP
 % Exagonal Bus dimensions
 R = 0.854;       % [m] - Radius
 h_bus = 1.85;        % [m] - Height 
 
-a = deg2rad(60);
-N_body1 = [1 0 0];
-N_body2 = [cos(a) sin(a) 0];
-N_body3 = [-cos(a) sin(a) 0];
-N_body4 = [-1 0 0];
-N_body5 = [-cos(a) -sin(a) 0];
-N_body6 = [cos(a) -sin(a) 0];
-N_body7 = [0 0 1];
-N_body8 = [0 0 -1];
+alpha_dex = deg2rad(60);
+N_body1 = [1;0;0];
+N_body2 = [cos(alpha_hex);sin(alpha_hex);0];
+N_body3 = [-cos(alpha_hex);sin(alpha_hex);0];
+N_body4 = [-1;0;0];
+N_body5 = [-cos(alpha_hex);-sin(alpha_hex);0];
+N_body6 = [cos(alpha_hex);-sin(alpha_hex);0];
 
-A_body1 = R*h;
-A_body2 = R*h;
-A_body3 = R*h;
-A_body4 = R*h;
-A_body5 = R*h;
-A_body6 = R*h;
+N_body7 = [0;0;1];
+N_body8 = [0;0;-1];
+A_body1 = R*h_bus;
+A_body2 = R*h_bus;
+A_body3 = R*h_bus;
+A_body4 = R*h_bus;
+A_body5 = R*h_bus;
+A_body6 = R*h_bus;
 A_body7 =  3*sqrt(3)/2 * R^2;
 A_body8 =  3*sqrt(3)/2 * R^2;
 
@@ -190,8 +215,6 @@ rho_d_body   = 0.1;  % Diffuse reflection
 rho_s_panel  = 0.1;
 rho_d_panel  = 0.1;
 
-% Initial assumption: CM centred in [0 0 0] ( = geometric centre)
-rCM_B = [0 0 0]';
 
 % Distance from geometric centre
 rF_body1 = R * cos(a/2) * N_body1;
@@ -200,8 +223,8 @@ rF_body3 = R * cos(a/2) * N_body3;
 rF_body4 = R * cos(a/2) * N_body4;
 rF_body5 = R * cos(a/2) * N_body5;
 rF_body6 = R * cos(a/2) * N_body6;
-rF_body7 = h/2 * N_body7;
-rF_body8 = h/2 * N_body8;
+rF_body7 = h_bus/2 * N_body7;
+rF_body8 = h_bus/2 * N_body8;
 
 Fe = 1358;     % [W / m ^ 2]
 c = 299792458; % [m/s]
@@ -217,11 +240,21 @@ z_pan = -0.20;    % [m] height of the panel plane from the geometric centre of t
 apothem = R*cosd(30);              % 0.7396 m
 r_pan   = apothem + a_pan/2;       % 1.4146 m
 
+% CM
+mb = 905;
+mp = 25;
+
+M_sat = mb + 3*mp;
+
+zCM = 3*mp*z_pan/M_sat;
+
+rCM_B = [0;0;zCM];
+
 % Panels are attached to lateral faces 1, 3 and 5
 phi_pan = deg2rad([0 120 240]);    % [rad]
 
 % Normals: panels lie in the x_B-y_B plane, so each face points along +z_B or -z_B
-N_panel1 = [0;0; 1];  
+N_panel1 = [0;0; 1];   % every panel is on the plane xb-yb with a face  pointing toward Zb
 N_panel2 = [0;0;-1];   % panel 1 (phi = 0 deg): upper / lower face
 N_panel3 = [0;0; 1];  
 N_panel4 = [0;0;-1];   % panel 2 (phi = 120 deg)
@@ -239,7 +272,7 @@ A_panel6 = A_panel1;
 % Face centres from the geometric centre (both faces of a panel share the
 % same centre because the panel thickness is neglected)
 rF_panel1 = [r_pan*cos(phi_pan(1)); r_pan*sin(phi_pan(1)); z_pan];  % [ 1.4146;  0.0000; -0.20]
-rF_panel2 = rF_panel1;
+rF_panel2 = rF_panel1; % we are neglecting the third dimension
 rF_panel3 = [r_pan*cos(phi_pan(2)); r_pan*sin(phi_pan(2)); z_pan];  % [-0.7073;  1.2251; -0.20]
 rF_panel4 = rF_panel3;
 rF_panel5 = [r_pan*cos(phi_pan(3)); r_pan*sin(phi_pan(3)); z_pan];  % [-0.7073; -1.2251; -0.20]

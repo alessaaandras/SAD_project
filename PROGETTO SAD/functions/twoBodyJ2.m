@@ -1,3 +1,5 @@
+% This function solves the 2 body problem by introducing the factor J2,
+% which takes into account for the flattening Earth
 function dy = twoBodyJ2(~,y,mu,RE,J2)
 
 r = y(1:3);
