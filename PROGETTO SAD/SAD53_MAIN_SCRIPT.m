@@ -1,12 +1,9 @@
+%% SAD-53 | INITIALIZATION
 
-%% SAD-53 | ORBIT
-clear; 
-clc;
-close all;
+scriptFolder = fileparts(mfilename('fullpath'));
 
-addpath("functions\")
+addpath(fullfile(scriptFolder,'functions'));
 
-% Ode options
 options = odeset('RelTol',1e-12,'AbsTol',1e-12);
 
 %% 1. Constants and orbital parameters
@@ -36,10 +33,10 @@ I = J_B;
 %% Attitude dynamics parameters
 % Target Sun-pointing
 % In sun pointing the satellite follows the Sun which moves really slowly
-% wrt the inertial rf so we can assume w0=0
+% wrt the inertial rf so we can assume w0=0, (also because as a first
+% approach we can associate all the varitions to the torques)
 % Initial Conditions
 omega0_B = [0;0;0];    % Initial angular velocity [rad/s]
-% Since we chose Nadir pointing, 
 w0 = omega0_B;
 %w0 = omega0_B;
 A0 = [0 0 -1;
@@ -104,6 +101,49 @@ vN = YOrbit(:,4:6);
 % Signals for Simulink
 rN_ts = timeseries(rN, tOrbit);
 vN_ts = timeseries(vN, tOrbit);
+%% 4.1 Earth magnetic field - IGRF14
+
+% Mission epoch in decimal years
+yearStart = datetime(year(t0),1,1,'TimeZone','UTC');
+yearEnd = datetime(year(t0)+1,1,1,'TimeZone','UTC');
+
+yearDecimal = year(t0) + ...
+    seconds(t0-yearStart)/seconds(yearEnd-yearStart);
+
+% IGRF14 coefficients
+igrfFile = fullfile(scriptFolder,'igrf14coeffs.txt');
+
+[g_matrix,h_matrix] = ...
+    SAD53_readIGRF14(igrfFile,yearDecimal);
+
+% Initial Greenwich sidereal angle [rad]
+theta_G0 = SAD53_GMST(t0);
+
+% Magnetic field preallocation
+Nmag = length(tOrbit);
+BN = zeros(Nmag,3);
+
+% Magnetic field along the orbit
+for k = 1:Nmag
+
+    % Inertial position [m]
+    r_inertial = rN(k,:)'*1000;
+
+    % Magnetic field in ECI [nT]
+    B_nT = MagneticField_perturbation( ...
+        r_inertial,tOrbit(k), ...
+        g_matrix,h_matrix,theta_G0);
+
+    % Magnetic field in ECI [T]
+    BN(k,:) = B_nT'*1e-9;
+
+end
+
+% Magnetic field magnitude [T]
+B_mag = vecnorm(BN,2,2);
+
+% Magnetic field signal for Simulink
+BN_ts = timeseries(BN,tOrbit);
 
 %% 5. SSO validation - 30 days
 % In section 2 we evaluated inclination to obtain a SSO. Now we wnat to
@@ -189,16 +229,16 @@ end
 R = 0.854;       % [m] - Radius
 h_bus = 1.85;        % [m] - Height 
 
-a = deg2rad(60);
-N_body1 = [1 0 0];
-N_body2 = [cos(a) sin(a) 0];
-N_body3 = [-cos(a) sin(a) 0];
-N_body4 = [-1 0 0];
-N_body5 = [-cos(a) -sin(a) 0];
-N_body6 = [cos(a) -sin(a) 0];
-N_body7 = [0 0 1];
-N_body8 = [0 0 -1];
+alpha_hex = deg2rad(60);
+N_body1 = [1;0;0];
+N_body2 = [cos(alpha_hex);sin(alpha_hex);0];
+N_body3 = [-cos(alpha_hex);sin(alpha_hex);0];
+N_body4 = [-1;0;0];
+N_body5 = [-cos(alpha_hex);-sin(alpha_hex);0];
+N_body6 = [cos(alpha_hex);-sin(alpha_hex);0];
 
+N_body7 = [0;0;1];
+N_body8 = [0;0;-1];
 A_body1 = R*h_bus;
 A_body2 = R*h_bus;
 A_body3 = R*h_bus;
@@ -215,16 +255,14 @@ rho_d_body   = 0.1;  % Diffuse reflection
 rho_s_panel  = 0.1;
 rho_d_panel  = 0.1;
 
-% Initial assumption: CM centred in [0 0 0] ( = geometric centre)
-rCM_B = [0 0 0]';
 
 % Distance from geometric centre
-rF_body1 = R * cos(a/2) * N_body1;
-rF_body2 = R * cos(a/2) * N_body2;
-rF_body3 = R * cos(a/2) * N_body3;
-rF_body4 = R * cos(a/2) * N_body4;
-rF_body5 = R * cos(a/2) * N_body5;
-rF_body6 = R * cos(a/2) * N_body6;
+rF_body1 = R*cos(alpha_hex/2)*N_body1;
+rF_body2 = R*cos(alpha_hex/2)*N_body2;
+rF_body3 = R*cos(alpha_hex/2)*N_body3;
+rF_body4 = R*cos(alpha_hex/2)*N_body4;
+rF_body5 = R*cos(alpha_hex/2)*N_body5;
+rF_body6 = R*cos(alpha_hex/2)*N_body6;
 rF_body7 = h_bus/2 * N_body7;
 rF_body8 = h_bus/2 * N_body8;
 
@@ -242,11 +280,31 @@ z_pan = -0.20;    % [m] height of the panel plane from the geometric centre of t
 apothem = R*cosd(30);              % 0.7396 m
 r_pan   = apothem + a_pan/2;       % 1.4146 m
 
+% CM
+mb = 905;
+mp = 25;
+
+M_sat = mb + 3*mp;
+
+
+zCM = 3*mp*z_pan/M_sat;
+
+rCM_B = [0;0;zCM];
+%% Residual magnetic dipole
+
+% Residual dipole magnitude [A*m^2]
+m_res = 3.5e-3*M_sat;
+
+% Assumed dipole direction in body frame
+m_hat_B = [1;1;1]/sqrt(3);
+
+% Residual magnetic dipole vector [A*m^2]
+m_res_B = m_res*m_hat_B;
 % Panels are attached to lateral faces 1, 3 and 5
 phi_pan = deg2rad([0 120 240]);    % [rad]
-
+%%
 % Normals: panels lie in the x_B-y_B plane, so each face points along +z_B or -z_B
-N_panel1 = [0;0; 1];  
+N_panel1 = [0;0; 1];   % every panel is on the plane xb-yb with a face  pointing toward Zb
 N_panel2 = [0;0;-1];   % panel 1 (phi = 0 deg): upper / lower face
 N_panel3 = [0;0; 1];  
 N_panel4 = [0;0;-1];   % panel 2 (phi = 120 deg)
@@ -264,31 +322,32 @@ A_panel6 = A_panel1;
 % Face centres from the geometric centre (both faces of a panel share the
 % same centre because the panel thickness is neglected)
 rF_panel1 = [r_pan*cos(phi_pan(1)); r_pan*sin(phi_pan(1)); z_pan];  % [ 1.4146;  0.0000; -0.20]
-rF_panel2 = rF_panel1;
+rF_panel2 = rF_panel1; % we are neglecting the third dimension
 rF_panel3 = [r_pan*cos(phi_pan(2)); r_pan*sin(phi_pan(2)); z_pan];  % [-0.7073;  1.2251; -0.20]
 rF_panel4 = rF_panel3;
 rF_panel5 = [r_pan*cos(phi_pan(3)); r_pan*sin(phi_pan(3)); z_pan];  % [-0.7073; -1.2251; -0.20]
 rF_panel6 = rF_panel5;
+%% Lever arms with respect to the centre of mass
+
+% Bus faces
+rF_body1 = rF_body1 - rCM_B;
+rF_body2 = rF_body2 - rCM_B;
+rF_body3 = rF_body3 - rCM_B;
+rF_body4 = rF_body4 - rCM_B;
+rF_body5 = rF_body5 - rCM_B;
+rF_body6 = rF_body6 - rCM_B;
+rF_body7 = rF_body7 - rCM_B;
+rF_body8 = rF_body8 - rCM_B;
+
+% Solar panel faces
+rF_panel1 = rF_panel1 - rCM_B;
+rF_panel2 = rF_panel2 - rCM_B;
+rF_panel3 = rF_panel3 - rCM_B;
+rF_panel4 = rF_panel4 - rCM_B;
+rF_panel5 = rF_panel5 - rCM_B;
+rF_panel6 = rF_panel6 - rCM_B;
 
 % Run Simulink
 tf = 1000;
 dt = 0.1;
 
-sim_options.SolverType = 'Fixed-step';   % Set the solver type to Fixed-step
-sim_options.Solver     = 'ode4';         % Select ode4 as solver
-sim_options.FixedStep  = 'dt';           % Select a time step of 0.1 s
-sim_options.StartTime  = '0';            % Start from 0 seconds [default]
-sim_options.StopTime   = 'tf';           % End the simulation at t=100s
-
-res = sim('ProjectSimulink_v1.slx', sim_options);
-
-w = res.w;
-t = res.t;
-A = res.A;
-
-figure('Name','DCM kinematics simulation results (Omega)');
-plot(t, w, 'LineWidth', 1.5);
-grid on; 
-legend(["$\omega_{x}$", "$\omega_{y}$", "$\omega_{z}$"], 'Interpreter', 'latex');
-xlabel('t [s]', 'Interpreter','latex');
-ylabel('$\omega$ [rad/s]', 'Interpreter', 'latex');
