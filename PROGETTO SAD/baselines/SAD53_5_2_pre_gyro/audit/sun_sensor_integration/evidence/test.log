@@ -1,0 +1,44 @@
+MATLAB 26.2.0.3433840 (R2026b) Update 1 maca64, Simulink 26.2, license test 1
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+All 5 Sun Sensor reference frames initialized
+Solver ode4 dt 0.100 tf 5918.900000000001 T 5918.845152707967 table end 5918.900000000001; input interpolation r/B on/on
+Non-regression t max abs delta 0
+Non-regression C max abs delta 0
+Non-regression raw max abs delta 0
+Non-regression w max abs delta 0
+Non-regression gg max abs delta 0
+Non-regression mg max abs delta 0
+Non-regression sun max abs delta 0
+Non-regression light max abs delta 0
+Non-regression r max abs delta 0
+Non-regression B max abs delta 0
+Inputs: Sun [3 1 59190], C [3 3 59190], light logical, max body transform residual 0
+SS1 valid ticks 0 flagDiff 0 idealDelta 0 deg measureDelta 0 deg std noise raw [0.0099857897 0.01000431] deg
+SS2 valid ticks 16191 flagDiff 0 idealDelta 7.10542736e-15 deg measureDelta 0 deg std noise raw [0.0099881647 0.009995345] deg
+SS3 valid ticks 0 flagDiff 0 idealDelta 0 deg measureDelta 0 deg std noise raw [0.0099742293 0.0099916925] deg
+SS4 valid ticks 38736 flagDiff 0 idealDelta 7.10542736e-15 deg measureDelta 0 deg std noise raw [0.010016617 0.010031995] deg
+SS5 valid ticks 0 flagDiff 0 idealDelta 0 deg measureDelta 0 deg std noise raw [0.010004444 0.0099506201] deg
+SS4 initial ideal [0 0], valid 1. Light multiplicity 0:5 [0 22545 16191 0 0 0], 38736 lit ticks, 100% covered
+Eclipse first invalid ticks 1879.3, exit ticks 3924.7, reacquired mask [false false false true false], switches in valid mask 3
+PASS nominal integration and non-regression
+Diagnostic look at SS1: mask [true false false false false], selected ideal [3.18055468e-15 0] deg
+Diagnostic look at SS2: mask [false true false false false], selected ideal [0 0] deg
+Diagnostic look at SS3: mask [false false true false false], selected ideal [-3.18055468e-15 0] deg
+Diagnostic look at SS4: mask [false false false true false], selected ideal [0 0] deg
+Diagnostic look at SS5: mask [false false false false true], selected ideal [0 0] deg

@@ -1,0 +1,24 @@
+MATLAB 26.2.0.3433840 (R2026b) Update 1 maca64, Simulink 26.2 License 1
+All 5 Sun Sensor reference frames initialized
+FOV 78 rays per unit (24 ideal inclusive boundary per unit), exact rejects [7 0 7 0 0], mismatches away 0, max angle residual 1.42e-14 deg
+COVERAGE dirs 10000 comparisons 50000 mismatches 0 multiplicity [0 5232 4574 194 0 0], panelBlocked [0 0 0 0 0] after [0 5232 4574 194 0 0]
+PASS FOV with boundary precision recorded and coverage
+HOLD SS1 fine/tick step deviation 1.56e-15/1.42e-15 s, held difference 0, zero 0, loss 0.50 reacquire 0.80 s, reacq angle error 0.0101704 deg
+HOLD SS2 fine/tick step deviation 1.56e-15/1.42e-15 s, held difference 0, zero 0, loss 2.50 reacquire 2.80 s, reacq angle error 0.0220814 deg
+HOLD SS3 fine/tick step deviation 1.56e-15/1.42e-15 s, held difference 0, zero 0, loss 4.50 reacquire 4.80 s, reacq angle error 0.00732993 deg
+HOLD SS4 fine/tick step deviation 1.56e-15/1.42e-15 s, held difference 0, zero 0, loss 6.50 reacquire 6.80 s, reacq angle error 0.00780589 deg
+HOLD SS5 fine/tick step deviation 1.56e-15/1.42e-15 s, held difference 0, zero 0, loss 8.50 reacquire 8.80 s, reacq angle error 0.00533764 deg
+PASS all sensor holds, eclipse and reacquisition
+NOISE seed start 101, N 3000/channel, max abs(mean) 0.000360693438, sigma range 0.00990284123 0.010294945, max ACF 1:10 0.0547253504, max synchronous raw cross 0.0190374489
+NOISE seed start 1101, N 3000/channel, max abs(mean) 0.000300018244, sigma range 0.00992053069 0.0101527162, max ACF 1:10 0.0481754325, max synchronous raw cross 0.0166931821
+NOISE seed start 2101, N 3000/channel, max abs(mean) 0.000360974222, sigma range 0.00978349856 0.0100514652, max ACF 1:10 0.0453289029, max synchronous raw cross 0.0167187224
+NOISE seed start 3101, N 3000/channel, max abs(mean) 0.000479278685, sigma range 0.00979929373 0.0102227921, max ACF 1:10 0.0635972754, max synchronous raw cross 0.020148877
+NOISE pooled SS1 X/Y mean 0.000140782554 5.71173139e-05 sigma 0.0100891917 0.00990782624 var 0.00010179179 9.81650208e-05, max ACF X/Y 0.0175871245 0.0151884784, rhoXY 0.0103797563
+NOISE pooled SS2 X/Y mean -6.38336354e-06 0.000116669071 sigma 0.00998820283 0.0099811948 var 9.97641958e-05 9.96242496e-05, max ACF X/Y 0.0141536752 0.0203212509, rhoXY 0.0154092034
+NOISE pooled SS3 X/Y mean -6.59691874e-05 8.69794299e-05 sigma 0.00997164922 0.00999239405 var 9.94337882e-05 9.98479388e-05, max ACF X/Y 0.0219284349 0.0110277167, rhoXY 0.0196251059
+NOISE pooled SS4 X/Y mean -1.00025513e-05 -1.87897346e-05 sigma 0.0100045439 0.0100275961 var 0.000100090899 0.000100552683, max ACF X/Y 0.00865334107 0.0130364152, rhoXY -0.00944116227
+NOISE pooled SS5 X/Y mean -3.64304029e-05 -7.06857826e-05 sigma 0.0100049906 0.0100113822 var 0.000100099837 0.000100227773, max ACF X/Y 0.0154930201 0.0165862894, rhoXY 0.0153178642
+NOISE raw cross lag 1:10 max 0.0127481556 (off diagonal)
+NOISE total valid 12000/channel, raw synchronized 60004/channel, max offdiag 0.00718466212
+PASS pooled and per-sequence sensor noise
+PASS sensor checks
