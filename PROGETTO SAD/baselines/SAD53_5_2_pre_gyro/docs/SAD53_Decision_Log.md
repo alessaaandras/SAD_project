@@ -1,6 +1,6 @@
 # SAD-53 — Decision Log & Handoff
 
-**Rev. 5.2 — 4 dicembre 2026.** Decisioni del gruppo e checkpoint pre-gyro. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 5.3 — 9 dicembre 2026 · M8.1.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Cronologia preservata
 
@@ -47,7 +47,7 @@ Le vecchie procedure di handoff proponevano di completare SRP e integrare sensor
 - Confermare distribuzione delle masse equivalenti, dipolo residuo e direzione, condizioni atmosferiche/ottiche e sensibilità in detumble e slew.
 - Definire livello di precisione per epoca, ora solare media, ECI/ECEF e modello di campo da usare anche nel magnetometro.
 - Decidere la politica numerica per il bordo FOV e discutere con il gruppo la gestione dei duplicati sul repository condiviso.
-- Acquisire dati reali di gyro, magnetometro e CMG. Non attribuire ai modelli assenti una validazione in base ai soli riferimenti hardware.
+- Confermare la variante gyro ARIETIS-NS / Astrix NS, ottenere l’harness gyro e la provenienza della fixture magnetometro. Restano da acquisire i dati effettivi del CMG.
 
 ## 4. Roadmap: Sensor Suite Fidelity Review (SSFR)
 
@@ -67,8 +67,24 @@ Queste attività sono pianificate e **non risultano eseguite**. Le semplificazio
 
 ## 5. Punto di ripartenza approvato
 
-**Acquisizione e verifica dei modelli di giroscopio e magnetometro.** Richiedere sorgenti, datasheet/versione, stati, input/output, frame e unità, frequenze, timestamp, seed, bias e conversioni ARW/RRW applicabili, criteri ed evidenze di test. Per il magnetometro distinguere campo vero in N, trasformazione in B, errori di misura e contaminazioni del veicolo.
+**Completamento M8 e preparazione delle verifiche di giroscopio e magnetometro.** Richiedere sorgenti, datasheet/versione, stati, input/output, frame e unità, frequenze, timestamp, seed, bias e conversioni ARW/RRW applicabili, criteri ed evidenze di test. Per il magnetometro distinguere campo vero in N, trasformazione in B, errori di misura e contaminazioni del veicolo.
 
 Dopo il banco di verifica di questi sensori, preparare le misure solari valide in B, allineare i timestamp e costruire l'Attitude Determination (TRIAD pianificato e gestione dell'eclissi da definire). Cinque sensori solari osservano un'unica direzione fisica e non forniscono da soli l'assetto completo.
 
-CMG e steering/saturazioni, detumble, slew e puntamento stabilizzato sono sviluppi successivi distinti. Lab 9 guida la determinazione, Lab 10/11 gli attuatori e il controllo. Stato di condivisione GitHub/Overleaf e consegne dei colleghi da confermare; nessuna pubblicazione esterna è attestata dai report locali.
+CMG e steering/saturazioni, detumble, slew e puntamento stabilizzato sono sviluppi successivi distinti. Lab 9 guida la determinazione, Lab 10/11 gli attuatori e il controllo. Il checkpoint pre-gyro è pubblicato sul branch release con PR #1 in bozza. M8.1 ha predisposto un branch locale Phase II.
+
+## 6. Phase II — Responsabilità e milestone
+
+**Meeting dell’8 dicembre 2026.** Francesco Iorio cura verifica e integrazione di giroscopio e magnetometro, misalignment dei Sun Sensors e consolidamento della Sensor Suite. Una collega cura l’Attitude Determination, un collega gli attuatori e una collega il controllo.
+
+| Milestone | Attività e stato |
+|---|---|
+| M8 | Sensor Models Acquisition & Review. Tre contributi registrati come INCOMING. M8.1 ha completato migrazione e verifica nominale della baseline. Il riesame delle consegne resta aperto. |
+| M9 | Gyroscope Verification & Integration. Chiarire variante, init e contratto del banco. |
+| M10 | Magnetometer Verification & Integration. Definire origine della fixture e confronto indipendente. |
+| M11 | Sun Sensors Misalignment. Riesaminare il montaggio ottico della suite Leonardo S3. |
+| M12 | Sensor Suite Consolidation. Fissare frame, timestamp e uscite. |
+| M13 | Integrated Sensor Suite Verification. Provare la suite integrata. |
+| M14 | Attitude Determination Handoff. Consegnare interfacce ed evidenze alla responsabile AD. |
+
+Il 9 dicembre è stata adottata l’opzione C con clone dedicato e backup verificato. Il ramo locale `phase-ii/sensor-suite` deriva dal commit pre-gyro `cd026633109ae743d3c4e7725c5c79a04ece38df`. M11 anticipa il solo studio del misalignment solare. La SSFR resta PLANNED nella collocazione del §4. [Rapporto M8.1](../audit/migration_m8_1/SAD53_M8_1_Migration_Report.md)

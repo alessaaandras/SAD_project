@@ -1,6 +1,6 @@
 # SAD-53 — Verification Register
 
-**Rev. 5.2 — 4 dicembre 2026.** Registro per il checkpoint pre-gyro. I risultati storici restano associati alle revisioni provate. Le prove del salvataggio corrente e del pacchetto sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
+**Rev. documentale 5.3 — 9 dicembre 2026 · M8.1.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove del salvataggio corrente e del pacchetto sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
 
 ## 1. Versioni e natura delle evidenze
 
@@ -11,13 +11,13 @@
 | R | System Reverification, 3 dicembre | Identica fase C per i sorgenti operativi considerati. [Report R](../audit/SAD53_System_Reverification_Report.md), `audit/reverification/evidence/originals-before.sha256`, `plant.log`, `sensors.log`, `entry-{root,foreign}.log` |
 | S | Sun Sensor Integration, prove 3 dicembre e salvataggio 4 dicembre | Modello e caller della fase di integrazione. [Report S](../audit/SAD53_SunSensor_Integration_Report.md), `audit/sun_sensor_integration/evidence/after.sha256`, `test.log`, `structure.log` |
 
-Gli hash correnti di modello e caller coincidono con S, quelli del testbench e degli altri sorgenti coincidono con le versioni pertinenti nel manifest S. A, C e R riguardano fasi precedenti per modello/caller. Il testbench di R è ancora quello corrente; la prova S confronta copia e connessioni dei dieci sottosistemi, poi prova il globale e la non regressione della pianta. Le prove R di invarianti e convergenza restano attribuite a R, con evidenza di non regressione S sul run nominale corrente. Nessuna estensione automatica dei PASS a scenari non provati.
+Il caller corrente conserva lo SHA-256 della fase S. Il globale di S è `c7789ea7…`, quello M1/M2 è `82183c53…` e quello operativo Rev. 5.2 è `8a69f4b4…`. Il testbench di R conserva lo stesso hash del banco operativo. I casi R su invarianti e convergenza restano attribuiti alla pianta R. I confronti S, M1/M2, Rev. 5.2 e M8.1 riguardano il rispettivo run nominale e le grandezze registrate.
 
-Identità completa, hash e trasferimento in [Local Workspace](../SAD53_Local_Workspace.md). Copie dei documenti precedenti in `audit/documentation_consolidation/before/`; confronto statico delle revisioni in `audit/documentation_consolidation/provenance.txt`.
+Identità completa, hash e trasferimento in [Local Workspace](../SAD53_Local_Workspace.md). Le copie dei documenti precedenti e il confronto storico sono indicati nella [mappa delle evidenze](../audit/migration_m8_1/Evidence_Map.md).
 
 PASS indica rispetto del criterio dichiarato; FAIL uno scostamento misurato; BLOCKED l'arresto prima della prova; NOT RUN una verifica non eseguita. La gravità dei rilievi è indipendente dalla certezza. Ispezione SLX e confronto hash sono evidenze statiche; i log MATLAB/Simulink attestano i run. Benchmark MATLAB/Python sono esplicitamente separati dalle esecuzioni originali.
 
-Per il modello operativo successivo a S, il [report M1/M2](../audit/SAD53_Interface_Layout_Report.md) documenta il passaggio a tre vettori. Il [piano di rilascio](../audit/SAD53_Current_Non_Regression_Report.md) registra il PASS della prova nominale sul salvataggio corrente dopo il riordino delle porte. Il riordino del filesystem non ha richiesto una nuova simulazione.
+Per il modello operativo successivo a S, il [report M1/M2](../audit/SAD53_Interface_Layout_Report.md) documenta il passaggio a tre vettori. Il [piano di rilascio](../audit/SAD53_Current_Non_Regression_Report.md) registra il PASS della prova nominale sul salvataggio corrente dopo il riordino delle porte. M8.1 ha eseguito una nuova prova nominale con lo stesso binario. [rapporto M8.1](../audit/migration_m8_1/SAD53_M8_1_Migration_Report.md).
 
 ## 2. Ambiente e configurazioni
 
@@ -137,3 +137,17 @@ A conserva anche copertura MATLAB/Python a 50.000 direzioni con molteplicità [2
 Classe large e DCM implementate; due momenti motivati nei casi provati; un'orbita completa e cinque Sun Sensors integrati verificati. **NOT RUN** prestazioni controllato/libero e P95≤0,5°, detumble/slew/puntamento stabilizzato, attuazione CMG, preparazione dei versori misurati e Attitude Determination.
 
 Il prossimo checkpoint consiste nell'acquisizione e verifica di gyro/magnetometro e relative interfacce, poi preparazione delle misure e algoritmo di determinazione. Chiusura prestazionale ADCS, stima in eclissi, reference roll, saturazioni/steering CMG e controllo restano sviluppi distinti.
+
+## M8.1 — Migrazione e non regressione nominale
+
+Il 9 dicembre 2026 il clone ha risolto singolarmente i 17 file del manifest con `which -all` da directory neutra. SHA-256 identici prima e dopo il batch. MATLAB R2026b Update 1 (build 26.2.0.3433840), Simulink 26.2, macOS `maca64`. Checkout Simulink riuscito. I 1.201 campioni di ciascuno tra `rN_ts`, `vN_ts` e `BN_ts` coprono [0, 5.918,9] s.
+
+**PASS nominale** con `ode4`, passo 0,1 s, le IC pre-gyro, Gravity Gradient e magnetico attivi, SRP inattiva. Per le 26 serie del comparatore di Rev. 5.2, classi, dimensioni, tempi e valori coincidono esattamente su 59.190 tick. Massimo scarto assoluto 0. Le tre porte solari hanno forma `[5 1 59190]`, validità logica e angoli double. Conteggi SS1–SS5 `[0 16191 0 38736 0]`. Il test usa il globale nominale e risolve il banco solare sul path. Le prove isolate del banco e dei contributi incoming restano distinte. [Log MATLAB](../audit/migration_m8_1/nominal.log) · [Rapporto M8.1](../audit/migration_m8_1/SAD53_M8_1_Migration_Report.md)
+
+| ID e priorità storica | Stato M8.1 | Riscontro e prossimo controllo |
+|---|---|---|
+| CFG-01 · major | Aperto, statico | `incoming/gyroscope/gyroscope.slx` usa `Ts` e `sensors.gyro` mentre `gyroscope.m` popola `gyro`. Acquisire harness e parametri usati dal collega prima della compilazione isolata. Rif. Lab 8 e libro, fig. 6.31. |
+| CFG-02 · major | Aperto, provenienza non dimostrata | `incoming/magnetometer/B_N_test_ts.mat` contiene una timeseries e `tf_mag`. Acquisire generatore, frame e unità e provare una DCM nota diversa da identità. Il datasheet è ora disponibile fra gli incoming. Rif. Lab 8 e Technical Baseline, §3. |
+| CFG-03 · minor | Risolto, documentale | Il §1 riconcilia gli hash S, M1/M2 e Rev. 5.2. Riscontro con i manifest e il log M8.1. |
+
+Le classificazioni storiche di RV-01 e RV-02 sono conservate.

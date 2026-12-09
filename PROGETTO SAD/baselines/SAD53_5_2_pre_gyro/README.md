@@ -1,6 +1,6 @@
 # SAD-53 — Spacecraft Attitude Dynamics & Control
 
-**Rev. 5.2 — 4 dicembre 2026.** Checkpoint pre-gyro per la revisione del gruppo. Per avvio, convenzioni e richieste di riconciliazione vedere il [passaggio di consegne](docs/SAD53_Team_Handoff_IT.md), con il confronto delle perturbazioni, il contratto delle variabili e la geometria dei cinque sensori.
+**Rev. documentale 5.3 — 9 dicembre 2026 · M8.1.** Baseline funzionale pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
 
 Politecnico di Milano · Gruppo 53 · A.A. 2026–2027 · Consegna ufficiale 7 gennaio 2027.
 
@@ -15,7 +15,7 @@ La pianta accoppia dinamica e cinematica DCM N→B. Gravity Gradient e Magnetic 
 | Perturbazioni | GG + magnetico motivati quantitativamente nello scenario provato; sensitività nelle manovre pendente |
 | SRP / drag | SRP commentata con anomalia del braccio rinviata; drag nello script comparativo |
 | Sun Sensors | Cinque unità rettangolari con rumore e sampling; banco isolato e integrazione nominale verificati. Semplificazioni hardware provvisorie |
-| Gyro / magnetometro | Modelli operativi da acquisire e verificare |
+| Gyro / magnetometro | Contributi acquisiti in [incoming](incoming/README.md). Verifica a banco e integrazione previste in M9/M10 |
 | Attitude Determination | Preparazione misure e TRIAD pianificati |
 | CMG e controllo | Sviluppi futuri per detumble, slew e puntamento su tre assi |
 
@@ -26,6 +26,8 @@ Il corso richiede classe large, DCM, Sun Sensor e CMG assegnati secondo il regis
 Sun-pointing `+z_B`, cinque Leonardo S3 e target proposto P95≤0,5° in luce dopo acquisizione sono scelte del gruppo. Il riferimento completo di rollio e il criterio di acquisizione restano da formalizzare. Il PDF imaging/nadir iniziale è storico.
 
 ## Architettura e avvio
+
+La radice applicativa nel clone è `PROGETTO SAD/baselines/SAD53_5_2_pre_gyro/`. Il branch locale `phase-ii/sensor-suite` parte dal commit `cd026633109ae743d3c4e7725c5c79a04ece38df`. Aprire una sessione MATLAB su questa radice. Sul Mac l’alias Finder `SAD-53 — Avvio MATLAB` nella cartella `~/Desktop/MATLAB/` apre direttamente la radice applicativa. Le istruzioni del clone sono in [AGENTS.md](../../../AGENTS.md).
 
 `SAD53_MAIN_SCRIPT.m` prepara orbita, dati ambientali e parametri sensori; l'avvio di Simulink è separato. A livello radice di `ProjectSimulink_V1.slx` sono presenti `Enviroment` (nome effettivo), `Governing Equations`, `Kinematics` e `Sun Sensors`. La DCM vera serve alla generazione fisica delle misure. Le uscite sensore sono validità e due angoli locali per unità.
 
@@ -51,12 +53,14 @@ Per l'analisi dei momenti usare esplicitamente `run(fullfile(projectRoot,'torque
 
 ## Documenti e prossima attività
 
+M8.1 ha verificato i 17 sorgenti e la risoluzione univoca da directory neutra. La non regressione nominale ha dato 26 serie identiche su 59.190 tick. [Rapporto M8.1](audit/migration_m8_1/SAD53_M8_1_Migration_Report.md) · [Mappa delle evidenze](audit/migration_m8_1/Evidence_Map.md)
+
 - [Technical Baseline](docs/SAD53_Technical_Baseline.md) — modelli, parametri, frame e interfacce.
 - [Verification](docs/SAD53_Verification.md) — revisioni provate, criteri, risultati e anomalie.
 - [Decision Log](docs/SAD53_Decision_Log.md) — cronologia, decisioni approvate e rinvii.
 - [Local Workspace](SAD53_Local_Workspace.md) — inventario, hash, entry point e trasferimento ChatGPT.
 
-**Punto di ripartenza:** acquisire e verificare i modelli di giroscopio e magnetometro, con datasheet, frame, unità, timestamp, campionamenti e budget d'errore. Poi preparare le misure e l'Attitude Determination, inclusa la gestione dell'eclissi. CMG, detumble, slew e puntamento stabilizzato restano sviluppi distinti.
+**Punto di ripartenza.** Completare M8 sui contratti e sulle dipendenze degli incoming. Per il gyro risolvere la discrepanza ARIETIS-NS / Astrix NS e acquisire l’harness del collega. Per il magnetometro ricostruire la provenienza dell’ingresso di prova. Responsabilità e milestone M8–M14 sono nel [Decision Log](docs/SAD53_Decision_Log.md#6-phase-ii--responsabilità-e-milestone).
 
 **Roadmap — SSFR (PLANNED):** dopo l'integrazione dei Sun Sensors, del giroscopio e del magnetometro e dopo una prima implementazione dell'Attitude Determination, prima della validazione finale della determinazione d'assetto. Riesaminare i datasheet; separare accuratezza complessiva, precisione, rumore casuale ed errori sistematici; valutare bias, misalignment, scale factor, quantizzazione, latenza e fenomeni hardware pertinenti; evitare doppi conteggi; propagare gli errori sensoriali sull'assetto e confrontarli con i requisiti di puntamento. Introdurre solo affinamenti fisicamente giustificati e rilevanti per le prestazioni.
 
