@@ -1,9 +1,10 @@
 # SAD-53 — Istruzioni operative Phase II
 
-**Rev. 3.0 — 9 dicembre 2026 · M8.1.** Baseline funzionale Rev. 5.2 pre-gyro.
+**Rev. 3.1 — 10 dicembre 2026 · Procedura checkpoint.** Baseline funzionale Rev. 5.2 pre-gyro.
 
 - Il clone lavora su `phase-ii/sensor-suite`, creato da `cd026633109ae743d3c4e7725c5c79a04ece38df`. Radice applicativa unica `PROGETTO SAD/baselines/SAD53_5_2_pre_gyro/`. Entry point `SAD53_MAIN_SCRIPT.m`, poi `ProjectSimulink_V1.slx`. Lo script torque è un’analisi separata.
 - Prima di lavorare leggere README, Local Workspace e solo le sezioni pertinenti di Technical Baseline, Verification Register e Decision Log nella radice applicativa. Consultare selettivamente report storici e PDF estesi quando servono. La mappa in `audit/migration_m8_1/Evidence_Map.md` indica archivi, driver e riferimenti.
+- Per preparare o pubblicare un checkpoint SAD-53, seguire la [Procedura checkpoint](PROGETTO%20SAD/baselines/SAD53_5_2_pre_gyro/docs/SAD53_Checkpoint_Procedure.md). La pubblicazione richiede approvazione esplicita del pacchetto preparato.
 - Conservare DCM N→B. Dichiarare stati, I/O, frame, unità, origine, segni, ipotesi, IC, solver e campionamenti prima dell’implementazione. Distinguere pianta continua, misure ideali e reali, stima e controllo discreto. Riutilizzare blocchi standard coerenti con il corso.
 - Usare percorsi espliciti con `fullfile`. Tenere `incoming/`, riferimenti, modelli condivisi omonimi e copie storiche fuori dal path operativo. Evitare `genpath` indiscriminato e `savepath`. In M8.1 gyro, magnetometro e SunSensor_review sono INCOMING. Verificare separatamente dipendenze, frame e varianti hardware.
 - In audit controllare callback, licenze, toolbox, path e I/O prima di eseguire. Usare sessioni isolate, con cache, codegen e risultati sotto `.runtime/` del clone o in area diagnostica separata. Per prove riproducibili registrare hash, criterio, condizioni, risultati e output. Conservare storia e distinzione tra lettura statica, benchmark, prove storiche e nuove prove.

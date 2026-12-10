@@ -1,6 +1,6 @@
 # SAD-53 — Local Workspace
 
-**Rev. documentale 5.3 — 9 dicembre 2026 · M8.1.** Checkpoint funzionale pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026.
+**Rev. documentale 5.4 — 10 dicembre 2026 · Procedura checkpoint.** Baseline funzionale pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
 
 ## Percorsi e Git
 
@@ -9,8 +9,9 @@
 | Clone | `~/Desktop/MATLAB/SAD53_Phase_II/` |
 | Radice applicativa unica, relativa al clone | `PROGETTO SAD/baselines/SAD53_5_2_pre_gyro/` |
 | Alias Finder | `~/Desktop/MATLAB/SAD-53 — Avvio MATLAB`, verificato sulla radice applicativa |
-| Branch locale e HEAD di partenza | `phase-ii/sensor-suite`, senza upstream, da `cd026633109ae743d3c4e7725c5c79a04ece38df` |
-| Remote | `https://github.com/alessaaandras/SAD_project.git` |
+| Configurazione Git in M8.1 | Branch `phase-ii/sensor-suite` creato da `cd026633109ae743d3c4e7725c5c79a04ece38df` e inizialmente privo di upstream |
+| Configurazione Git al 10 dicembre 2026 | Branch `phase-ii/sensor-suite` con upstream `origin/phase-ii/sensor-suite` |
+| Remote `origin` | `https://github.com/alessaaandras/SAD_project.git` |
 | Workspace originale | `~/Desktop/MATLAB/PROGETTO SAD/`, conservato in attesa di una copia indipendente verificata |
 | Archivio storico | `~/Desktop/MATLAB/SAD53_Backup_2026-12-09_M8.1/PROGETTO SAD/`, con manifest storico `SHA256SUMS` nella directory superiore |
 | Evidenze e copia prima del riordino | `M8.1_evidence/` accanto al sottoalbero storico, con manifest proprio |
@@ -24,6 +25,8 @@ Eseguire `SAD53_MAIN_SCRIPT.m` dalla radice applicativa o con percorso completo,
 `incoming/` conserva i contributi originali e la provenienza a livello di singolo file. La selezione locale completa di PDF per M8 e AD resta in `references/`. Usare `.runtime/` alla radice del clone per cache, codegen, preferenze isolate e output diagnostici delle prove future. `.git/info/exclude` esclude `/.runtime/`, la copia applicativa di `references/` e `.DS_Store` anche nelle directory antenate. Gli ignore tracciati coprono già cache, MAT di audit e metadati di piattaforma. [Inventario incoming](incoming/README.md)
 
 ## Tracciabilità
+
+GitHub è la fonte autorevole per ChatGPT della configurazione pubblicata. Per identificare una configurazione riproducibile, usare il repository, il branch e lo SHA del commit. Dot è configurato per il monitoraggio quotidiano dei branch e della documentazione alle 22:00 `Europe/Rome`, esclusivamente in lettura. La prima esecuzione automatica resta da confermare. [Procedura checkpoint](docs/SAD53_Checkpoint_Procedure.md)
 
 Report indispensabili, manifest e log selezionati restano nel clone. La mappa riporta i percorsi per recuperare i riferimenti storici completi, i driver, il comparatore e il materiale non distribuito. Il log MATLAB M8.1 e i driver sono in `audit/migration_m8_1/`. Consultare il rapporto per la lista esatta dei file destinati a ChatGPT. [Mappa delle evidenze](audit/migration_m8_1/Evidence_Map.md) · [Rapporto M8.1](audit/migration_m8_1/SAD53_M8_1_Migration_Report.md)
 
