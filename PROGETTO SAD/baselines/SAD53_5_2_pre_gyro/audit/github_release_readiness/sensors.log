@@ -1,0 +1,39 @@
+All 5 Sun Sensor reference frames initialized
+
+LEONARDO S3 - GEOMETRIC COVERAGE
+Coverage: 100.00000 %
+Uncovered directions: 0 / 50000
+
+PANEL OBSTRUCTION TEST
+Coverage before: 100.00000 %
+Coverage after:  100.00000 %
+Directions lost: 0 / 50000
+Sensor 1: 0 rays obstructed
+Sensor 2: 0 rays obstructed
+Sensor 3: 0 rays obstructed
+Sensor 4: 0 rays obstructed
+Sensor 5: 0 rays obstructed
+PASS Coverage_leonardo
+All 5 Sun Sensor reference frames initialized
+FOV_Test stimulus 6 samples, duration 5 s
+PASS FOV_Test
+All 5 Sun Sensor reference frames initialized
+Sampling_Test stimulus 401 samples, duration 4 s
+PASS Sampling_Test
+All 5 Sun Sensor reference frames initialized
+
+SUN SENSOR NOISE VALIDATION
+Mean error X: -0.000082 deg
+Mean error Y: 0.000035 deg
+Standard deviation X: 0.010076 deg
+Standard deviation Y: 0.009946 deg
+Variance X: 0.00010153 deg^2
+Variance Y: 0.00009892 deg^2
+X-Y correlation: 0.062310
+
+ECLIPSE VALIDATION
+Maximum X output: 0.000000 deg
+Maximum Y output: 0.000000 deg
+Eclipse validation passed
+Noise samples 1021, eclipse exact zero
+PASS Noise_Test

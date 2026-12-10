@@ -1,0 +1,62 @@
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+All 5 Sun Sensor reference frames initialized
+after MATLAB 26.2.0.3433840 (R2026b) Update 1 Simulink 26.2 arch maca64 license 1
+after tf 5918.9 dt 0.1 tOrbitEnd 5918.9
+Port 3: name SS_valid data class logical size [5 1 59190] sample count 59190
+Port 4: name SS_alpha_x data class double size [5 1 59190] sample count 59190
+Port 5: name SS_alpha_y data class double size [5 1 59190] sample count 59190
+after valid counts [0 16191 0 38736 0], x data size [59190 5]
+COMPARE t maxAbs 0 exact 1
+COMPARE gg maxAbs 0 exact 1
+COMPARE mag maxAbs 0 exact 1
+COMPARE w maxAbs 0 exact 1
+COMPARE C maxAbs 0 exact 1
+COMPARE raw maxAbs 0 exact 1
+COMPARE sun maxAbs 0 exact 1
+COMPARE light maxAbs 0 exact 1
+COMPARE valid maxAbs 0 exact 1
+COMPARE x maxAbs 0 exact 1
+COMPARE y maxAbs 0 exact 1
+PASS exact before/after, all physical and 15 sensor series
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+All 5 Sun Sensor reference frames initialized
+ProjectSimulink_V1/Sun Sensors out1 dims [2 5 1] type boolean sample [0.1 0]
+SS_valid root out3 dims [2 5 1] type boolean sample [0.1 0]
+ProjectSimulink_V1/Sun Sensors out2 dims [2 5 1] type double sample [0.1 0]
+SS_alpha_x root out4 dims [2 5 1] type double sample [0.1 0]
+ProjectSimulink_V1/Sun Sensors out3 dims [2 5 1] type double sample [0.1 0]
+SS_alpha_y root out5 dims [2 5 1] type double sample [0.1 0]
+CONNECTED ProjectSimulink_V1 boundary ports
+CONNECTED ProjectSimulink_V1/Sun Sensors boundary ports

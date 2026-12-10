@@ -1,0 +1,51 @@
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+All 5 Sun Sensor reference frames initialized
+Package MATLAB 26.2.0.3433840 (R2026b) Update 1 Simulink 26.2 arch maca64 license 1
+Package tf 5918.9 dt 0.1 tOrbitEnd 5918.9
+Port 3: name SS_valid data class logical size [5 1 59190] sample count 59190
+Port 4: name SS_alpha_x data class double size [5 1 59190] sample count 59190
+Port 5: name SS_alpha_y data class double size [5 1 59190] sample count 59190
+Valid counts [0 16191 0 38736 0]
+COMPARE t maxAbs 0 exact 1
+COMPARE gg maxAbs 0 exact 1
+COMPARE mag maxAbs 0 exact 1
+COMPARE w maxAbs 0 exact 1
+COMPARE C maxAbs 0 exact 1
+COMPARE raw maxAbs 0 exact 1
+COMPARE sun maxAbs 0 exact 1
+COMPARE light maxAbs 0 exact 1
+COMPARE r maxAbs 0 exact 1
+COMPARE B maxAbs 0 exact 1
+COMPARE il_1_time maxAbs 0 exact 1
+COMPARE il_2_time maxAbs 0 exact 1
+COMPARE il_3_time maxAbs 0 exact 1
+COMPARE il_4_time maxAbs 0 exact 1
+COMPARE il_5_time maxAbs 0 exact 1
+COMPARE il_6_time maxAbs 0 exact 1
+COMPARE il_raw_time maxAbs 0 exact 1
+COMPARE rel_r_time maxAbs 0 exact 1
+COMPARE rel_B_time maxAbs 0 exact 1
+COMPARE root1 maxAbs 0 exact 1
+COMPARE root1_time maxAbs 0 exact 1
+COMPARE root2 maxAbs 0 exact 1
+COMPARE root2_time maxAbs 0 exact 1
+COMPARE valid maxAbs 0 exact 1
+COMPARE x maxAbs 0 exact 1
+COMPARE y maxAbs 0 exact 1
+PASS exact before/after, all physical and 15 sensor series

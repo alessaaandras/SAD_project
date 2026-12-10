@@ -1,0 +1,42 @@
+MATLAB 26.2.0.3433840 (R2026b) Update 1 maca64, Simulink 26.2 License 1
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+FREE dt 0.1: werr Edrift Hmod HNnorm HNraw angleNorm rawOrth rawDet normOrth normDet =  5.64785044985e-17 1.66533453694e-16 3.5527136788e-15 7.18403143928e-11 1.04116517694e-09 7.5995857859e-12 4.15788213934e-09 2.94007240775e-09 6.85582382306e-16 4.4408920985e-16
+FREE dt 0.05: werr Edrift Hmod HNnorm HNraw angleNorm rawOrth rawDet normOrth normDet =  6.64876761173e-17 4.99600361081e-16 1.42108547152e-14 4.44424246477e-12 6.35349951046e-11 4.76132782123e-13 2.53551777714e-10 1.79288806024e-10 7.23776861245e-16 5.55111512313e-16
+FREE dt 0.025: werr Edrift Hmod HNnorm HNraw angleNorm rawOrth rawDet normOrth normDet =  7.99668010394e-17 7.77156117238e-16 2.13162820728e-14 3.13511885274e-13 3.96340839913e-12 3.30507387289e-14 1.56527292646e-11 1.1068368444e-11 7.4869346886e-16 5.55111512313e-16
+KNOWN dt 0.1: appliedError wError angle rawOrth rawDet normOrth normDet = 0 1.77982628635e-15 9.37475097551e-12 2.43560843868e-09 1.72223524331e-09 6.28036983474e-16 4.4408920985e-16
+KNOWN dt 0.05: appliedError wError angle rawOrth rawDet normOrth normDet = 0 1.77982628635e-15 6.80705491973e-13 1.48538754063e-10 1.05032760267e-10 6.28036983474e-16 4.4408920985e-16
+KNOWN dt 0.025: appliedError wError angle rawOrth rawDet normOrth normDet = 0 6.54684639834e-15 3.56575879934e-13 9.1696539772e-12 6.48392450842e-12 6.28036983474e-16 4.4408920985e-16
+INPUT ProjectSimulink_V1/Enviroment/From
+Workspace data=rN_ts interpolation=on after=Extrapolation
+INPUT ProjectSimulink_V1/Enviroment/Magnetic_torque/From
+Workspace data=BN_ts interpolation=on after=Extrapolation
+ORBIT solver ode4, T 5918.845152708, final 5918.9, input end r/v/B 5918.9 5918.9 5918.9
+ORBIT dt 0.100 samples 59190 maxw 0.000400399511, eclipse edges [1879.25 3924.65]
+  GGerr magerr sumErr Htrap Hsimp Hquad Etrap Esimp Equad sunErr sunNorm flagErr eclipseDur = 3.79730900503e-19 5.0708913343e-20 1.51521859939e-20 3.69445528797e-10 7.686281661e-12 3.69184247503e-10 5.90391586531e-14 1.31967394369e-15 5.90119926124e-14 0 1.11022302463e-16 0 2045.4
+  rawOrth rawDet normOrth normDet = 4.96777644714e-13 3.51274564991e-13 8.54710068989e-16 6.66133814775e-16
+ORBIT dt 0.050 samples 118379 maxw 0.000400399511, eclipse edges [1879.225 3924.675]
+  GGerr magerr sumErr Htrap Hsimp Hquad Etrap Esimp Equad sunErr sunNorm flagErr eclipseDur = 3.79564872001e-19 5.94614715768e-20 1.51521859939e-20 9.23212835318e-11 1.37103544126e-12 9.23606914554e-11 1.48495717675e-14 2.31097693065e-16 1.47600234444e-14 0 1.11022302463e-16 0 2045.45
+  rawOrth rawDet normOrth normDet = 3.08496449434e-14 2.19824158876e-14 8.63550852276e-16 6.66133814775e-16
+ORBIT dt 0.025 samples 236757 maxw 0.000400399511, eclipse edges [1879.2125 3924.6875]
+  GGerr magerr sumErr Htrap Hsimp Hquad Etrap Esimp Equad sunErr sunNorm flagErr eclipseDur = 4.36665257993e-19 5.33563527698e-20 1.51521859939e-20 2.30801483255e-11 2.37561022984e-13 2.30811938538e-11 3.70820182286e-15 4.1657080346e-17 3.71212527947e-15 0 1.11022302463e-16 0 2045.475
+  rawOrth rawDet normOrth normDet = 2.84464184992e-15 2.22044604925e-15 8.64442489945e-16 6.66133814775e-16
+COMMON GRID 0.100 vs 0.050: timeErr wErr angleNorm rawFro = 0 2.85167706374e-15 2.31340879696e-13 3.96932745978e-13
+COMMON GRID 0.050 vs 0.025: timeErr wErr angleNorm rawFro = 0 4.99843366799e-16 4.07819261418e-14 5.93455747697e-14
+COMMON GRID 0.100 vs 0.025: timeErr wErr angleNorm rawFro = 0 2.47775835739e-15 2.10616532338e-13 3.65986363009e-13
+PASS plant checks

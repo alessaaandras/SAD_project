@@ -1,0 +1,112 @@
+MATLAB 26.2.0.3433840 (R2026b) Update 1 maca64, Simulink 26.2 License 1
+ENTRY initial CWD <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+PASS caller and model original config, CWD <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work, final 5918.9, optional texture visible 1
+
+--- GRAVITY GRADIENT ---
+Nominal peak: 6.699813e-05 Nm
+Nominal RMS:  5.237429e-05 Nm
+Worst case:   6.700186e-05 Nm
+
+--- SRP WORST CASE ---
+Worst-case torque: 1.370494e-06 Nm
+Theta worst case: 43.00 deg
+Phi worst case: 90.00 deg
+Torque vector in Body frame [Nm]:
+   1.0e-05 *
+
+   -0.1370
+   -0.0000
+   -0.0000
+
+
+--- AERODYNAMIC DRAG - WORST CASE ---
+Reference density at 694 km: 2.984810e-14 kg/m^3
+Maximum relative velocity: 7604.303 m/s
+Maximum dynamic pressure: 9.194717e-07 N/m^2
+
+Worst-case torque: 8.107731e-07 Nm
+Density x10 scenario: 8.107731e-06 Nm
+
+Worst-case orientation:
+Theta = 137.00 deg
+Phi   = 270.00 deg
+Torque vector in body frame [Nm]:
+   1.0e-06 *
+
+    0.8108
+    0.0000
+   -0.0000
+
+
+--- MAGNETIC TORQUE ---
+Maximum B: 4.597028e-05 T
+Residual dipole: 3.4300 A*m^2
+Worst-case torque: 1.576781e-04 Nm
+Time of max B: 117.47 min
+PASS canonical torque, nT coefficients from <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/igrf14coeffs.txt; values Nm [6.69981280105e-05 5.23742859028e-05 6.70018631116e-05 1.37049403991e-06 8.10773112958e-07 0.000157678055501]
+RESOLUTION after canonical call, before <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/torque_disturbance.m, after <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/torque_disturbance.m
+WHICH -all SAD53_MAIN_SCRIPT: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/SAD53_MAIN_SCRIPT.m
+WHICH -all ProjectSimulink_V1: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/ProjectSimulink_V1.slx
+WHICH -all torque_disturbance: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/torque_disturbance.m | <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/torque_disturbance.m
+WHICH -all igrf14coeffs.txt: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/igrf14coeffs.txt | <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/igrf14coeffs.txt
+WHICH -all circularStateECI: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/circularStateECI.m
+WHICH -all inertiaMomentsMatrix: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/inertiaMomentsMatrix.m
+WHICH -all nodalRateJ2: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/nodalRateJ2.m
+WHICH -all twoBodyJ2: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/twoBodyJ2.m
+WHICH -all SAD53_readIGRF14: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/m_mag_functions/SAD53_readIGRF14.m
+WHICH -all SAD53_GMST: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/m_mag_functions/SAD53_GMST.m
+WHICH -all MagneticField_perturbation: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/m_mag_functions/MagneticField_perturbation.m
+SHADOW CWD functions, torque would resolve to <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work/functions/torque_disturbance.m (lookup only)
+All 5 Sun Sensor reference frames initialized
+
+LEONARDO S3 - GEOMETRIC COVERAGE
+Coverage: 100.00000 %
+Uncovered directions: 0 / 50000
+
+PANEL OBSTRUCTION TEST
+Coverage before: 100.00000 %
+Coverage after:  100.00000 %
+Directions lost: 0 / 50000
+Sensor 1: 0 rays obstructed
+Sensor 2: 0 rays obstructed
+Sensor 3: 0 rays obstructed
+Sensor 4: 0 rays obstructed
+Sensor 5: 0 rays obstructed
+PASS validation Coverage_leonardo, restored CWD <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work
+All 5 Sun Sensor reference frames initialized
+PASS validation FOV_Test, restored CWD <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work
+All 5 Sun Sensor reference frames initialized
+PASS validation Sampling_Test, restored CWD <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work
+All 5 Sun Sensor reference frames initialized
+
+SUN SENSOR NOISE VALIDATION
+Mean error X: -0.000082 deg
+Mean error Y: 0.000035 deg
+Standard deviation X: 0.010076 deg
+Standard deviation Y: 0.009946 deg
+Variance X: 0.00010153 deg^2
+Variance Y: 0.00009892 deg^2
+X-Y correlation: 0.062310
+
+ECLIPSE VALIDATION
+Maximum X output: 0.000000 deg
+Maximum Y output: 0.000000 deg
+Eclipse validation passed
+PASS validation Noise_Test, restored CWD <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/reverification/work, 1021 ticks, std in light [0.0100764299 0.00994593119] deg

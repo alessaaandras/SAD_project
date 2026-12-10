@@ -1,0 +1,63 @@
+# SAD-53 — Spacecraft Attitude Dynamics & Control
+
+**Rev. 5.2 — 4 dicembre 2026.** Checkpoint pre-gyro per la revisione del gruppo. Per avvio, convenzioni e richieste di riconciliazione vedere il [passaggio di consegne](docs/SAD53_Team_Handoff_IT.md), con il confronto delle perturbazioni, il contratto delle variabili e la geometria dei cinque sensori.
+
+Politecnico di Milano · Gruppo 53 · A.A. 2026–2027 · Consegna ufficiale 7 gennaio 2027.
+
+## Checkpoint
+
+La pianta accoppia dinamica e cinematica DCM N→B. Gravity Gradient e Magnetic Torque sono attivi, il modello autonomo Sole/eclissi alimenta cinque Leonardo S3 nel sottosistema `Sun Sensors`. Il confronto prima/dopo integrazione su 5918,9 s a passo 0,1 s ha dato differenza zero sulle serie di moto e perturbazioni. La suite espone tre vettori 5×1 a 10 Hz: `SS_valid`, `SS_alpha_x` e `SS_alpha_y`, nell’ordine SS1–SS5. Le verifiche coprono i casi dichiarati nel registro. La prestazione dell'ADCS completo resta da dimostrare.
+
+| Componente | Stato corrente |
+|---|---|
+| Orbita e ambiente | Propagazione J₂ e IGRF14 nel caller, input su almeno un periodo. Sole semplificato ed eclissi cilindrica autonomi |
+| Dynamics/Kinematics | Accoppiate, casi analitici e bilanci orbitali superati; convergenza provata per le dinamiche considerate |
+| Perturbazioni | GG + magnetico motivati quantitativamente nello scenario provato; sensitività nelle manovre pendente |
+| SRP / drag | SRP commentata con anomalia del braccio rinviata; drag nello script comparativo |
+| Sun Sensors | Cinque unità rettangolari con rumore e sampling; banco isolato e integrazione nominale verificati. Semplificazioni hardware provvisorie |
+| Gyro / magnetometro | Modelli operativi da acquisire e verificare |
+| Attitude Determination | Preparazione misure e TRIAD pianificati |
+| CMG e controllo | Sviluppi futuri per detumble, slew e puntamento su tre assi |
+
+## Requisiti e scelte
+
+Il corso richiede classe large, DCM, Sun Sensor e CMG assegnati secondo il registro di gruppo, due perturbazioni motivate, detumble/slew/puntamento, confronto controllato/libero con almeno una metrica statistica e almeno un'orbita. Le prescrizioni generali sono in `references/course/project_instructions/00 - Instructions for projects.pdf`, pp. 2–6.
+
+Sun-pointing `+z_B`, cinque Leonardo S3 e target proposto P95≤0,5° in luce dopo acquisizione sono scelte del gruppo. Il riferimento completo di rollio e il criterio di acquisizione restano da formalizzare. Il PDF imaging/nadir iniziale è storico.
+
+## Architettura e avvio
+
+`SAD53_MAIN_SCRIPT.m` prepara orbita, dati ambientali e parametri sensori; l'avvio di Simulink è separato. A livello radice di `ProjectSimulink_V1.slx` sono presenti `Enviroment` (nome effettivo), `Governing Equations`, `Kinematics` e `Sun Sensors`. La DCM vera serve alla generazione fisica delle misure. Le uscite sensore sono validità e due angoli locali per unità.
+
+Dalla radice del progetto, con i file dati già presenti:
+
+```matlab
+projectRoot = pwd;
+run(fullfile(projectRoot,'SAD53_MAIN_SCRIPT.m'));
+out = sim(fullfile(projectRoot,'ProjectSimulink_V1.slx'), ...
+    'ReturnWorkspaceOutputs','on');
+```
+
+Per l'analisi dei momenti usare esplicitamente `run(fullfile(projectRoot,'torque_disturbance.m'))`. Lo script contiene `clear; clc; close all`. La copia Windows è conservata in archivio fuori dal path operativo. Usare il solo file `igrf14coeffs.txt` in radice. Il fallback di download dello script resta presente.
+
+`validation/SAD53_SunSensor_Noise_Test.m` avvia il testbench separato. Coverage effettua un calcolo geometrico, FOV e Sampling preparano gli input e richiedono la configurazione diagnostica del banco descritta nei report. Ambiente effettivamente provato MATLAB R2026b Update 1, Simulink 26.2, Mac `maca64`; batch autorizzato fuori sandbox. Nessun `genpath` su archivio/cache o `savepath`.
+
+## Mappa della cartella
+
+- Sorgenti e dati di avvio in radice. Le funzioni, l’init dei sensori, il banco e le prove sono in `functions/`, `SUN_SENSORS/` e `validation/`.
+- Manuali di progetto in `docs/`. La [relazione sulla geometria dei cinque sensori](docs/GEOMETRIA%20E%20SCELTA%20SUN%20SENSORS/SAD53_M4_Report.pdf) è inclusa in PDF. Sorgente LaTeX e figure separate restano nel workspace di lavoro.
+- Materiali di consultazione in `references/`. Esempi e sorgenti storici in `archive/`, escluso dal path MATLAB.
+- Rapporti e risultati delle verifiche in `audit/`. L’[inventario locale](SAD53_Local_Workspace.md) registra la pulizia e le dipendenze operative.
+
+## Documenti e prossima attività
+
+- [Technical Baseline](docs/SAD53_Technical_Baseline.md) — modelli, parametri, frame e interfacce.
+- [Verification](docs/SAD53_Verification.md) — revisioni provate, criteri, risultati e anomalie.
+- [Decision Log](docs/SAD53_Decision_Log.md) — cronologia, decisioni approvate e rinvii.
+- [Local Workspace](SAD53_Local_Workspace.md) — inventario, hash, entry point e trasferimento ChatGPT.
+
+**Punto di ripartenza:** acquisire e verificare i modelli di giroscopio e magnetometro, con datasheet, frame, unità, timestamp, campionamenti e budget d'errore. Poi preparare le misure e l'Attitude Determination, inclusa la gestione dell'eclissi. CMG, detumble, slew e puntamento stabilizzato restano sviluppi distinti.
+
+**Roadmap — SSFR (PLANNED):** dopo l'integrazione dei Sun Sensors, del giroscopio e del magnetometro e dopo una prima implementazione dell'Attitude Determination, prima della validazione finale della determinazione d'assetto. Riesaminare i datasheet; separare accuratezza complessiva, precisione, rumore casuale ed errori sistematici; valutare bias, misalignment, scale factor, quantizzazione, latenza e fenomeni hardware pertinenti; evitare doppi conteggi; propagare gli errori sensoriali sull'assetto e confrontarli con i requisiti di puntamento. Introdurre solo affinamenti fisicamente giustificati e rilevanti per le prestazioni.
+
+Limiti da conservare: hardware Leonardo in LEO da qualificare, masse equivalenti, Sole/ombra semplificati, precisione assoluta dei frame geomagnetici, sensibilità delle coppie e adeguatezza del passo nelle future manovre. RV-01 resta aperto sul bordo numerico del FOV. Per RV-02, lo script omonimo è stato tolto dal path operativo locale. Il duplicato nel repository condiviso resta documentato nel piano di rilascio.

@@ -1,0 +1,17 @@
+system_root/Governing Equations: functional equal=True
+system_root/Kinematics: functional equal=True
+system_44/Gravity_Gradient: functional equal=True
+system_44/Magnetic_torque: functional equal=True
+system_44/Sun & Eclipse: functional equal=True
+system_44/SRP: functional equal=True
+system_978/SunSensor_1: functional equal=True
+system_978/SunSensor_2: functional equal=True
+system_978/SunSensor_3: functional equal=True
+system_978/SunSensor_4: functional equal=True
+system_978/SunSensor_5: functional equal=True
+system_978/Electronics_1: functional equal=True
+system_978/Electronics_2: functional equal=True
+system_978/Electronics_3: functional equal=True
+system_978/Electronics_4: functional equal=True
+system_978/Electronics_5: functional equal=True
+PASS: all physical/sensor subsystem content and solver config unchanged
