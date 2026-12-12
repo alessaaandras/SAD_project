@@ -1,6 +1,6 @@
 # SAD-53 — Decision Log & Handoff
 
-**Rev. documentale 5.3 — 9 dicembre 2026 · M8.1.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 5.5 — 10 dicembre 2026 · Banco gyro M9.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Cronologia preservata
 
@@ -80,7 +80,7 @@ CMG e steering/saturazioni, detumble, slew e puntamento stabilizzato sono svilup
 | Milestone | Attività e stato |
 |---|---|
 | M8 | Sensor Models Acquisition & Review. Tre contributi registrati come INCOMING. M8.1 ha completato migrazione e verifica nominale della baseline. Il riesame delle consegne resta aperto. |
-| M9 | Gyroscope Verification & Integration. Chiarire variante, init e contratto del banco. |
+| M9 | Gyroscope Verification & Integration. ASTRIX NS Standard Performance approvato e banco isolato verificato. Integrazione globale da autorizzare. |
 | M10 | Magnetometer Verification & Integration. Definire origine della fixture e confronto indipendente. |
 | M11 | Sun Sensors Misalignment. Riesaminare il montaggio ottico della suite Leonardo S3. |
 | M12 | Sensor Suite Consolidation. Fissare frame, timestamp e uscite. |
@@ -88,3 +88,7 @@ CMG e steering/saturazioni, detumble, slew e puntamento stabilizzato sono svilup
 | M14 | Attitude Determination Handoff. Consegnare interfacce ed evidenze alla responsabile AD. |
 
 Il 9 dicembre è stata adottata l’opzione C con clone dedicato e backup verificato. Il ramo locale `phase-ii/sensor-suite` deriva dal commit pre-gyro `cd026633109ae743d3c4e7725c5c79a04ece38df`. M11 anticipa il solo studio del misalignment solare. La SSFR resta PLANNED nella collocazione del §4. [Rapporto M8.1](../audit/migration_m8_1/SAD53_M8_1_Migration_Report.md)
+
+## M9 — Decisioni D01–D12 del 10 dicembre 2026
+
+L’utente ha approvato ASTRIX NS Standard Performance, preservando ARIETIS-NS come riferimento storico. Le decisioni D01–D12 disciplinano il banco isolato. D02, D03, D05 e D07 includono ipotesi statistiche di progetto. Il [rapporto M9](../audit/SAD53_M9_Gyroscope_Verification.md) registra la tracciabilità delle decisioni, il confronto fra schede e le prove. Il mandato lascia l’integrazione nel modello globale a un incarico successivo.

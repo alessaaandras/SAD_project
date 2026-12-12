@@ -1,6 +1,6 @@
 # SAD-53 — Local Workspace
 
-**Rev. documentale 5.4 — 10 dicembre 2026 · Procedura checkpoint.** Baseline funzionale pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
+**Rev. documentale 5.6 — 12 dicembre 2026 · Consolidamento didattico gyro M9.** Baseline funzionale pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
 
 ## Percorsi e Git
 
@@ -35,3 +35,9 @@ Report indispensabili, manifest e log selezionati restano nel clone. La mappa ri
 - **CLN-01.** Il vecchio clone `~/Documents/GitHub/SAD_project/` è nel Cestino del Mac. I suoi 310 oggetti erano già presenti in Phase II. I 20 file di LAB03, LAB04, LAB05 e LAB07 sono stati letti e confrontati da `origin/main` locale al commit `dff591882a2ab5b7e0aabd989a404293ac93f046`. Il Cestino resta disponibile per il ripristino.
 - **CLN-02.** Ripristinato dal workspace originale il solo `.DS_Store` divergente nel backup storico. Manifest conforme per 490 file su 490. La rimozione dell’originale resta pendente. Il backup e il clone risiedono sullo stesso volume e al 9 dicembre 2026 manca una copia indipendente verificata.
 - **CLN-03–10.** Rimossi tre `.DS_Store` locali e il runtime rigenerabile M8.1 dopo l’archiviazione di `nominal.mat`. Conservati i PDF locali, gli incoming, i documenti e le evidenze ufficiali. Verificati i 17 SHA-256 operativi, le esclusioni Git e la destinazione dell’alias Finder. Branch, HEAD e sparse checkout cone confermati. Il checkpoint prima del riordino è stato ripristinato in una directory di prova e verificato con `git fsck`.
+
+## Banco gyro M9
+
+`GYROSCOPE/` contiene libreria, banco indipendente, init, driver e criteri. Lavorare da sessione separata e aggiungere soltanto questa cartella al path. I risultati, gli SHA-256 e il grafico finale sono sotto `.runtime/m9-gyro-implementation/run-verified/` alla radice del clone. I binari di evidenza, la scheda Exail scaricata e le fonti locali restano fuori dal pacchetto Git. [Rapporto M9 e istruzioni di riproduzione](audit/SAD53_M9_Gyroscope_Verification.md)
+
+Il consolidamento del 12 dicembre usa la libreria annotata come fonte per il generatore del banco. Le nuove evidenze e il pacchetto da approvare sono sotto `.runtime/m9-gyro-consolidation-2026-12-12/`. Le evidenze originali restano nel percorso del 10 dicembre indicato sopra.

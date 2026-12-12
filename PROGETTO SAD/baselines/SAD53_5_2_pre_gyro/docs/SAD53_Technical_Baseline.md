@@ -1,12 +1,12 @@
 # SAD-53 — Technical Baseline
 
-**Rev. documentale 5.3 — 9 dicembre 2026 · M8.1.** Configurazione funzionale pre-gyro Rev. 5.2. Il modello operativo ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 5.5 — 10 dicembre 2026 · Banco gyro M9.** Configurazione funzionale pre-gyro Rev. 5.2. Il modello operativo ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Requisiti, decisioni e ipotesi
 
 Le prescrizioni del corso comprendono dinamica/cinematica nei parametri assegnati, due perturbazioni motivate, sensore e attuatore assegnati, detumble, slew, puntamento su tre assi, confronto libero/controllato con statistica e almeno un'orbita. Classe large, DCM, Sun Sensor e CMG sono riportati nell'assegnazione di gruppo. Il PDF ufficiale `references/course/project_instructions/00 - Instructions for projects.pdf`, pp. 2–6, descrive i requisiti generali; p. 7 indica consegna 7 gennaio 2027.
 
-Il gruppo adotta Sun-pointing `+z_B` e cinque Leonardo S3. I riferimenti hardware storici per gli altri sensori sono ARIETIS-NS e PEGASUS-30K. Il contributo gyro dichiara Astrix NS (standard performance) e include il relativo datasheet. La variante da adottare è una decisione aperta in M8/M9. Il contributo magnetometro dichiara NSS PEGASUS-30K. Entrambi sono INCOMING e attendono verifica e integrazione. [registro incoming](../incoming/README.md). Il target P95 dell'errore solare ≤0,5° in luce dopo acquisizione è proposto dal gruppo. Rollio di riferimento, transitorio d'acquisizione e profili di manovra restano da definire. Il modello non include attuazione, stima o controllo. Il PDF missione v1.0 imaging/nadir e Star Tracker è conservato come storico.
+Il gruppo adotta Sun-pointing `+z_B` e cinque Leonardo S3. I riferimenti hardware storici per gli altri sensori sono ARIETIS-NS e PEGASUS-30K. Il contributo gyro dichiara Astrix NS (standard performance) e include il relativo datasheet. In M9 l’utente ha approvato ASTRIX NS Standard Performance per il banco isolato. ARIETIS-NS resta il riferimento storico. Il contributo magnetometro dichiara NSS PEGASUS-30K. Entrambi sono INCOMING e attendono verifica e integrazione. [registro incoming](../incoming/README.md). Il target P95 dell'errore solare ≤0,5° in luce dopo acquisizione è proposto dal gruppo. Rollio di riferimento, transitorio d'acquisizione e profili di manovra restano da definire. Il modello non include attuazione, stima o controllo. Il PDF missione v1.0 imaging/nadir e Star Tracker è conservato come storico.
 
 ## 2. Parametri fisici e orbitali
 
@@ -141,3 +141,7 @@ Lo [studio M4](GEOMETRIA%20E%20SCELTA%20SUN%20SENSORS/SAD53_M4_Report.pdf) usa a
 Restano aperti precisione assoluta del modello geomagnetico, masse equivalenti e montaggio fisico, qualificazione LEO, ombra cilindrica e geometria solare semplificata, incertezze ottiche/atmosferiche/dipolo, e adeguatezza del passo nelle dinamiche di manovra non provate. RV-01 resta aperto sul bordo numerico del FOV. Il pacchetto include un unico script torque per RV-02. La gestione del duplicato remoto resta separata.
 
 Teoria usata nelle verifiche già svolte: Bernelli I pp. interne 7–9, 28–29, 36–38, 63, 70–73, 82–87; Bernelli II sezioni Sun Sensors e Attitude determination; Lab 2, 3, 4, 6, 7, 8, 9. Pesce, Colagrossi e Silvestrini (a cura di), Elsevier 2023, capp. 2–6, pp. 210–211, 224–226, 232–245, 259–269, 291–297 per cinematica, Eulero, perturbazioni e misura. Lab 10/11 e cap. 7 del libro sono riferimenti per gli sviluppi attuatori/controllo successivi.
+
+## M9 — Contratto del banco gyro isolato
+
+Il banco ASTRIX NS Standard Performance riceve `omega_B` double 3×1 in rad/s e restituisce `omega_S_meas` double 3×1 in rad/s, con due flag boolean scalari per range e disponibilità. Il periodo nominale è 0,1 s. La trasformazione usa `O (I − skew(θ)) A_SB` e la misura applica scala diagonale, bias e ARW prima di quantizzazione opzionale e latenza. La DCM N→B della pianta resta la convenzione Rev. 5.2. I dettagli, le ipotesi e le prove sono nel [rapporto M9](../audit/SAD53_M9_Gyroscope_Verification.md). Integrazione globale e non regressione post-integrazione sono `NOT RUN`.

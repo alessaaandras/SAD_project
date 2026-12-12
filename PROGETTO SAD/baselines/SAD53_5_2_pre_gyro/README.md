@@ -1,6 +1,6 @@
 # SAD-53 — Spacecraft Attitude Dynamics & Control
 
-**Rev. documentale 5.3 — 9 dicembre 2026 · M8.1.** Baseline funzionale pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
+**Rev. documentale 5.5 — 10 dicembre 2026 · Banco gyro M9.** Baseline funzionale pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
 
 Politecnico di Milano · Gruppo 53 · A.A. 2026–2027 · Consegna ufficiale 7 gennaio 2027.
 
@@ -15,7 +15,7 @@ La pianta accoppia dinamica e cinematica DCM N→B. Gravity Gradient e Magnetic 
 | Perturbazioni | GG + magnetico motivati quantitativamente nello scenario provato; sensitività nelle manovre pendente |
 | SRP / drag | SRP commentata con anomalia del braccio rinviata; drag nello script comparativo |
 | Sun Sensors | Cinque unità rettangolari con rumore e sampling; banco isolato e integrazione nominale verificati. Semplificazioni hardware provvisorie |
-| Gyro / magnetometro | Contributi acquisiti in [incoming](incoming/README.md). Verifica a banco e integrazione previste in M9/M10 |
+| Gyro / magnetometro | Banco isolato gyro ASTRIX NS Standard Performance verificato in M9. Integrazione gyro e attività M10 del magnetometro a seguire. |
 | Attitude Determination | Preparazione misure e TRIAD pianificati |
 | CMG e controllo | Sviluppi futuri per detumble, slew e puntamento su tre assi |
 
@@ -60,7 +60,7 @@ M8.1 ha verificato i 17 sorgenti e la risoluzione univoca da directory neutra. L
 - [Decision Log](docs/SAD53_Decision_Log.md) — cronologia, decisioni approvate e rinvii.
 - [Local Workspace](SAD53_Local_Workspace.md) — inventario, hash, entry point e trasferimento ChatGPT.
 
-**Punto di ripartenza.** Completare M8 sui contratti e sulle dipendenze degli incoming. Per il gyro risolvere la discrepanza ARIETIS-NS / Astrix NS e acquisire l’harness del collega. Per il magnetometro ricostruire la provenienza dell’ingresso di prova. Responsabilità e milestone M8–M14 sono nel [Decision Log](docs/SAD53_Decision_Log.md#6-phase-ii--responsabilità-e-milestone).
+**Punto di ripartenza.** Riesaminare il [rapporto del banco gyro M9](audit/SAD53_M9_Gyroscope_Verification.md) e il suo contratto prima di autorizzare l’integrazione. Per il magnetometro ricostruire la provenienza dell’ingresso di prova. Responsabilità e milestone M8–M14 sono nel [Decision Log](docs/SAD53_Decision_Log.md#6-phase-ii--responsabilità-e-milestone).
 
 **Roadmap — SSFR (PLANNED):** dopo l'integrazione dei Sun Sensors, del giroscopio e del magnetometro e dopo una prima implementazione dell'Attitude Determination, prima della validazione finale della determinazione d'assetto. Riesaminare i datasheet; separare accuratezza complessiva, precisione, rumore casuale ed errori sistematici; valutare bias, misalignment, scale factor, quantizzazione, latenza e fenomeni hardware pertinenti; evitare doppi conteggi; propagare gli errori sensoriali sull'assetto e confrontarli con i requisiti di puntamento. Introdurre solo affinamenti fisicamente giustificati e rilevanti per le prestazioni.
 
