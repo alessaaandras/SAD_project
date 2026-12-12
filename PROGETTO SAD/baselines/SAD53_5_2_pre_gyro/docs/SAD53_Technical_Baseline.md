@@ -1,12 +1,12 @@
 # SAD-53 — Technical Baseline
 
-**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Configurazione funzionale pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 5.9 — 12 dicembre 2026 · Integrazione magnetometro M10.3.** Configurazione funzionale proposta Rev. 5.4 M10.3. Baseline funzionale storica pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Requisiti, decisioni e ipotesi
 
 Le prescrizioni del corso comprendono dinamica/cinematica nei parametri assegnati, due perturbazioni motivate, sensore e attuatore assegnati, detumble, slew, puntamento su tre assi, confronto libero/controllato con statistica e almeno un'orbita. Classe large, DCM, Sun Sensor e CMG sono riportati nell'assegnazione di gruppo. Il PDF ufficiale `references/course/project_instructions/00 - Instructions for projects.pdf`, pp. 2–6, descrive i requisiti generali; p. 7 indica consegna 7 gennaio 2027.
 
-Il gruppo adotta Sun-pointing `+z_B` e cinque Leonardo S3. I riferimenti hardware storici per gli altri sensori sono ARIETIS-NS e PEGASUS-30K. Il contributo gyro dichiara Astrix NS (standard performance) e include il relativo datasheet. In M9 l’utente ha approvato ASTRIX NS Standard Performance per il banco isolato. ARIETIS-NS resta il riferimento storico. Il contributo magnetometro dichiara NSS PEGASUS-30K. Entrambi sono INCOMING e attendono verifica e integrazione. [registro incoming](../incoming/README.md). Il target P95 dell'errore solare ≤0,5° in luce dopo acquisizione è proposto dal gruppo. Rollio di riferimento, transitorio d'acquisizione e profili di manovra restano da definire. Il modello non include attuazione, stima o controllo. Il PDF missione v1.0 imaging/nadir e Star Tracker è conservato come storico.
+Il gruppo adotta Sun-pointing `+z_B` e cinque Leonardo S3. I riferimenti hardware storici per gli altri sensori sono ARIETIS-NS e PEGASUS-30K. Il contributo gyro dichiara Astrix NS (standard performance) e include il relativo datasheet. In M9 l’utente ha approvato ASTRIX NS Standard Performance per il banco isolato. ARIETIS-NS resta il riferimento storico. Il contributo magnetometro dichiara NSS PEGASUS-30K. Gli originali restano archiviati come INCOMING. Il gyro è integrato in M9 e il magnetometro è verificato al banco in M10.2 e integrato in M10.3. [registro incoming](../incoming/README.md). Il target P95 dell'errore solare ≤0,5° in luce dopo acquisizione è proposto dal gruppo. Rollio di riferimento, transitorio d'acquisizione e profili di manovra restano da definire. Il modello non include attuazione, stima o controllo. Il PDF missione v1.0 imaging/nadir e Star Tracker è conservato come storico.
 
 ## 2. Parametri fisici e orbitali
 
@@ -144,8 +144,16 @@ Teoria usata nelle verifiche già svolte: Bernelli I pp. interne 7–9, 28–29,
 
 ## M9 — Contratto del banco gyro isolato
 
-Il banco ASTRIX NS Standard Performance riceve `omega_B` double 3×1 in rad/s e restituisce `omega_S_meas` double 3×1 in rad/s, con due flag boolean scalari per range e disponibilità. Il periodo nominale è 0,1 s. La trasformazione usa `O (I − skew(θ)) A_SB` e la misura applica scala diagonale, bias e ARW prima di quantizzazione opzionale e latenza. La DCM N→B della pianta resta la convenzione Rev. 5.2. I dettagli, le ipotesi e le prove sono nel [rapporto M9](../audit/SAD53_M9_Gyroscope_Verification.md). Integrazione globale e non regressione post-integrazione sono `NOT RUN`.
+Il banco ASTRIX NS Standard Performance riceve `omega_B` double 3×1 in rad/s e restituisce `omega_S_meas` double 3×1 in rad/s, con due flag boolean scalari per range e disponibilità. Il periodo nominale è 0,1 s. La trasformazione usa `O (I − skew(θ)) A_SB` e la misura applica scala diagonale, bias e ARW prima di quantizzazione opzionale e latenza. La DCM N→B della pianta resta la convenzione Rev. 5.2. I dettagli, le ipotesi e le prove sono nel [rapporto M9](../audit/SAD53_M9_Gyroscope_Verification.md). Le prove del banco precedono l’integrazione M9, descritta nella sezione successiva.
 
 ## M9 — Interfaccia gyro integrata
 
 Ramo parallelo da `Governing Equations/1` al link `SAD53_Gyro/Gyroscope` attraverso un adattatore 3×1. Periodo 0,1 s e offset 0. Porte radice 6–8: misura double 3×1 in S [rad/s], range e disponibilità boolean scalari. `Sensors.Gyro` proviene dall’init dedicato. Il ramo non chiude una retroazione verso la pianta. [Contratto e guida M9](../audit/m9_integration/Report.md)
+
+## M10.2 — Contratto del banco magnetometro
+
+`B_N` double 3×1 [T] e `A_BN` double 3×3 portano la verità in ingresso. `B_M_meas` e `B_M_ideal` sono double 3×1 [T] rispetto al montaggio nominale in M. Il modello applica internamente in nT `diag(1+s) O A_mis A_MB A_BN B_N`, bias, BLWN e campionamento a 0,1 s da t=0, quindi quantizzazione 8 nT e saturazione ±60.000 nT. La misura ideale usa `A_MB A_BN` e lo stesso campionamento. I flag booleani indicano range analogico simulato prima della quantizzazione e disponibilità nominale dal primo tick. [Criteri e contratto](../MAGNETOMETER/M10_2_Acceptance.md) · [Rapporto M10.2](../audit/m10_2/Report.md)
+
+## M10.3 — Interfaccia magnetometro integrata
+
+Il link `SAD53_Magnetometer/Magnetometer` riceve `BN_ts` con le stesse impostazioni di lettura del ramo Magnetic Torque e la DCM normalizzata passiva N→B da `Kinematics/1`. Usa la sintesi IGRF14 già calcolata dal caller. La forma del campo è double 3×1 in T. Le porte nuove sono 9 `B_M_meas` double 3×1 [T] in M nominale, 10 `Mag_inRangeTruth` e 11 `Mag_available`, entrambe boolean scalari. Rate 0,1 s con offset 0. `B_M_ideal` resta un segnale di verità registrato in T. [Rapporto e manifest](../audit/m10_3/Report.md)

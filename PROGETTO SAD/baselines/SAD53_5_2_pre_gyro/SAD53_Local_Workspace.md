@@ -1,6 +1,6 @@
 # SAD-53 — Local Workspace
 
-**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Baseline funzionale pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
+**Rev. documentale 5.9 — 12 dicembre 2026 · Integrazione magnetometro M10.3.** Rev. funzionale proposta 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
 
 ## Percorsi e Git
 
@@ -20,7 +20,7 @@ Sparse checkout in modalità cone sul sottoalbero applicativo. Git include file 
 
 ## Avvio e configurazione
 
-Eseguire `SAD53_MAIN_SCRIPT.m` dalla radice applicativa o con percorso completo, quindi avviare `ProjectSimulink_V1.slx`. Il caller aggiunge esplicitamente `functions/`, `functions/m_mag_functions/` e `SUN_SENSORS/`. Dati geomagnetici da `igrf14coeffs.txt` locale. Lo script torque resta un’analisi separata. Il suo fallback web è condizionato all’assenza di IGRF14. In M8.1 l’identità dei 17 sorgenti è stata verificata prima e dopo il run, con risoluzione univoca in MATLAB. [Manifest operativo](audit/SAD53_sources.sha256)
+Eseguire `SAD53_MAIN_SCRIPT.m` dalla radice applicativa o con percorso completo, quindi avviare `ProjectSimulink_V1.slx`. Il caller aggiunge esplicitamente `functions/`, `functions/m_mag_functions/`, `SUN_SENSORS/`, `GYROSCOPE/` e `MAGNETOMETER/`. Dati geomagnetici da `igrf14coeffs.txt` locale. Lo script torque resta un’analisi separata. Il suo fallback web è condizionato all’assenza di IGRF14. In M8.1 l’identità dei 17 sorgenti è stata verificata prima e dopo il run, con risoluzione univoca in MATLAB. [Manifest operativo M10.3](audit/SAD53_sources.sha256) · [Manifest storico Rev. 5.2](audit/m10_3/SAD53_pre_gyro_sources.sha256)
 
 `incoming/` conserva i contributi originali e la provenienza a livello di singolo file. La selezione locale completa di PDF per M8 e AD resta in `references/`. Usare `.runtime/` alla radice del clone per cache, codegen, preferenze isolate e output diagnostici delle prove future. `.git/info/exclude` esclude `/.runtime/`, la copia applicativa di `references/` e `.DS_Store` anche nelle directory antenate. Gli ignore tracciati coprono già cache, MAT di audit e metadati di piattaforma. [Inventario incoming](incoming/README.md)
 
@@ -45,3 +45,11 @@ Il consolidamento del 12 dicembre usa la libreria annotata come fonte per il gen
 ## Evidenze dell’integrazione M9
 
 La sessione isolata, i backup verificati dei due entry point e gli hash delle evidenze sono sotto `.runtime/m9-gyro-integration/`. Il comparatore M8.1 è stato risolto nell’archivio sotto `VECCHIO/` e verificato tramite SHA-256. L’archivio non è una dipendenza del normale avvio. [Riproduzione e manifest](audit/m9_integration/Report.md)
+
+## Banco magnetometro M10.2
+
+`MAGNETOMETER/` contiene libreria, banco indipendente, init, generatori, driver e criteri. Da una sessione MATLAB neutra usare questa cartella sul path e una sottocartella nuova in `.runtime/m10.2/` per cache, codegen e output. Il generatore offline aggiunge esplicitamente le sole cartelle delle funzioni orbitali e geomagnetiche per il tempo necessario al calcolo. L’area diagnostica conserva il backup incoming verificato, la ricerca CFG-02, i log, i MAT e il grafico finale. Il MAT storico entra solo nel confronto CFG-02. [Rapporto](audit/m10_2/Report.md) · [Manifest](audit/m10_2/SAD53_M10_2_sources.sha256)
+
+## Evidenze dell’integrazione M10.3
+
+`.runtime/m10.3/pre/` conserva gli entry point M9 verificati e `.runtime/m10.3/run/` i log, i MAT e le figure della missione. `.runtime/m10.3/bench/` documenta la ripetizione T01–T10. I comparatori M9 restano nell’area diagnostica M9 e sono richiesti dal solo driver di verifica. Il PREPARE locale e il catalogo SHA-256 identificano il pacchetto da approvare. [Rapporto M10.3](audit/m10_3/Report.md)

@@ -1,6 +1,6 @@
 # SAD-53 — Decision Log & Handoff
 
-**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 5.9 — 12 dicembre 2026 · Integrazione magnetometro M10.3.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Cronologia preservata
 
@@ -47,7 +47,7 @@ Le vecchie procedure di handoff proponevano di completare SRP e integrare sensor
 - Confermare distribuzione delle masse equivalenti, dipolo residuo e direzione, condizioni atmosferiche/ottiche e sensibilità in detumble e slew.
 - Definire livello di precisione per epoca, ora solare media, ECI/ECEF e modello di campo da usare anche nel magnetometro.
 - Decidere la politica numerica per il bordo FOV e discutere con il gruppo la gestione dei duplicati sul repository condiviso.
-- Confermare la variante gyro ARIETIS-NS / Astrix NS, ottenere l’harness gyro e la provenienza della fixture magnetometro. Restano da acquisire i dati effettivi del CMG.
+- Tracciare il passaggio di esportazione della fixture storica magnetometro. La variante ASTRIX NS Standard Performance è approvata in M9 e dispone del banco indipendente. Restano da acquisire i dati effettivi del CMG.
 
 ## 4. Roadmap: Sensor Suite Fidelity Review (SSFR)
 
@@ -81,7 +81,7 @@ CMG e steering/saturazioni, detumble, slew e puntamento stabilizzato sono svilup
 |---|---|
 | M8 | Sensor Models Acquisition & Review. Tre contributi registrati come INCOMING. M8.1 ha completato migrazione e verifica nominale della baseline. Il riesame delle consegne resta aperto. |
 | M9 | Gyroscope Verification & Integration. ASTRIX NS Standard Performance approvato. Banco isolato e integrazione globale verificati. |
-| M10 | Magnetometer Verification & Integration. Definire origine della fixture e confronto indipendente. |
+| M10 | Magnetometer Verification & Integration. Banco M10.2 verificato e integrazione M10.3 con I01–I09 PASS. |
 | M11 | Sun Sensors Misalignment. Riesaminare il montaggio ottico della suite Leonardo S3. |
 | M12 | Sensor Suite Consolidation. Fissare frame, timestamp e uscite. |
 | M13 | Integrated Sensor Suite Verification. Provare la suite integrata. |
@@ -91,8 +91,16 @@ Il 9 dicembre è stata adottata l’opzione C con clone dedicato e backup verifi
 
 ## M9 — Decisioni D01–D12 del 10 dicembre 2026
 
-L’utente ha approvato ASTRIX NS Standard Performance, preservando ARIETIS-NS come riferimento storico. Le decisioni D01–D12 disciplinano il banco isolato. D02, D03, D05 e D07 includono ipotesi statistiche di progetto. Il [rapporto M9](../audit/SAD53_M9_Gyroscope_Verification.md) registra la tracciabilità delle decisioni, il confronto fra schede e le prove. Il mandato lascia l’integrazione nel modello globale a un incarico successivo.
+L’utente ha approvato ASTRIX NS Standard Performance, preservando ARIETIS-NS come riferimento storico. Le decisioni D01–D12 disciplinano il banco isolato. D02, D03, D05 e D07 includono ipotesi statistiche di progetto. Il [rapporto M9](../audit/SAD53_M9_Gyroscope_Verification.md) registra la tracciabilità delle decisioni, il confronto fra schede e le prove. L’integrazione è stata poi autorizzata e verificata nel successivo incarico M9.
 
 ## M9 — Conclusione dell’integrazione, 12 dicembre 2026
 
 L’autorizzazione M9 è stata attuata con link alla libreria annotata pubblicata e integrazione in sola lettura della velocità vera in B. D01–D12 conservate. La misura e i flag restano disponibili per una futura Attitude Determination. [Evidenza e manifest M9](../audit/m9_integration/Report.md)
+
+## M10.2 — Decisioni del banco magnetometro
+
+D-M10.2-A introduce tre errori reciproci a 1° a 3σ e separa la geometria degli assi da rotazione rigida e scala. D-M10.2-B usa stream locali e conserva i seed BLWN. D-M10.2-C mantiene l’opzione PEGASUS-30K ±60.000 nT e la catena originale nel banco collegato, con porte SI e diagnostica simulata. D-M10.2-D usa una fixture J₂/IGRF14 generata dal driver. Bias residuo, 3σ e disponibilità sono ipotesi di progetto. La revisione ChatGPT ha preceduto l’autorizzazione M10.3. [Tracciabilità delle decisioni e prove](../audit/m10_2/Report.md)
+
+## M10.3 — Integrazione e perimetro del checkpoint
+
+L’utente ha approvato l’integrazione del banco PEGASUS-30K verificato. Il ramo legge la `BN_ts` già prodotta dal caller con un secondo lettore identico a quello della coppia magnetica, preservando la gerarchia di Environment. Mantiene D-M10.2-A–D, campionamento e impostazioni approvate. Il PREPARE comprende banco e integrazione. Restano aperti la provenienza materiale della fixture storica, il budget di contaminazione e la qualifica dei flag di telemetria. La SSFR resta dopo una prima Attitude Determination e prima della verifica prestazionale finale. [Evidenza e decisioni](../audit/m10_3/Report.md)

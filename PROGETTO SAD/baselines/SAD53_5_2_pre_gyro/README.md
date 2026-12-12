@@ -1,6 +1,6 @@
 # SAD-53 — Spacecraft Attitude Dynamics & Control
 
-**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Baseline funzionale pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
+**Rev. documentale 5.9 — 12 dicembre 2026 · Integrazione magnetometro M10.3.** Configurazione funzionale proposta Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
 
 Politecnico di Milano · Gruppo 53 · A.A. 2026–2027 · Consegna ufficiale 7 gennaio 2027.
 
@@ -15,7 +15,7 @@ La pianta accoppia dinamica e cinematica DCM N→B. Gravity Gradient e Magnetic 
 | Perturbazioni | GG + magnetico motivati quantitativamente nello scenario provato; sensitività nelle manovre pendente |
 | SRP / drag | SRP commentata con anomalia del braccio rinviata; drag nello script comparativo |
 | Sun Sensors | Cinque unità rettangolari con rumore e sampling; banco isolato e integrazione nominale verificati. Semplificazioni hardware provvisorie |
-| Gyro / magnetometro | Gyro ASTRIX NS Standard Performance integrato e verificato in M9. Magnetometro in arrivo per M10. |
+| Gyro / magnetometro | Gyro ASTRIX NS Standard Performance integrato e verificato in M9. PEGASUS-30K verificato al banco in M10.2 e integrato con non regressione in M10.3. |
 | Attitude Determination | Preparazione misure e TRIAD pianificati |
 | CMG e controllo | Sviluppi futuri per detumble, slew e puntamento su tre assi |
 
@@ -29,7 +29,7 @@ Sun-pointing `+z_B`, cinque Leonardo S3 e target proposto P95≤0,5° in luce do
 
 La radice applicativa nel clone è `PROGETTO SAD/baselines/SAD53_5_2_pre_gyro/`. Il branch locale `phase-ii/sensor-suite` parte dal commit `cd026633109ae743d3c4e7725c5c79a04ece38df`. Aprire una sessione MATLAB su questa radice. Sul Mac l’alias Finder `SAD-53 — Avvio MATLAB` nella cartella `~/Desktop/MATLAB/` apre direttamente la radice applicativa. Le istruzioni del clone sono in [AGENTS.md](../../../AGENTS.md).
 
-`SAD53_MAIN_SCRIPT.m` prepara orbita, dati ambientali e parametri sensori; l'avvio di Simulink è separato. A livello radice di `ProjectSimulink_V1.slx` sono presenti `Enviroment` (nome effettivo), `Governing Equations`, `Kinematics` e `Sun Sensors`. La DCM vera serve alla generazione fisica delle misure. Le uscite sensore sono validità e due angoli locali per unità.
+`SAD53_MAIN_SCRIPT.m` prepara orbita, dati ambientali e parametri sensori. Simulink si avvia separatamente. A livello radice di `ProjectSimulink_V1.slx` sono presenti `Enviroment` (nome effettivo), `Governing Equations`, `Kinematics`, `Sun Sensors`, `Gyroscope` e `Magnetometer`. La DCM vera serve alla generazione fisica delle misure. Le uscite includono validità e due angoli locali dei Sun Sensors, velocità e flag gyro, campo magnetico e flag simulati.
 
 Dalla radice del progetto, con i file dati già presenti:
 
@@ -60,7 +60,7 @@ M8.1 ha verificato i 17 sorgenti e la risoluzione univoca da directory neutra. L
 - [Decision Log](docs/SAD53_Decision_Log.md) — cronologia, decisioni approvate e rinvii.
 - [Local Workspace](SAD53_Local_Workspace.md) — inventario, hash, entry point e trasferimento ChatGPT.
 
-**Punto di ripartenza.** Approvare il checkpoint di integrazione M9. Per M10 resta da ricostruire la provenienza dell’ingresso di prova del magnetometro.
+**Punto di ripartenza.** Revisione e approvazione separata del pacchetto M10.3 prima della pubblicazione. La fixture storica è stata riprodotta numericamente. Resta aperto il tracciamento del salvataggio originale.
 
 **Roadmap — SSFR (PLANNED):** dopo l'integrazione dei Sun Sensors, del giroscopio e del magnetometro e dopo una prima implementazione dell'Attitude Determination, prima della validazione finale della determinazione d'assetto. Riesaminare i datasheet; separare accuratezza complessiva, precisione, rumore casuale ed errori sistematici; valutare bias, misalignment, scale factor, quantizzazione, latenza e fenomeni hardware pertinenti; evitare doppi conteggi; propagare gli errori sensoriali sull'assetto e confrontarli con i requisiti di puntamento. Introdurre solo affinamenti fisicamente giustificati e rilevanti per le prestazioni.
 
@@ -68,4 +68,12 @@ Limiti da conservare: hardware Leonardo in LEO da qualificare, masse equivalenti
 
 ## M9 — Giroscopio integrato
 
-Il modello globale esporta alle porte 6–8 `omega_S_meas`, `Gyro_inRange` e `Gyro_available`. L’integrazione M9 è verificata sull’orbita nominale, con le 26 serie M8.1 identiche. La Rev. 5.3 M9 è proposta per il modello integrato. La Rev. 5.2 resta il riferimento storico. [Rapporto e guida M9](audit/m9_integration/Report.md)
+Il modello globale esporta alle porte 6–8 `omega_S_meas`, `Gyro_inRange` e `Gyro_available`. L’integrazione M9 è verificata sull’orbita nominale, con le 26 serie M8.1 identiche. La Rev. 5.3 identifica la verifica storica M9. La Rev. 5.2 resta il riferimento storico. [Rapporto e guida M9](audit/m9_integration/Report.md)
+
+## M10.2 — Banco magnetometro isolato
+
+La libreria e il testbench PEGASUS-30K sono in `MAGNETOMETER/`. Banco **PASS T01–T10**, 118.377 tick sul caso J₂/IGRF14. Il sensore espone una misura SI a 10 Hz, una verità ideale campionata e diagnostica simulata. [Rapporto e riproduzione](audit/m10_2/Report.md)
+
+## M10.3 — Magnetometro integrato
+
+Il globale espone alle porte 9–11 `B_M_meas`, `Mag_inRangeTruth` e `Mag_available`. Orbita nominale **PASS I01–I09** con 59.190 tick. Le 26 serie M8.1 e le sette serie gyro M9 sono identiche; P95 angolare del vettore magnetico 0,4436°. [Rapporto e verifica](audit/m10_3/Report.md)

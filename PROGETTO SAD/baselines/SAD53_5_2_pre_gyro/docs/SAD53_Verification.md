@@ -1,6 +1,6 @@
 # SAD-53 — Verification Register
 
-**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove del salvataggio corrente e del pacchetto sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
+**Rev. documentale 5.9 — 12 dicembre 2026 · Integrazione magnetometro M10.3.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove della configurazione storica sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
 
 ## 1. Versioni e natura delle evidenze
 
@@ -136,7 +136,7 @@ A conserva anche copertura MATLAB/Python a 50.000 direzioni con molteplicità [2
 
 Classe large e DCM implementate; due momenti motivati nei casi provati; un'orbita completa e cinque Sun Sensors integrati verificati. **NOT RUN** prestazioni controllato/libero e P95≤0,5°, detumble/slew/puntamento stabilizzato, attuazione CMG, preparazione dei versori misurati e Attitude Determination.
 
-Il prossimo checkpoint consiste nell'acquisizione e verifica di gyro/magnetometro e relative interfacce, poi preparazione delle misure e algoritmo di determinazione. Chiusura prestazionale ADCS, stima in eclissi, reference roll, saturazioni/steering CMG e controllo restano sviluppi distinti.
+Dopo la verifica nominale M10.3 restano la preparazione delle misure per la stima e l’algoritmo di determinazione. Chiusura prestazionale ADCS, stima in eclissi, reference roll, saturazioni/steering CMG e controllo restano sviluppi distinti.
 
 ## M8.1 — Migrazione e non regressione nominale
 
@@ -154,10 +154,18 @@ Le classificazioni storiche di RV-01 e RV-02 sono conservate.
 
 ## M9 — Banco gyro indipendente
 
-Il nuovo banco su ASTRIX NS Standard Performance ha soddisfatto **T01–T14** in MATLAB R2026b Update 1. CFG-01 è chiuso per il banco indipendente. L’incoming originale conserva l’update **BLOCKED** dell’audit. Il caso nominale su 59.190 tick ha raggiunto uno scarto massimo di 3,47×10⁻¹⁸ rad/s rispetto al riferimento MATLAB condizionato alle innovazioni registrate. La [matrice delle prove e il registro dei rilievi M9](../audit/SAD53_M9_Gyroscope_Verification.md) indicano criteri, risultati e limiti. Integrazione globale e non regressione post-integrazione sono entrambe **NOT RUN**.
+Il nuovo banco su ASTRIX NS Standard Performance ha soddisfatto **T01–T14** in MATLAB R2026b Update 1. CFG-01 è chiuso per il banco indipendente. L’incoming originale conserva l’update **BLOCKED** dell’audit. Il caso nominale su 59.190 tick ha raggiunto uno scarto massimo di 3,47×10⁻¹⁸ rad/s rispetto al riferimento MATLAB condizionato alle innovazioni registrate. La [matrice delle prove e il registro dei rilievi M9](../audit/SAD53_M9_Gyroscope_Verification.md) indicano criteri, risultati e limiti. Le prove di integrazione sono riportate nella sezione M9 globale.
 
 Il 12 dicembre T01–T14 sono state ripetute sulla libreria annotata. Esiti e statistiche coincidono con il run precedente. Il rapporto M9 registra gli SHA-256 aggiornati e la corrispondenza dei nomi di logging.
 
 ## M9 — Integrazione e non regressione globale
 
 Update e compilazione **PASS**. Orbita nominale di 59.190 tick e non regressione M8.1 **PASS 26/26**, scarto massimo zero. Gyro banco/globale **PASS**, misura e innovazioni identiche, riferimento MATLAB con scarto massimo 5,42×10⁻²⁰ rad/s. Banco isolato **PASS T01–T14**. [Criteri, risultati e riproduzione](../audit/m9_integration/Report.md)
+
+## M10.2 — Banco magnetometro indipendente
+
+**PASS T01–T10** in MATLAB R2026b Update 1, Simulink 26.2. Caso J₂/IGRF14 a 10 Hz su 118.377 tick. Scarto massimo misura Simulink–riferimento 7,28×10⁻¹² nT. CFG-02, alta priorità, è risolto per la dipendenza di banco. La fixture storica coincide numericamente con il candidato entro 10⁻⁶ nT, mentre il salvataggio originale resta da tracciare. La verifica isolata precede l’integrazione M10.3. [Matrice, rilievi e hash M10.2](../audit/m10_2/Report.md)
+
+## M10.3 — Integrazione e non regressione nominale
+
+**PASS I01–I09**, 59.190 tick. Campo identico a quello della coppia magnetica. Replay magnetometro identico e scarto massimo della misura dal riferimento 7,28×10⁻¹² nT. Zero tick in clipping. Tutte le 26 serie M8.1 e le sette serie gyro M9 coincidono esattamente. P95 angolare del vettore magnetico 0,4436°. CFG-02 resta aperto per il solo salvataggio storico. [Rapporto e risultati](../audit/m10_3/Report.md)
