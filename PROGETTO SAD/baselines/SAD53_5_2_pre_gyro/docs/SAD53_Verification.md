@@ -1,6 +1,6 @@
 # SAD-53 — Verification Register
 
-**Rev. documentale 5.6 — 12 dicembre 2026 · Consolidamento didattico gyro M9.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove del salvataggio corrente e del pacchetto sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
+**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove del salvataggio corrente e del pacchetto sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
 
 ## 1. Versioni e natura delle evidenze
 
@@ -157,3 +157,7 @@ Le classificazioni storiche di RV-01 e RV-02 sono conservate.
 Il nuovo banco su ASTRIX NS Standard Performance ha soddisfatto **T01–T14** in MATLAB R2026b Update 1. CFG-01 è chiuso per il banco indipendente. L’incoming originale conserva l’update **BLOCKED** dell’audit. Il caso nominale su 59.190 tick ha raggiunto uno scarto massimo di 3,47×10⁻¹⁸ rad/s rispetto al riferimento MATLAB condizionato alle innovazioni registrate. La [matrice delle prove e il registro dei rilievi M9](../audit/SAD53_M9_Gyroscope_Verification.md) indicano criteri, risultati e limiti. Integrazione globale e non regressione post-integrazione sono entrambe **NOT RUN**.
 
 Il 12 dicembre T01–T14 sono state ripetute sulla libreria annotata. Esiti e statistiche coincidono con il run precedente. Il rapporto M9 registra gli SHA-256 aggiornati e la corrispondenza dei nomi di logging.
+
+## M9 — Integrazione e non regressione globale
+
+Update e compilazione **PASS**. Orbita nominale di 59.190 tick e non regressione M8.1 **PASS 26/26**, scarto massimo zero. Gyro banco/globale **PASS**, misura e innovazioni identiche, riferimento MATLAB con scarto massimo 5,42×10⁻²⁰ rad/s. Banco isolato **PASS T01–T14**. [Criteri, risultati e riproduzione](../audit/m9_integration/Report.md)

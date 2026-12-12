@@ -1,6 +1,6 @@
 # SAD-53 — Technical Baseline
 
-**Rev. documentale 5.5 — 10 dicembre 2026 · Banco gyro M9.** Configurazione funzionale pre-gyro Rev. 5.2. Il modello operativo ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Configurazione funzionale pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Requisiti, decisioni e ipotesi
 
@@ -145,3 +145,7 @@ Teoria usata nelle verifiche già svolte: Bernelli I pp. interne 7–9, 28–29,
 ## M9 — Contratto del banco gyro isolato
 
 Il banco ASTRIX NS Standard Performance riceve `omega_B` double 3×1 in rad/s e restituisce `omega_S_meas` double 3×1 in rad/s, con due flag boolean scalari per range e disponibilità. Il periodo nominale è 0,1 s. La trasformazione usa `O (I − skew(θ)) A_SB` e la misura applica scala diagonale, bias e ARW prima di quantizzazione opzionale e latenza. La DCM N→B della pianta resta la convenzione Rev. 5.2. I dettagli, le ipotesi e le prove sono nel [rapporto M9](../audit/SAD53_M9_Gyroscope_Verification.md). Integrazione globale e non regressione post-integrazione sono `NOT RUN`.
+
+## M9 — Interfaccia gyro integrata
+
+Ramo parallelo da `Governing Equations/1` al link `SAD53_Gyro/Gyroscope` attraverso un adattatore 3×1. Periodo 0,1 s e offset 0. Porte radice 6–8: misura double 3×1 in S [rad/s], range e disponibilità boolean scalari. `Sensors.Gyro` proviene dall’init dedicato. Il ramo non chiude una retroazione verso la pianta. [Contratto e guida M9](../audit/m9_integration/Report.md)

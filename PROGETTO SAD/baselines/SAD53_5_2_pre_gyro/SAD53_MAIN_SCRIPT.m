@@ -357,6 +357,13 @@ tf = tEnd;
 addpath(fullfile(scriptFolder,'SUN_SENSORS'));
 Sensors.Sun = initSunSensors();
 
+%% ASTRIX NS gyro parameters
+addpath(fullfile(scriptFolder,'GYROSCOPE'));
+% Reserve distinct mission seeds across the Sun and gyro configurations.
+gyroSensors = SAD53_Gyro_Init(Seeds=[111 112 113 123 124 125 456 457 458]);
+Sensors.Gyro = gyroSensors.Gyro;
+clear gyroSensors
+
 function sun = initSunSensors()
 % Keep intermediate variables from the legacy init out of the caller.
 SAD53_Sensors_Init;

@@ -1,6 +1,6 @@
 # SAD-53 — Decision Log & Handoff
 
-**Rev. documentale 5.5 — 10 dicembre 2026 · Banco gyro M9.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Cronologia preservata
 
@@ -80,7 +80,7 @@ CMG e steering/saturazioni, detumble, slew e puntamento stabilizzato sono svilup
 | Milestone | Attività e stato |
 |---|---|
 | M8 | Sensor Models Acquisition & Review. Tre contributi registrati come INCOMING. M8.1 ha completato migrazione e verifica nominale della baseline. Il riesame delle consegne resta aperto. |
-| M9 | Gyroscope Verification & Integration. ASTRIX NS Standard Performance approvato e banco isolato verificato. Integrazione globale da autorizzare. |
+| M9 | Gyroscope Verification & Integration. ASTRIX NS Standard Performance approvato. Banco isolato e integrazione globale verificati. |
 | M10 | Magnetometer Verification & Integration. Definire origine della fixture e confronto indipendente. |
 | M11 | Sun Sensors Misalignment. Riesaminare il montaggio ottico della suite Leonardo S3. |
 | M12 | Sensor Suite Consolidation. Fissare frame, timestamp e uscite. |
@@ -92,3 +92,7 @@ Il 9 dicembre è stata adottata l’opzione C con clone dedicato e backup verifi
 ## M9 — Decisioni D01–D12 del 10 dicembre 2026
 
 L’utente ha approvato ASTRIX NS Standard Performance, preservando ARIETIS-NS come riferimento storico. Le decisioni D01–D12 disciplinano il banco isolato. D02, D03, D05 e D07 includono ipotesi statistiche di progetto. Il [rapporto M9](../audit/SAD53_M9_Gyroscope_Verification.md) registra la tracciabilità delle decisioni, il confronto fra schede e le prove. Il mandato lascia l’integrazione nel modello globale a un incarico successivo.
+
+## M9 — Conclusione dell’integrazione, 12 dicembre 2026
+
+L’autorizzazione M9 è stata attuata con link alla libreria annotata pubblicata e integrazione in sola lettura della velocità vera in B. D01–D12 conservate. La misura e i flag restano disponibili per una futura Attitude Determination. [Evidenza e manifest M9](../audit/m9_integration/Report.md)

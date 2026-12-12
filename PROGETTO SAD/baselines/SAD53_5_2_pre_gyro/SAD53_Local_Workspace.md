@@ -1,6 +1,6 @@
 # SAD-53 — Local Workspace
 
-**Rev. documentale 5.6 — 12 dicembre 2026 · Consolidamento didattico gyro M9.** Baseline funzionale pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
+**Rev. documentale 5.7 — 12 dicembre 2026 · Integrazione gyro M9.** Baseline funzionale pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
 
 ## Percorsi e Git
 
@@ -41,3 +41,7 @@ Report indispensabili, manifest e log selezionati restano nel clone. La mappa ri
 `GYROSCOPE/` contiene libreria, banco indipendente, init, driver e criteri. Lavorare da sessione separata e aggiungere soltanto questa cartella al path. I risultati, gli SHA-256 e il grafico finale sono sotto `.runtime/m9-gyro-implementation/run-verified/` alla radice del clone. I binari di evidenza, la scheda Exail scaricata e le fonti locali restano fuori dal pacchetto Git. [Rapporto M9 e istruzioni di riproduzione](audit/SAD53_M9_Gyroscope_Verification.md)
 
 Il consolidamento del 12 dicembre usa la libreria annotata come fonte per il generatore del banco. Le nuove evidenze e il pacchetto da approvare sono sotto `.runtime/m9-gyro-consolidation-2026-12-12/`. Le evidenze originali restano nel percorso del 10 dicembre indicato sopra.
+
+## Evidenze dell’integrazione M9
+
+La sessione isolata, i backup verificati dei due entry point e gli hash delle evidenze sono sotto `.runtime/m9-gyro-integration/`. Il comparatore M8.1 è stato risolto nell’archivio sotto `VECCHIO/` e verificato tramite SHA-256. L’archivio non è una dipendenza del normale avvio. [Riproduzione e manifest](audit/m9_integration/Report.md)
