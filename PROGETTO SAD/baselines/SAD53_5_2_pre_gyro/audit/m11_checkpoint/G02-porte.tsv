@@ -1,0 +1,12 @@
+name	index	dimensions	type	unit	rate	declaredUnit
+sunN	1	[2 3 1]	double		[0 0]	inherit
+sunVisible	2	[1 1]	boolean		[0 0]	inherit
+SS_valid	3	[2 5 1]	boolean		[0.1 0]	inherit
+SS_alpha_x	4	[2 5 1]	double		[0.1 0]	inherit
+SS_alpha_y	5	[2 5 1]	double		[0.1 0]	inherit
+omega_S_meas	6	[2 3 1]	double	rad/s	[0.1 0]	rad/s
+Gyro_inRange	7	[1 1]	boolean		[0.1 0]	inherit
+Gyro_available	8	[1 1]	boolean		[0.1 0]	inherit
+B_M_meas	9	[2 3 1]	double	T	[0.1 0]	T
+Mag_inRangeTruth	10	[1 1]	boolean	1	[0.1 0]	inherit
+Mag_available	11	[1 1]	boolean	1	[0.1 0]	inherit

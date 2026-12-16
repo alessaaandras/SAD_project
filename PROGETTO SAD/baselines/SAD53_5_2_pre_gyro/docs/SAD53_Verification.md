@@ -1,6 +1,6 @@
 # SAD-53 — Verification Register
 
-**Rev. documentale 5.9 — 12 dicembre 2026 · Integrazione magnetometro M10.3.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove della configurazione storica sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
+**Rev. documentale 6.2 — 16 dicembre 2026 · Uniformazione architetturale M11.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove della configurazione storica sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
 
 ## 1. Versioni e natura delle evidenze
 
@@ -169,3 +169,18 @@ Update e compilazione **PASS**. Orbita nominale di 59.190 tick e non regressione
 ## M10.3 — Integrazione e non regressione nominale
 
 **PASS I01–I09**, 59.190 tick. Campo identico a quello della coppia magnetica. Replay magnetometro identico e scarto massimo della misura dal riferimento 7,28×10⁻¹² nT. Zero tick in clipping. Tutte le 26 serie M8.1 e le sette serie gyro M9 coincidono esattamente. P95 angolare del vettore magnetico 0,4436°. CFG-02 resta aperto per il solo salvataggio storico. [Rapporto e risultati](../audit/m10_3/Report.md)
+
+
+## M11.6 e M11.8 — Misalignment solare al banco e nel globale
+
+T01–T13 PASS al banco e G01–G10 PASS sull'orbita nominale. OFF coincide bit per bit con M10.3 sulle 26 serie M8.1, le 7 serie gyro, le 7 magnetometriche e le misure solari incluse le sequenze raw. Il replay del banco sulla missione ON coincide con il globale. RV-01 è riprodotto nella prova storica ripetuta al banco e rimane aperto. [Banco M11.6](../audit/m11/Results.md) · [Matrice globale](../audit/m11_integration/Results.md)
+
+
+## M11.9 — Review indipendente e preparazione del checkpoint Sensor Suite
+
+Review ChatGPT favorevole, registrata su autorizzazione dell’utente. L’ispezione statica, la verifica SHA-256, il confronto delle impronte delle serie e i ricalcoli sui dati solari riguardano le evidenze conservate. T01–T13 e G01–G10 sono gli esiti delle esecuzioni MATLAB/Simulink M11.6 e M11.8. Una nuova esecuzione MATLAB/Simulink da parte di ChatGPT è **NOT RUN**. RV-01, RV-02 e le ipotesi hardware restano aperte. [Registro review e tracciabilità delle evidenze](../audit/m11_checkpoint/Review.md)
+
+
+## M11 — Suite H dell’architettura D-M11-09
+
+H01–H06 PASS sui modelli con due Product solari espliciti. Le orbite OFF e ON mantengono le equivalenze concordate. Il replay restituisce stessi versori, flag, angoli e raw della missione, e la replica è esatta. T07 e le analisi Monte Carlo e geometriche M11.6 restano applicabili alle matrici e alle ipotesi conservate. [Matrice H](../audit/m11_architecture/Results.md)

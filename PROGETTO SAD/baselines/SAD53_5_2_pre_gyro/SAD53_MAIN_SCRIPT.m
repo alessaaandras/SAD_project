@@ -355,7 +355,7 @@ tf = tEnd;
 
 %% Sun Sensor parameters
 addpath(fullfile(scriptFolder,'SUN_SENSORS'));
-Sensors.Sun = initSunSensors();
+Sensors.Sun = initSunSensors(getenv('SAD53_SUN_MISALIGNMENT'));
 
 %% ASTRIX NS gyro parameters
 addpath(fullfile(scriptFolder,'GYROSCOPE'));
@@ -368,8 +368,20 @@ clear gyroSensors
 addpath(fullfile(scriptFolder,'MAGNETOMETER'));
 Sensors = SAD53_Mag_Init(Sensors);
 
-function sun = initSunSensors()
-% Keep intermediate variables from the legacy init out of the caller.
+function sun = initSunSensors(mode)
+% Use mission defaults unless the process explicitly requests the OFF case.
+switch mode
+    case {'','on'}
+        enabled = true;
+    case 'off'
+        enabled = false;
+    otherwise
+        error('SAD53:SunMisalignment:MissionMode', ...
+            'SAD53_SUN_MISALIGNMENT must be empty, on, or off.');
+end
+% Keep the options and intermediate variables local to the legacy init.
+SAD53_SunMisalignmentOptions = struct('enable',enabled, ...
+    'sigma_rad',deg2rad(0.2/3),'seed',301:305,'override_rad',[]);
 SAD53_Sensors_Init;
 sun = Sensors.Sun;
 end

@@ -110,3 +110,10 @@ disp('All 5 Sun Sensor reference frames initialized');
 
 
 
+%% M11 - Fixed Sun Sensor mounting errors
+% Optional caller variable. The shared init defaults to the nominal mounting.
+if exist('SAD53_SunMisalignmentOptions','var')
+    Sensors.Sun = SAD53_Sun_Misalignment(Sensors.Sun,SAD53_SunMisalignmentOptions);
+else
+    Sensors.Sun = SAD53_Sun_Misalignment(Sensors.Sun,struct());
+end

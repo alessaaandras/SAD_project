@@ -1,6 +1,6 @@
 # SAD-53 — Local Workspace
 
-**Rev. documentale 5.9 — 12 dicembre 2026 · Integrazione magnetometro M10.3.** Rev. funzionale proposta 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
+**Rev. documentale 6.2 — 16 dicembre 2026 · Uniformazione architetturale M11.** Configurazione funzionale M11.8 del checkpoint Sensor Suite. Riferimento funzionale Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
 
 ## Percorsi e Git
 
@@ -53,3 +53,18 @@ La sessione isolata, i backup verificati dei due entry point e gli hash delle ev
 ## Evidenze dell’integrazione M10.3
 
 `.runtime/m10.3/pre/` conserva gli entry point M9 verificati e `.runtime/m10.3/run/` i log, i MAT e le figure della missione. `.runtime/m10.3/bench/` documenta la ripetizione T01–T10. I comparatori M9 restano nell’area diagnostica M9 e sono richiesti dal solo driver di verifica. Il PREPARE locale e il catalogo SHA-256 identificano il pacchetto da approvare. [Rapporto M10.3](audit/m10_3/Report.md)
+
+
+## Evidenze M11.6 e M11.8
+
+.runtime/m11 contiene il Run 03 isolato. .runtime/m11_integration/pre/M10_3 contiene la copia M10.3 verificata contro i 21 hash storici. Le quattro missioni sono nelle directory A, B, C e Cr. Il replay e l'analisi verify02 usano comparatori hashati senza duplicare i grandi MAT M8.1 e M9. Il remoto osservato è 17cf9fc5ebad1f6f3c79f5c9fb7abbf025944582 e HEAD locale è 266eafc8f3d301a1787470710b7e0c98ed9ffdd6. Il manifest M11.8 è dedicato al candidato di revisione. [Percorsi e riproduzione](audit/m11_integration/Report.md)
+
+
+## M11.9 — Provenienza del checkpoint
+
+Il pacchetto di approvazione e il suo inventario esatto sono in .runtime/m11_checkpoint/. Il manifest operativo M11 ha 22 voci. La copia del manifest operativo M10.3 conserva i 21 hash di quella configurazione e va verificata sulla copia pre/M10_3. Le evidenze locali M11.6 e M11.8 sono repertoriate per hash e percorso. Per i log inclusi nel pacchetto, il registro PP-01 accoppia l’originale locale e la copia anonimizzata. [Manifest operativo](audit/SAD53_sources.sha256) · [Manifest storico M10.3](audit/m10_3/SAD53_M10_3_operational.sha256) · [Review M11.9](audit/m11_checkpoint/Review.md)
+
+
+## M11 — Evidenze dell’architettura a blocchi
+
+.runtime/m11_architecture/pre conserva la copia verificata dei 42 file del PREPARE M11.9. Il pacchetto originale si trova nella precedente directory .runtime/m11_checkpoint. Il candidato D-M11-09 ha un nuovo manifest operativo e un nuovo pacchetto da approvare. Le acquisizioni definitive, la figura esportata dal modello e i log della suite H sono sotto .runtime/m11_architecture/final. [Rapporto e riproduzione](audit/m11_architecture/Report.md)

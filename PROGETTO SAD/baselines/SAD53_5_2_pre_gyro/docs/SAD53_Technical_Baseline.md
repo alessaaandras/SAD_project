@@ -1,6 +1,6 @@
 # SAD-53 — Technical Baseline
 
-**Rev. documentale 5.9 — 12 dicembre 2026 · Integrazione magnetometro M10.3.** Configurazione funzionale proposta Rev. 5.4 M10.3. Baseline funzionale storica pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 6.2 — 16 dicembre 2026 · Uniformazione architetturale M11.** Configurazione candidata Sensor Suite M11, architettura D-M11-09. Riferimento funzionale Rev. 5.4 M10.3. Baseline funzionale storica pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Requisiti, decisioni e ipotesi
 
@@ -119,7 +119,7 @@ Il datasheet indica 3000–40000 km e heritage ISS/GOCE. Compatibilità della va
 
 Nel sottosistema radice `Sun Sensors` gli ingressi sono, nell'ordine, `sunN` double 3×1, `sunVisible` booleano scalare e `A_BN` double 3×3. Un solo Product matriciale calcola `s_B=A_BN*sunN` e lo distribuisce alle cinque unità, insieme al flag luce.
 
-Per ogni i, `s_Si=A_SB(:,:,i)*s_B`,
+Nell’architettura D-M11-09, per ogni i, `s_S_nom=A_SB(:,:,i)*s_B` e `s_Si=A_mis(:,:,i)*s_S_nom`.
 `alpha_x=atan2d(s_x,s_z)`, `alpha_y=atan2d(s_y,s_z)`.
 `valid_ideal=(abs(alpha_x)<=64)&&(abs(alpha_y)<=64)&&(s_z>0)&&sunVisible`.
 Gli angoli ideali sono nulli se invalidi. Tre ZOH campionano flag e angoli a Ts. Due Random Number con Ts, varianza e seed dedicati aggiungono il rumore. Il gate finale usa il flag campionato, annullando gli angoli quando è falso. L'uscita è mantenuta fra acquisizioni.
@@ -157,3 +157,19 @@ Ramo parallelo da `Governing Equations/1` al link `SAD53_Gyro/Gyroscope` attrave
 ## M10.3 — Interfaccia magnetometro integrata
 
 Il link `SAD53_Magnetometer/Magnetometer` riceve `BN_ts` con le stesse impostazioni di lettura del ramo Magnetic Torque e la DCM normalizzata passiva N→B da `Kinematics/1`. Usa la sintesi IGRF14 già calcolata dal caller. La forma del campo è double 3×1 in T. Le porte nuove sono 9 `B_M_meas` double 3×1 [T] in M nominale, 10 `Mag_inRangeTruth` e 11 `Mag_available`, entrambe boolean scalari. Rate 0,1 s con offset 0. `B_M_ideal` resta un segnale di verità registrato in T. [Rapporto e manifest](../audit/m10_3/Report.md)
+
+
+## M11.8 — Montaggio solare nel modello globale
+
+Il frame fisico della misura usa A_SB_real = A_mis A_SB, con Rodrigues passiva e deviazione standard deg2rad(0.2/3) per componente. L'errore è espresso negli assi nominali del sensore e resta costante durante la simulazione. La DCM nominale A_SB fornisce il riferimento geometrico per la futura stima. Le porte 3–5 restano tre vettori 5×1 a 10 Hz nell'ordine SS1–SS5. Il caller abilita esplicitamente il montaggio con seed 301–305. [Contratto, equazioni e prove](../audit/m11_integration/Report.md)
+
+### Precisioni documentali M11.9
+
+Nell’estrazione nominale usata in M11.8, max su unità e assi di abs(εᵢⱼ) è 0,13147°. Il massimo su unità di norm(εᵢ), cioè il massimo angolo delle cinque rotazioni, è 0,14785°. I valori descrivono quella singola estrazione.
+
+Le porte 4 e 5 forniscono in gradi per contratto le proiezioni solari X e Y. Il parametro Simulink di entrambe è inherit e l’unità compilata risulta vuota. La conversione numerica in gradi è nella catena ottica. [Review M11.9](../audit/m11_checkpoint/Review.md)
+
+
+### D-M11-09 — Due trasformazioni solari esplicite
+
+Product1 produce s_S_nom dalla DCM nominale B→S. Il Product Misalignment applica A_mis al versore nominale e consegna s_S_real al Demux. La matrice composta A_SB_real resta diagnostica. Le due porte angolari 4–5 usano gradi per contratto con unità Simulink ereditata. [Architettura verificata](../audit/m11_architecture/Report.md)
