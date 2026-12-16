@@ -1,6 +1,6 @@
 # SAD-53 — Decision Log & Handoff
 
-**Rev. documentale 6.2 — 16 dicembre 2026 · Uniformazione architetturale M11.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Cronologia preservata
 
@@ -103,19 +103,23 @@ D-M10.2-A introduce tre errori reciproci a 1° a 3σ e separa la geometria degli
 
 ## M10.3 — Integrazione e perimetro del checkpoint
 
-L’utente ha approvato l’integrazione del banco PEGASUS-30K verificato. Il ramo legge la `BN_ts` già prodotta dal caller con un secondo lettore identico a quello della coppia magnetica, preservando la gerarchia di Environment. Mantiene D-M10.2-A–D, campionamento e impostazioni approvate. Il PREPARE comprende banco e integrazione. Restano aperti la provenienza materiale della fixture storica, il budget di contaminazione e la qualifica dei flag di telemetria. La SSFR resta dopo una prima Attitude Determination e prima della verifica prestazionale finale. [Evidenza e decisioni](../audit/m10_3/Report.md)
+L’utente ha approvato l’integrazione del banco PEGASUS-30K verificato. Il ramo legge la `BN_ts` già prodotta dal caller con un secondo lettore identico a quello della coppia magnetica, preservando la gerarchia di Environment. Mantiene D-M10.2-A–D, campionamento e impostazioni approvate. Il PREPARE di M10.3 comprendeva banco e integrazione. Restano aperti la provenienza materiale della fixture storica, il budget di contaminazione e la qualifica dei flag di telemetria. La SSFR resta dopo una prima Attitude Determination e prima della verifica prestazionale finale. [Evidenza e decisioni](../audit/m10_3/Report.md)
 
 
 ## M11.7–M11.8 — Integrazione autorizzata del montaggio solare
 
-D-M11-01–08 sono applicate nel ramo di generazione delle misure solari. Il candidato attiva il montaggio di missione con sigma progettuale 0,2° a 3σ e cinque seed dedicati. Il selettore di processo SAD53_SUN_MISALIGNMENT permette di ripetere OFF con lo stesso caller. La DCM nominale resta il riferimento disponibile alla futura stima. [Rapporto di integrazione](../audit/m11_integration/Report.md)
+D-M11-01–08 sono applicate nel ramo di generazione delle misure solari. Nella configurazione M11.8 sottoposta a verifica, il montaggio di missione era attivo con sigma progettuale 0,2° a 3σ e cinque seed dedicati. Il selettore di processo SAD53_SUN_MISALIGNMENT permette di ripetere OFF con lo stesso caller. La DCM nominale resta il riferimento disponibile alla futura stima. [Rapporto di integrazione](../audit/m11_integration/Report.md)
 
 
 ## M11.9 — Preparazione del checkpoint verificato Sensor Suite
 
-L’utente ha approvato la preparazione dopo la revisione indipendente favorevole di ChatGPT. Le precisazioni M11-GREV-01–04 sono documentali e si riferiscono alla configurazione funzionale M11.8. I contributi QUEST della collega appartengono al commit remoto esterno alla radice applicativa. Il riallineamento del branch e il PUBLISH richiedono autorizzazione separata. La SSFR rimane pianificata dopo una prima Attitude Determination. [Review M11.9](../audit/m11_checkpoint/Review.md)
+L’utente ha approvato la preparazione dopo la revisione indipendente favorevole di ChatGPT. Le precisazioni M11-GREV-01–04 sono documentali e si riferiscono alla configurazione funzionale M11.8. I contributi QUEST della collega appartengono al commit remoto esterno alla radice applicativa. All’epoca del PREPARE M11.9 il riallineamento del branch e il PUBLISH restavano soggetti ad autorizzazione separata. Il successivo PREPARE D-M11-09 è stato approvato prima della pubblicazione di M11. La SSFR rimane pianificata dopo una prima Attitude Determination. [Review M11.9](../audit/m11_checkpoint/Review.md)
 
 
 ## D-M11-09 — Uniformazione architetturale della Sensor Suite
 
 L’utente ha approvato l’applicazione esplicita di A_SB e A_mis in due blocchi standard, a banco e nel modello globale, per leggibilità, tracciabilità fisica e coerenza didattica. D-M11-09 sostituisce la parte implementativa di D-M11-07 relativa all’impiego della DCM precalcolata nel generatore. A_SB_real resta diagnostica. Le decisioni fisiche e statistiche M11 e la DCM nominale per la futura stima restano quelle approvate. La SSFR rimane pianificata dopo una prima Attitude Determination. [Criteri e risultati](../audit/m11_architecture/Report.md)
+
+## Pubblicazione M11 e ritorno al clone operativo
+
+Il 16 dicembre 2026 D-M11-09 è stata pubblicata nel checkpoint funzionale `ee07d1aedc57ef763105a706e14b773556891629` su `phase-ii/sensor-suite`. L’avanzamento di HEAD con la Rev. documentale 6.3 registrerà la chiusura M11. L’utente ha approvato il riallineamento fast-forward alla singola radice canonica. QUEST resta nella storia pubblicata fuori dalla radice applicativa. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)

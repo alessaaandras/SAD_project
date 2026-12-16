@@ -1,6 +1,6 @@
 # SAD-53 — Spacecraft Attitude Dynamics & Control
 
-**Rev. documentale 6.2 — 16 dicembre 2026 · Uniformazione architetturale M11.** Configurazione candidata Sensor Suite M11, architettura D-M11-09 verificata con H01–H06. Riferimento funzionale Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
+**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Checkpoint Sensor Suite M11 pubblicato e verificato con H01–H06, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
 
 Politecnico di Milano · Gruppo 53 · A.A. 2026–2027 · Consegna ufficiale 7 gennaio 2027.
 
@@ -60,7 +60,7 @@ M8.1 ha verificato i 17 sorgenti e la risoluzione univoca da directory neutra. L
 - [Decision Log](docs/SAD53_Decision_Log.md) — cronologia, decisioni approvate e rinvii.
 - [Local Workspace](SAD53_Local_Workspace.md) — inventario, hash, entry point e trasferimento ChatGPT.
 
-**Punto di ripartenza.** Review del candidato con D-M11-09 e accordo sul riallineamento del branch. Il PREPARE M11.9 documenta la precedente architettura M11.8. Il tracciamento del salvataggio originale della fixture magnetometrica resta aperto.
+**Punto di ripartenza.** Workspace canonico al checkpoint M11 pubblicato. Il contributo QUEST resta disponibile fuori dalla radice applicativa. La futura integrazione di Attitude Determination resta un incarico dedicato. Il tracciamento del salvataggio originale della fixture magnetometrica resta aperto.
 
 **Roadmap — SSFR (PLANNED):** dopo l'integrazione dei Sun Sensors, del giroscopio e del magnetometro e dopo una prima implementazione dell'Attitude Determination, prima della validazione finale della determinazione d'assetto. Riesaminare i datasheet; separare accuratezza complessiva, precisione, rumore casuale ed errori sistematici; valutare bias, misalignment, scale factor, quantizzazione, latenza e fenomeni hardware pertinenti; evitare doppi conteggi; propagare gli errori sensoriali sull'assetto e confrontarli con i requisiti di puntamento. Introdurre solo affinamenti fisicamente giustificati e rilevanti per le prestazioni.
 
@@ -87,3 +87,7 @@ G01–G10 PASS su 59.190 tick. Con misalignment OFF le misure e le serie di rife
 ## M11 — Uniformazione architetturale D-M11-09
 
 Banco e globale applicano il montaggio nominale e il misalignment in due Product espliciti. H01–H06 PASS. OFF e le sequenze raw sono identiche ai riferimenti. In ON la copertura campionata resta 100% in luce e il P95 della misura solare coincide con M11.8. [Rapporto e riproduzione](audit/m11_architecture/Report.md)
+
+## Checkpoint pubblicato M11
+
+Al riallineamento del 16 dicembre 2026 il clone operativo `SAD53_Phase_II` ha raggiunto il checkpoint funzionale M11 con D-M11-09 `ee07d1aedc57ef763105a706e14b773556891629` su `phase-ii/sensor-suite`. Lo SHA identifica la configurazione funzionale verificata. Con la pubblicazione della Rev. documentale 6.3, HEAD del branch avanzerà al commit dei documenti. L’alias MATLAB punta alla radice applicativa canonica. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)

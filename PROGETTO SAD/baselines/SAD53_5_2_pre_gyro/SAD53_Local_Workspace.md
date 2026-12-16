@@ -1,6 +1,6 @@
 # SAD-53 — Local Workspace
 
-**Rev. documentale 6.2 — 16 dicembre 2026 · Uniformazione architetturale M11.** Configurazione funzionale M11.8 del checkpoint Sensor Suite. Riferimento funzionale Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
+**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Checkpoint Sensor Suite M11 pubblicato, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
 
 ## Percorsi e Git
 
@@ -20,7 +20,7 @@ Sparse checkout in modalità cone sul sottoalbero applicativo. Git include file 
 
 ## Avvio e configurazione
 
-Eseguire `SAD53_MAIN_SCRIPT.m` dalla radice applicativa o con percorso completo, quindi avviare `ProjectSimulink_V1.slx`. Il caller aggiunge esplicitamente `functions/`, `functions/m_mag_functions/`, `SUN_SENSORS/`, `GYROSCOPE/` e `MAGNETOMETER/`. Dati geomagnetici da `igrf14coeffs.txt` locale. Lo script torque resta un’analisi separata. Il suo fallback web è condizionato all’assenza di IGRF14. In M8.1 l’identità dei 17 sorgenti è stata verificata prima e dopo il run, con risoluzione univoca in MATLAB. [Manifest operativo M10.3](audit/SAD53_sources.sha256) · [Manifest storico Rev. 5.2](audit/m10_3/SAD53_pre_gyro_sources.sha256)
+Eseguire `SAD53_MAIN_SCRIPT.m` dalla radice applicativa o con percorso completo, quindi avviare `ProjectSimulink_V1.slx`. Il caller aggiunge esplicitamente `functions/`, `functions/m_mag_functions/`, `SUN_SENSORS/`, `GYROSCOPE/` e `MAGNETOMETER/`. Dati geomagnetici da `igrf14coeffs.txt` locale. Lo script torque resta un’analisi separata. Il suo fallback web è condizionato all’assenza di IGRF14. In M8.1 l’identità dei 17 sorgenti è stata verificata prima e dopo il run, con risoluzione univoca in MATLAB. [Manifest operativo M11](audit/SAD53_sources.sha256) · [Manifest storico Rev. 5.2](audit/m10_3/SAD53_pre_gyro_sources.sha256)
 
 `incoming/` conserva i contributi originali e la provenienza a livello di singolo file. La selezione locale completa di PDF per M8 e AD resta in `references/`. Usare `.runtime/` alla radice del clone per cache, codegen, preferenze isolate e output diagnostici delle prove future. `.git/info/exclude` esclude `/.runtime/`, la copia applicativa di `references/` e `.DS_Store` anche nelle directory antenate. Gli ignore tracciati coprono già cache, MAT di audit e metadati di piattaforma. [Inventario incoming](incoming/README.md)
 
@@ -52,19 +52,23 @@ La sessione isolata, i backup verificati dei due entry point e gli hash delle ev
 
 ## Evidenze dell’integrazione M10.3
 
-`.runtime/m10.3/pre/` conserva gli entry point M9 verificati e `.runtime/m10.3/run/` i log, i MAT e le figure della missione. `.runtime/m10.3/bench/` documenta la ripetizione T01–T10. I comparatori M9 restano nell’area diagnostica M9 e sono richiesti dal solo driver di verifica. Il PREPARE locale e il catalogo SHA-256 identificano il pacchetto da approvare. [Rapporto M10.3](audit/m10_3/Report.md)
+`.runtime/m10.3/pre/` conserva gli entry point M9 verificati e `.runtime/m10.3/run/` i log, i MAT e le figure della missione. `.runtime/m10.3/bench/` documenta la ripetizione T01–T10. I comparatori M9 restano nell’area diagnostica M9 e sono richiesti dal solo driver di verifica. Il PREPARE locale e il catalogo SHA-256 documentano il pacchetto sottoposto all’approvazione di M10.3. [Rapporto M10.3](audit/m10_3/Report.md)
 
 
 ## Evidenze M11.6 e M11.8
 
-.runtime/m11 contiene il Run 03 isolato. .runtime/m11_integration/pre/M10_3 contiene la copia M10.3 verificata contro i 21 hash storici. Le quattro missioni sono nelle directory A, B, C e Cr. Il replay e l'analisi verify02 usano comparatori hashati senza duplicare i grandi MAT M8.1 e M9. Il remoto osservato è 17cf9fc5ebad1f6f3c79f5c9fb7abbf025944582 e HEAD locale è 266eafc8f3d301a1787470710b7e0c98ed9ffdd6. Il manifest M11.8 è dedicato al candidato di revisione. [Percorsi e riproduzione](audit/m11_integration/Report.md)
+.runtime/m11 contiene il Run 03 isolato. .runtime/m11_integration/pre/M10_3 contiene la copia M10.3 verificata contro i 21 hash storici. Le quattro missioni sono nelle directory A, B, C e Cr. Il replay e l'analisi verify02 usano comparatori hashati senza duplicare i grandi MAT M8.1 e M9. Durante la verifica del 16 dicembre 2026, prima della pubblicazione e del riallineamento M11, il remoto osservato era `17cf9fc5ebad1f6f3c79f5c9fb7abbf025944582` e HEAD del clone principale era `266eafc8f3d301a1787470710b7e0c98ed9ffdd6`. Il manifest M11.8 identifica la configurazione verificata in quella fase. [Percorsi e riproduzione](audit/m11_integration/Report.md)
 
 
 ## M11.9 — Provenienza del checkpoint
 
-Il pacchetto di approvazione e il suo inventario esatto sono in .runtime/m11_checkpoint/. Il manifest operativo M11 ha 22 voci. La copia del manifest operativo M10.3 conserva i 21 hash di quella configurazione e va verificata sulla copia pre/M10_3. Le evidenze locali M11.6 e M11.8 sono repertoriate per hash e percorso. Per i log inclusi nel pacchetto, il registro PP-01 accoppia l’originale locale e la copia anonimizzata. [Manifest operativo](audit/SAD53_sources.sha256) · [Manifest storico M10.3](audit/m10_3/SAD53_M10_3_operational.sha256) · [Review M11.9](audit/m11_checkpoint/Review.md)
+Il pacchetto storico PREPARE M11.9 e il suo inventario sono in `.runtime/m11_checkpoint/`. Documentano la proposta antecedente alla revisione architetturale D-M11-09. Il manifest operativo M11 ha 22 voci. La copia del manifest operativo M10.3 conserva i 21 hash di quella configurazione e va verificata sulla copia pre/M10_3. Le evidenze locali M11.6 e M11.8 sono repertoriate per hash e percorso. Per i log inclusi nel pacchetto, il registro PP-01 accoppia l’originale locale e la copia anonimizzata. [Manifest operativo](audit/SAD53_sources.sha256) · [Manifest storico M10.3](audit/m10_3/SAD53_M10_3_operational.sha256) · [Review M11.9](audit/m11_checkpoint/Review.md)
 
 
 ## M11 — Evidenze dell’architettura a blocchi
 
-.runtime/m11_architecture/pre conserva la copia verificata dei 42 file del PREPARE M11.9. Il pacchetto originale si trova nella precedente directory .runtime/m11_checkpoint. Il candidato D-M11-09 ha un nuovo manifest operativo e un nuovo pacchetto da approvare. Le acquisizioni definitive, la figura esportata dal modello e i log della suite H sono sotto .runtime/m11_architecture/final. [Rapporto e riproduzione](audit/m11_architecture/Report.md)
+.runtime/m11_architecture/pre conserva la copia verificata dei 42 file del PREPARE M11.9. Il pacchetto originale si trova nella precedente directory .runtime/m11_checkpoint. Per il candidato D-M11-09 furono preparati il manifest operativo e un nuovo pacchetto, poi approvato. Il PREPARE riallineato sul padre `17cf9fc5ebad1f6f3c79f5c9fb7abbf025944582` è archiviato in `.runtime/m11_architecture/realigned/`. Le acquisizioni definitive, la figura esportata dal modello e i log della suite H sono sotto .runtime/m11_architecture/final. [Rapporto e riproduzione](audit/m11_architecture/Report.md)
+
+## Riallineamento operativo dopo M11
+
+Al termine del riallineamento del 16 dicembre 2026, HEAD del clone principale e `origin/phase-ii/sensor-suite` coincidevano con il checkpoint funzionale M11 `ee07d1aedc57ef763105a706e14b773556891629`. Con la pubblicazione della Rev. documentale 6.3, HEAD avanzerà al commit documentale. Lo SHA M11 resta l’identificativo della configurazione funzionale verificata. L’alias MATLAB identifica la radice applicativa canonica. Il worktree di pubblicazione è stato scollegato da Codex e rimosso dopo averne verificato la pulizia. Il delta precedente e la verifica di recupero sono sotto `.runtime/m11_workspace_realign/`. Le evidenze di pubblicazione sono sotto `.runtime/m11_architecture/realigned/publish/`. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)

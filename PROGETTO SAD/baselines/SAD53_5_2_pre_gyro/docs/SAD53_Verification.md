@@ -1,6 +1,6 @@
 # SAD-53 — Verification Register
 
-**Rev. documentale 6.2 — 16 dicembre 2026 · Uniformazione architetturale M11.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove della configurazione storica sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
+**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove della configurazione storica sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
 
 ## 1. Versioni e natura delle evidenze
 
@@ -184,3 +184,7 @@ Review ChatGPT favorevole, registrata su autorizzazione dell’utente. L’ispez
 ## M11 — Suite H dell’architettura D-M11-09
 
 H01–H06 PASS sui modelli con due Product solari espliciti. Le orbite OFF e ON mantengono le equivalenze concordate. Il replay restituisce stessi versori, flag, angoli e raw della missione, e la replica è esatta. T07 e le analisi Monte Carlo e geometriche M11.6 restano applicabili alle matrici e alle ipotesi conservate. [Matrice H](../audit/m11_architecture/Results.md)
+
+## M11 — Conferma dopo pubblicazione e riallineamento
+
+Checkpoint funzionale M11 pubblicato il 16 dicembre 2026 a `ee07d1aedc57ef763105a706e14b773556891629`. Le evidenze restano associate a questo SHA funzionale anche dopo l’avanzamento documentale di HEAD. Nel clone canonico sono stati verificati il manifest operativo, le risoluzioni MATLAB e le due librerie linkate. Il default di missione è ON. H01–H06 restano associati agli stessi file verificati. Il riallineamento ha riutilizzato i risultati della suite senza eseguire simulazioni. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)

@@ -1,6 +1,6 @@
 # SAD-53 — Technical Baseline
 
-**Rev. documentale 6.2 — 16 dicembre 2026 · Uniformazione architetturale M11.** Configurazione candidata Sensor Suite M11, architettura D-M11-09. Riferimento funzionale Rev. 5.4 M10.3. Baseline funzionale storica pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Checkpoint funzionale Sensor Suite M11 pubblicato, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline funzionale storica pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Requisiti, decisioni e ipotesi
 
@@ -173,3 +173,5 @@ Le porte 4 e 5 forniscono in gradi per contratto le proiezioni solari X e Y. Il 
 ### D-M11-09 — Due trasformazioni solari esplicite
 
 Product1 produce s_S_nom dalla DCM nominale B→S. Il Product Misalignment applica A_mis al versore nominale e consegna s_S_real al Demux. La matrice composta A_SB_real resta diagnostica. Le due porte angolari 4–5 usano gradi per contratto con unità Simulink ereditata. [Architettura verificata](../audit/m11_architecture/Report.md)
+
+Il checkpoint funzionale M11 pubblicato con D-M11-09 è `ee07d1aedc57ef763105a706e14b773556891629`, riferimento dei sorgenti anche dopo l’avanzamento documentale di HEAD. L’avvio di missione conserva l’impostazione predefinita ON verificata nel clone canonico. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)
