@@ -1,0 +1,81 @@
+Applicazione $SAD53_APP
+Comparatore $SAD53_M8_REFERENCE
+  1×17 struct array with fields:
+
+    Name
+    Version
+    Release
+    Date
+
+Licenze MATLAB e Simulink disponibili. Checkout Simulink riuscito.
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+All 5 Sun Sensor reference frames initialized
+WHICH -ALL SAD53_MAIN_SCRIPT : $SAD53_APP/SAD53_MAIN_SCRIPT.m
+WHICH -ALL ProjectSimulink_V1 : $SAD53_APP/ProjectSimulink_V1.slx
+WHICH -ALL igrf14coeffs.txt : $SAD53_APP/igrf14coeffs.txt
+WHICH -ALL torque_disturbance : $SAD53_APP/torque_disturbance.m
+WHICH -ALL circularStateECI : $SAD53_APP/functions/circularStateECI.m
+WHICH -ALL inertiaMomentsMatrix : $SAD53_APP/functions/inertiaMomentsMatrix.m
+WHICH -ALL nodalRateJ2 : $SAD53_APP/functions/nodalRateJ2.m
+WHICH -ALL twoBodyJ2 : $SAD53_APP/functions/twoBodyJ2.m
+WHICH -ALL MagneticField_perturbation : $SAD53_APP/functions/m_mag_functions/MagneticField_perturbation.m
+WHICH -ALL SAD53_GMST : $SAD53_APP/functions/m_mag_functions/SAD53_GMST.m
+WHICH -ALL SAD53_readIGRF14 : $SAD53_APP/functions/m_mag_functions/SAD53_readIGRF14.m
+WHICH -ALL SAD53_Sensors_Init : $SAD53_APP/SUN_SENSORS/SAD53_Sensors_Init.m
+WHICH -ALL SAD53_SunSensor_Testbench : $SAD53_APP/SUN_SENSORS/SAD53_SunSensor_Testbench.slx
+WHICH -ALL SAD53_SunSensor_Coverage_leonardo : $SAD53_APP/validation/SAD53_SunSensor_Coverage_leonardo.m
+WHICH -ALL SAD53_SunSensor_FOV_Test : $SAD53_APP/validation/SAD53_SunSensor_FOV_Test.m
+WHICH -ALL SAD53_SunSensor_Sampling_Test : $SAD53_APP/validation/SAD53_SunSensor_Sampling_Test.m
+WHICH -ALL SAD53_SunSensor_Noise_Test : $SAD53_APP/validation/SAD53_SunSensor_Noise_Test.m
+INPUT rN_ts n=1201 start=0 end=5918.9
+INPUT vN_ts n=1201 start=0 end=5918.9
+INPUT BN_ts n=1201 start=0 end=5918.9
+M8.1 MATLAB 26.2.0.3433840 (R2026b) Update 1 Simulink 26.2 arch maca64 license 1
+M8.1 tf 5918.9 dt 0.1 tOrbitEnd 5918.9
+Port 3: name SS_valid data class logical size [5 1 59190] sample count 59190
+Port 4: name SS_alpha_x data class double size [5 1 59190] sample count 59190
+Port 5: name SS_alpha_y data class double size [5 1 59190] sample count 59190
+COMPARE t class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE gg class=double size=[59190 3] maxAbs 0 exact 1
+COMPARE mag class=double size=[59190 3] maxAbs 0 exact 1
+COMPARE w class=double size=[59190 3] maxAbs 0 exact 1
+COMPARE C class=double size=[3 3 59190] maxAbs 0 exact 1
+COMPARE raw class=double size=[3 3 59190] maxAbs 0 exact 1
+COMPARE sun class=double size=[59190 3] maxAbs 0 exact 1
+COMPARE light class=logical size=[59190 1] maxAbs 0 exact 1
+COMPARE r class=double size=[59190 3] maxAbs 0 exact 1
+COMPARE B class=double size=[59190 3] maxAbs 0 exact 1
+COMPARE il_1_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE il_2_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE il_3_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE il_4_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE il_5_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE il_6_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE il_raw_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE rel_r_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE rel_B_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE root1 class=double size=[3 1 59190] maxAbs 0 exact 1
+COMPARE root1_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE root2 class=logical size=[59190 1] maxAbs 0 exact 1
+COMPARE root2_time class=double size=[59190 1] maxAbs 0 exact 1
+COMPARE valid class=logical size=[59190 5] maxAbs 0 exact 1
+COMPARE x class=double size=[59190 5] maxAbs 0 exact 1
+COMPARE y class=double size=[59190 5] maxAbs 0 exact 1
+Valid counts [0 16191 0 38736 0]
+PASS M8.1: identita esatta delle 26 serie.

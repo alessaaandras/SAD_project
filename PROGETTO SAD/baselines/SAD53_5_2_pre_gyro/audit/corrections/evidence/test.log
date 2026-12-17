@@ -1,0 +1,120 @@
+MATLAB 26.2.0.3433840 (R2026b) Update 1 maca64, Simulink license 1
+MATLAB 26.2.0.3433840 (R2026b) Update 1 maca64, Simulink license 1
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+Default ode4 step 0.10000000000000001 stop tf = 5918.900000000001, T 5918.845152707967, inputs end [5918.900000000001 5918.900000000001 5918.900000000001]
+Main coupled 59190 samples, max |w| 0.000400399511 rad/s, DCM rate residual 6.02e-13 1/s
+Sun full orbit norm 1.11e-16 component 0, flag mismatch 0, eclipse boundaries s [1879.25;3924.65], duration 2045.400000 s, audit 2046.933949 s, tolerance 9.864742 s
+Isolated lambda 90: [0.0000000000 0.9174820004 0.3977772983], timeseries dimensions [3 1 11]
+Cylinder front/rear/outside/in 10m/out 10m/tangency/p=0 flags [1 0 1 0 1 1 1]
+PASS MAIN
+All 5 Sun Sensor reference frames initialized
+
+SUN SENSOR NOISE VALIDATION
+Mean error X: -0.000082 deg
+Mean error Y: 0.000035 deg
+Standard deviation X: 0.010076 deg
+Standard deviation Y: 0.009946 deg
+Variance X: 0.00010153 deg^2
+Variance Y: 0.00009892 deg^2
+X-Y correlation: 0.062310
+
+ECLIPSE VALIDATION
+Maximum X output: 0.000000 deg
+Maximum Y output: 0.000000 deg
+Eclipse validation passed
+SS1 regression on 1021 time/angle samples, max difference 0
+SS1 flags [1 1 1 0 1 0 0] ideal delta 1.42e-14 deg seed 101/102 noise sigma 0.010431/0.009603 deg first eclipse invalid 19.50 s
+SS2 flags [1 1 1 0 1 0 0] ideal delta 0 deg seed 103/104 noise sigma 0.008170/0.010676 deg first eclipse invalid 19.50 s
+SS3 flags [1 1 1 0 1 0 0] ideal delta 1.42e-14 deg seed 105/106 noise sigma 0.009584/0.009041 deg first eclipse invalid 19.50 s
+SS4 flags [1 1 1 0 1 0 0] ideal delta 0 deg seed 107/108 noise sigma 0.010224/0.009742 deg first eclipse invalid 19.50 s
+SS5 flags [1 1 1 0 1 0 0] ideal delta 0 deg seed 109/110 noise sigma 0.009719/0.010314 deg first eclipse invalid 19.50 s
+PASS SENSORS
+
+--- GRAVITY GRADIENT ---
+Nominal peak: 6.699813e-05 Nm
+Nominal RMS:  5.237429e-05 Nm
+Worst case:   6.700186e-05 Nm
+
+--- SRP WORST CASE ---
+Worst-case torque: 1.370494e-06 Nm
+Theta worst case: 43.00 deg
+Phi worst case: 90.00 deg
+Torque vector in Body frame [Nm]:
+   1.0e-05 *
+
+   -0.1370
+   -0.0000
+   -0.0000
+
+
+--- AERODYNAMIC DRAG - WORST CASE ---
+Reference density at 694 km: 2.984810e-14 kg/m^3
+Maximum relative velocity: 7604.303 m/s
+Maximum dynamic pressure: 9.194717e-07 N/m^2
+
+Worst-case torque: 8.107731e-07 Nm
+Density x10 scenario: 8.107731e-06 Nm
+
+Worst-case orientation:
+Theta = 137.00 deg
+Phi   = 270.00 deg
+Torque vector in body frame [Nm]:
+   1.0e-06 *
+
+    0.8108
+    0.0000
+   -0.0000
+
+
+--- MAGNETIC TORQUE ---
+Maximum B: 4.597028e-05 T
+Residual dipole: 3.4300 A*m^2
+Worst-case torque: 1.576781e-04 Nm
+Time of max B: 117.47 min
+which -all circularStateECI: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/circularStateECI.m
+which -all inertiaMomentsMatrix: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/inertiaMomentsMatrix.m
+which -all nodalRateJ2: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/nodalRateJ2.m
+which -all twoBodyJ2: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/twoBodyJ2.m
+which -all SAD53_readIGRF14: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/m_mag_functions/SAD53_readIGRF14.m
+which -all SAD53_GMST: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/m_mag_functions/SAD53_GMST.m
+which -all MagneticField_perturbation: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/m_mag_functions/MagneticField_perturbation.m
+which -all torque_disturbance: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/torque_disturbance.m | <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/torque_disturbance.m
+which -all igrf14coeffs.txt: <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/igrf14coeffs.txt | <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/corrections/work/functions/igrf14coeffs.txt
+Torque delta vs previous audit 0 Nm
+All 5 Sun Sensor reference frames initialized
+
+LEONARDO S3 - GEOMETRIC COVERAGE
+Coverage: 100.00000 %
+Uncovered directions: 0 / 50000
+
+PANEL OBSTRUCTION TEST
+Coverage before: 100.00000 %
+Coverage after:  100.00000 %
+Directions lost: 0 / 50000
+Sensor 1: 0 rays obstructed
+Sensor 2: 0 rays obstructed
+Sensor 3: 0 rays obstructed
+Sensor 4: 0 rays obstructed
+Sensor 5: 0 rays obstructed
+PASS standalone Coverage_leonardo
+All 5 Sun Sensor reference frames initialized
+PASS standalone FOV_Test
+All 5 Sun Sensor reference frames initialized
+PASS standalone Sampling_Test
+PASS ENTRY POINTS

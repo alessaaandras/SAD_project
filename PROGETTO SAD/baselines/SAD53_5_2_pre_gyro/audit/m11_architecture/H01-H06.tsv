@@ -1,0 +1,7 @@
+ID	Esito	Risultato
+H01	PASS	5 rami per SLX, 10 blocchi per SLX, 11/11 contratti identici e compilati; ode4/0,1 s.
+H02	PASS	8 configurazioni, max versore 3.331e-16, angoli 2.132e-14°, 0 righe al bordo, hold esatto; transizioni su tutti i sensori.
+H03	PASS	OFF e raw esatti, anche contro Run 03; ON max versore 3.331e-16, angoli 1.421e-14°, cambi a bordo 0.
+H04	PASS	59.190 tick, OFF esatto, invarianti e 10 raw esatti. ON vs M11.8: versori 3.331e-16, angoli 2.132e-14°, bordo 0; expm 3.331e-16.
+H05	PASS	Replay Δt 0 s, nominale 0, reale 0, angoli 0°; flag, raw, replica esatti, RNG invariato.
+H06	PASS	38.736 tick in luce coperti, 20.454 in ombra; SS2 perde 51 tick coperti da SS4; P95 0.086608096° / 0.127255259°, Δ 0°.
