@@ -15,3 +15,7 @@ I PDF dei datasheet sono conservati solo localmente nel clone e non sono inclusi
 Il PDF PEGASUS-30K locale è una copia documentale acquisita per uso di progetto. Evitare di inserirlo nel repository senza una licenza di redistribuzione esplicita. I blob storici già presenti in main e nella release non vengono modificati.
 
 L’area resta fuori dal path operativo. Le evidenze M8.1 coprono l’identità dei file acquisiti. I test dei contributi attendono gli incarichi M8–M11. Il file `desktop.ini` è preservato nella consegna ed è coperto dall’ignore della release. [Manifest dei riferimenti bibliografici locali](references.sha256)
+
+## Contributo Attitude Determination — 19 dicembre 2026
+
+Gli originali `AD_def.slx`, `AD_test.slx` e `quest_test.m` del commit `17cf9fc5ebad1f6f3c79f5c9fb7abbf025944582` sono visibili in `PROGETTO SAD/Attitude determination/` fuori dal path operativo. La DCM assoluta del modello generale usa il profilo H originale di AD_test e la sua formula SVD equivalente a blocchi standard. [Provenienza e hash](provenance.tsv).

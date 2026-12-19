@@ -1,6 +1,6 @@
 # SAD-53 — Local Workspace
 
-**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Checkpoint Sensor Suite M11 pubblicato, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
+**Rev. documentale 6.10 — 19 dicembre 2026 · candidato funzionale AD autonoma su M11.** Checkpoint Sensor Suite M11 pubblicato, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Riordino locale verificato il 9 dicembre 2026 in M8.1.
 
 ## Percorsi e Git
 
@@ -20,7 +20,7 @@ Sparse checkout in modalità cone sul sottoalbero applicativo. Git include file 
 
 ## Avvio e configurazione
 
-Eseguire `SAD53_MAIN_SCRIPT.m` dalla radice applicativa o con percorso completo, quindi avviare `ProjectSimulink_V1.slx`. Il caller aggiunge esplicitamente `functions/`, `functions/m_mag_functions/`, `SUN_SENSORS/`, `GYROSCOPE/` e `MAGNETOMETER/`. Dati geomagnetici da `igrf14coeffs.txt` locale. Lo script torque resta un’analisi separata. Il suo fallback web è condizionato all’assenza di IGRF14. In M8.1 l’identità dei 17 sorgenti è stata verificata prima e dopo il run, con risoluzione univoca in MATLAB. [Manifest operativo M11](audit/SAD53_sources.sha256) · [Manifest storico Rev. 5.2](audit/m10_3/SAD53_pre_gyro_sources.sha256)
+Eseguire `SAD53_MAIN_SCRIPT.m` dalla radice applicativa o con percorso completo, quindi avviare `ProjectSimulink_V1.slx`. Il caller autonomo incorpora le funzioni operative e i coefficienti IGRF-14. Le directory delle precedenti librerie e il file dati originale restano archivi storici fuori dal path operativo. Lo script torque resta un’analisi separata. Il suo fallback web è condizionato all’assenza di IGRF14. In M8.1 l’identità dei 17 sorgenti è stata verificata prima e dopo il run, con risoluzione univoca in MATLAB. [Manifest operativo autonomo](audit/SAD53_sources.sha256) · [Manifest storico Rev. 5.2](audit/m10_3/SAD53_pre_gyro_sources.sha256)
 
 `incoming/` conserva i contributi originali e la provenienza a livello di singolo file. La selezione locale completa di PDF per M8 e AD resta in `references/`. Usare `.runtime/` alla radice del clone per cache, codegen, preferenze isolate e output diagnostici delle prove future. `.git/info/exclude` esclude `/.runtime/`, la copia applicativa di `references/` e `.DS_Store` anche nelle directory antenate. Gli ignore tracciati coprono già cache, MAT di audit e metadati di piattaforma. [Inventario incoming](incoming/README.md)
 
@@ -72,3 +72,17 @@ Il pacchetto storico PREPARE M11.9 e il suo inventario sono in `.runtime/m11_che
 ## Riallineamento operativo dopo M11
 
 Al termine del riallineamento del 16 dicembre 2026, HEAD del clone principale e `origin/phase-ii/sensor-suite` coincidevano con il checkpoint funzionale M11 `ee07d1aedc57ef763105a706e14b773556891629`. Con la pubblicazione della Rev. documentale 6.3, HEAD avanzerà al commit documentale. Lo SHA M11 resta l’identificativo della configurazione funzionale verificata. L’alias MATLAB identifica la radice applicativa canonica. Il worktree di pubblicazione è stato scollegato da Codex e rimosso dopo averne verificato la pulizia. Il delta precedente e la verifica di recupero sono sotto `.runtime/m11_workspace_realign/`. Le evidenze di pubblicazione sono sotto `.runtime/m11_architecture/realigned/publish/`. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)
+
+## AD diretto — 19 dicembre 2026
+
+Modello globale derivato dai sorgenti M11 `ee07d1ae`; AD incorporata in `ProjectSimulink_V1.slx`. Il caller è quello M11, quindi non richiede una libreria AD esterna. Originali `AD_def.slx`, `AD_test.slx` e `quest_test.m` da `17cf9fc5` visibili nella cartella condivisa `PROGETTO SAD/Attitude determination/`, fuori dal path operativo. Il precedente candidato intermedio e il suo PREPARE restano archiviati in `.runtime/ad-intermediate/` e `.runtime/ad-intermediate-v2/backup/` (24 file, manifest verificato). Il nuovo modello sostituisce il candidato precedente. M12 e M12-S restano nelle copie di recupero già verificate. Gli script diagnostici isolati e il log della sola verifica essenziale sono in `.runtime/ad-intermediate-v2/`.
+
+Raggruppamento grafico AD, 19 dicembre 2026. La copia precedente è in `.runtime/ad-intermediate-layout/backup/` con manifest SHA-256 verificato. Modello precedente `0eaa7eb3cf8907acc6f22f8e1875f590c9130b485c043ddbce0775c1cda05f2d`, modello raggruppato `2a7415ddb317fa9030c2c4b0058d410a16772577e5b0853bf2956f665b3efa2c`. Il modello resta incorporato nel globale. Log diagnostico della verifica essenziale in `.runtime/ad-intermediate-layout/run/check.log`.
+
+Verifica funzionale AD congelata, 19 dicembre 2026. Copia operativa di 22 sorgenti verificati, fixture deterministica e singola orbita nominale in `.runtime/ad-frozen-verification/`; `Sources.sha256` e `Evidence.sha256` identificano sorgenti, driver, input M11 e risultati. La configurazione congelata allora verificata aveva SHA-256 `2a7415ddb317fa9030c2c4b0058d410a16772577e5b0853bf2956f665b3efa2c`.
+
+## Autonomia dei due file, 19 dicembre 2026
+
+Il caller incorpora inizializzazioni, funzioni e coefficienti IGRF-14; non aggiunge cartelle di progetto al path. Le librerie originali in `GYROSCOPE/` e `MAGNETOMETER/`, le funzioni e i dati originari restano materiale storico. Copia e manifest di recupero in `.runtime/ad-two-files/backup/`; evidenze nominali isolate in `.runtime/ad-two-files/run/`.
+
+PREPARE del 19 dicembre 2026. HEAD e remoto effettivo `a4674ca4a7ccd4e77844eb221f300eeadb00adf4`, branch `phase-ii/sensor-suite`, repository pubblico (lettura GitHub autenticata). M12 recuperabile in `.runtime/m12-simplification/backup/` (76 voci verificate); evidenze originali in `.runtime/ad_m12/`. M12-S recuperabile in `.runtime/ad-intermediate/M12-S-backup/` (86 voci verificate); evidenze in `.runtime/m12-simplification/`. Le prove restano associate ai propri manifest. [Inventario delle evidenze correnti](audit/ad_autonomous/Evidence.tsv).

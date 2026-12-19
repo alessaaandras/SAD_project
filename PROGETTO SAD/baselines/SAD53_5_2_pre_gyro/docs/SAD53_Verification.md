@@ -1,6 +1,6 @@
 # SAD-53 — Verification Register
 
-**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove della configurazione storica sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
+**Rev. documentale 6.10 — 19 dicembre 2026 · candidato funzionale AD autonoma su M11.** Registro per il checkpoint funzionale pre-gyro Rev. 5.2 e la sua migrazione. I risultati storici restano associati alle revisioni provate. Le prove della configurazione storica sono tracciate nel [report pre-gyro](../audit/SAD53_Current_Non_Regression_Report.md).
 
 ## 1. Versioni e natura delle evidenze
 
@@ -11,7 +11,7 @@
 | R | System Reverification, 3 dicembre | Identica fase C per i sorgenti operativi considerati. [Report R](../audit/SAD53_System_Reverification_Report.md), `audit/reverification/evidence/originals-before.sha256`, `plant.log`, `sensors.log`, `entry-{root,foreign}.log` |
 | S | Sun Sensor Integration, prove 3 dicembre e salvataggio 4 dicembre | Modello e caller della fase di integrazione. [Report S](../audit/SAD53_SunSensor_Integration_Report.md), `audit/sun_sensor_integration/evidence/after.sha256`, `test.log`, `structure.log` |
 
-Il caller corrente conserva lo SHA-256 della fase S. Il globale di S è `c7789ea7…`, quello M1/M2 è `82183c53…` e quello operativo Rev. 5.2 è `8a69f4b4…`. Il testbench di R conserva lo stesso hash del banco operativo. I casi R su invarianti e convergenza restano attribuiti alla pianta R. I confronti S, M1/M2, Rev. 5.2 e M8.1 riguardano il rispettivo run nominale e le grandezze registrate.
+Nella configurazione storica S il caller conservava lo SHA-256 della fase S. Il globale di S è `c7789ea7…`, quello M1/M2 è `82183c53…` e quello operativo Rev. 5.2 è `8a69f4b4…`. Il testbench di R conserva lo stesso hash del banco operativo. I casi R su invarianti e convergenza restano attribuiti alla pianta R. I confronti S, M1/M2, Rev. 5.2 e M8.1 riguardano il rispettivo run nominale e le grandezze registrate.
 
 Identità completa, hash e trasferimento in [Local Workspace](../SAD53_Local_Workspace.md). Le copie dei documenti precedenti e il confronto storico sono indicati nella [mappa delle evidenze](../audit/migration_m8_1/Evidence_Map.md).
 
@@ -188,3 +188,58 @@ H01–H06 PASS sui modelli con due Product solari espliciti. Le orbite OFF e ON 
 ## M11 — Conferma dopo pubblicazione e riallineamento
 
 Checkpoint funzionale M11 pubblicato il 16 dicembre 2026 a `ee07d1aedc57ef763105a706e14b773556891629`. Le evidenze restano associate a questo SHA funzionale anche dopo l’avanzamento documentale di HEAD. Nel clone canonico sono stati verificati il manifest operativo, le risoluzioni MATLAB e le due librerie linkate. Il default di missione è ON. H01–H06 restano associati agli stessi file verificati. Il riallineamento ha riutilizzato i risultati della suite senza eseguire simulazioni. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)
+
+## AD diretto — verifica essenziale, 19 dicembre 2026
+
+MATLAB R2026b Update 1, Simulink 26.2, sessione isolata. PASS una simulazione nominale di 59.190 tick, 11 porte, 38.736 validi e 20.454 invalidi, nessuna validità assoluta in ombra e DCM NaN nei tick invalidi. DCM propria e confronto al primo tick valido con la formula SVD originale, errore Frobenius 1,94e-15. Controllo statico: 33 sistemi interni M11 e 24 blocchi di radice preservati; nessun membro Stateflow. Il ramo AD prima del raggruppamento contiene 86 blocchi al primo livello (incluso H originale e le porte). Sorgenti nel manifest operativo, log originale `.runtime/ad-intermediate-v2/run/check2.log`. Nessuna nuova campagna di analisi.
+
+Raggruppamento grafico AD, 19 dicembre 2026. Lettura statica: 86 blocchi originali identici salvo posizione, 117 connessioni logiche identiche, profilo H e tutti gli altri sistemi identici. Nuovo livello radice AD con 4 sottosistemi e 9 porte. Verifica essenziale PASS, confronto di 101 tick (10 s) tra il modello `0eaa7eb3cf8907acc6f22f8e1875f590c9130b485c043ddbce0775c1cda05f2d` e il raggruppato `2a7415ddb317fa9030c2c4b0058d410a16772577e5b0853bf2956f665b3efa2c`. DCM, validità e 11 uscite M11 identiche bit per bit. MATLAB R2026b Update 1, Simulink 26.2. Log locale `.runtime/ad-intermediate-layout/run/check.log`.
+
+## AD congelata — verifica funzionale, 19 dicembre 2026
+
+Configurazione funzionale AD diretta raggruppata, su M11 `ee07d1ae`, HEAD documentale `a4674ca4a7ccd4e77844eb221f300eeadb00adf4`, SHA-256 del globale `2a7415ddb317fa9030c2c4b0058d410a16772577e5b0853bf2956f665b3efa2c`. MATLAB R2026b Update 1, Simulink 26.2, MACA64. Copia operativa 22/22 sorgenti identici prima e dopo, callback vuote e path univoco. Un banco deterministico di 21 condizioni e una sola orbita nominale montaggio ON, 59190 campioni a 0,1 s. La SVD completa MATLAB è usata soltanto offline. Soglia storica di confronto Frobenius 1e-10, DCM propria con ortogonalità e determinante entro 1e-10; verifica nominale senza estendere le campagne M12.
+
+| Prova | Esito | Risultato |
+|---|---|---|
+| Compilazione e interfacce | PASS | 11 porte M11; AD 3×3 double e flag booleano; nessun membro Stateflow. |
+| Frame e recupero ideale | PASS | Rotazioni note, montaggi non identità, priorità primo Sole valido; max scarto ideale ben condizionato Frobenius 1,57e-16. Frame Sole vs generatore max 0, campo magnetico ideale max 1,553e-20 T. |
+| SVD offline, orbita e banco ben condizionato | PASS | Max Frobenius 3,786e-15 su 38736 tick nominali; al banco 2,133e-15 nel dominio ben condizionato. |
+| SVD vicino alla degenerazione ammessa | FAIL | Caso separazione 2e-6: scarto tra soluzioni 5,929e-5, scarto DCM modello dalla rotazione ideale 2,143e-11. |
+| Ortogonalità e determinante | PASS | Orbita max norma Frobenius 1,664e-15, max errore det 1,333e-15; banco valido finito max 1,338e-12 e 2,221e-16. |
+| Disponibilità sensori, campo nullo, parallelismo e antiparallelismo | PASS | Flag falso e DCM NaN nei casi provati; soglia 1e-6 in entrambi i frame. NaN degli angoli e del campo respinti nei casi provati. |
+| Robustezza degli ingressi incoerenti | FAIL | Riferimento Sole Inf con flag vero e DCM NaN; angolo 90° con SS_valid vero accettato. Campo a fondo scala con Mag_available vero accettato, senza diagnostica di saturazione in AD. |
+| Orbita nominale | PASS | 38736 validi, 65,4435% del totale; in luce 100%; 20454 invalidi, tutti in ombra e DCM NaN. Unico intervallo campionato invalido [1879,3; 3924,6] s. P95 3D 0,981633°, P95 direzione Sole stimata 0,114368°. |
+| Non regressione M11 | PASS | 13/13 strutture esattamente identiche al riferimento C M11, comprese tutte le 11 uscite e le serie raw. |
+| Puntamento ADCS e campagne aggiuntive | NOT RUN | P95 Sole vero rispetto a +z_B nei validi 57,0503° nella pianta libera. Il requisito di puntamento del satellite proposto ≤0,5° richiede controllo e relativa verifica. |
+
+| ID | Priorità · Stato | File/blocco e fonte | Conseguenza | Proposta e verifica futura |
+|---|---|---|---|---|
+| AD-FV-01 | Alta · OPEN | SVD, riferimento sunN, banco Infinite_sun_reference | Un NaN è dichiarato valido in presenza di riferimento Inf estraneo al contratto nominale. | Riesaminare controllo dati finiti; ripetere fixture dopo eventuale autorizzazione. |
+| AD-FV-02 | Media · OPEN | SVD, banco Near_degenerate_above_guard | Confronto SVD oltre tolleranza appena sopra soglia; la rotazione del modello resta prossima alla verità ideale. | Valutare sensibilità numerica del comparatore e criterio di rango in incarico separato. |
+| AD-FV-03 | Media · OPEN | Adattatori, bench Optical_90deg_with_valid_flag e Mag_at_range_with_available_flag | Angolo incoerente con validità e misura a fondo scala con disponibilità vera possono produrre DCM dichiarate valide. Il fondo scala da solo non prova clipping. | Definire semantica robustezza e diagnostica; test mirato solo dopo autorizzazione. |
+
+Evidenze originali e SHA-256 in `.runtime/ad-frozen-verification/` (`bench/bench.log`, `mission/mission.log`, `mission/comparison.log`, `Evidence.sha256`). Nessun intervento sul modello; rilievi sottoposti all’utente.
+
+## AD congelata — correzioni minime AD-FV-01 e AD-FV-03, 19 dicembre 2026
+
+Autorizzato esclusivamente il rafforzamento della validità. Configurazione precedente `2a7415ddb317fa9030c2c4b0058d410a16772577e5b0853bf2956f665b3efa2c`, configurazione verificata `471f039f2ff6d0f1dd6df870e799708e88664dbbe4a129569265b0684c1e3c1f` (M11 `ee07d1ae`, AD diretta raggruppata). Backup verificato in `.runtime/ad-fv-corrections/backup/`.
+
+Lettura statica sensori M11. Nei Sun Sensors il flag ideale verifica FOV ±64° per asse, semispazio anteriore e visibilità; la misura rumore è successiva al campionamento del flag, con gate per flag falso. Il magnetometro satura il campo misurato per asse a ±60.000 nT e `Mag_available` è vero al tick nominale. `Mag_inRangeTruth` deriva dal segnale analogico simulato e resta escluso dall'AD.
+
+Sono aggiunti 12 blocchi salvati nei tre sottosistemi interessati: 4 in `Sun sensor adapter` per verificare il dominio aperto della tangente sugli angoli del sensore già selezionato e mascherare gli angoli prima della tangente; 5 in `Magnetometer adapter` per escludere la misura se qualunque componente misurata in M ha modulo ≥ `Sensors.Mag.range_nT*1e-9` e usare il vettore nullo con le guardie esistenti; 3 in `SVD` per richiedere norma quadratica finita dei nove componenti della DCM candidata prima del flag. L'AND esistente passa da 6 a 7 ingressi. Il rifiuto a fondo scala è prudenziale, dato che il valore misurato da solo non distingue saturazione da uguaglianza reale. Nessuna duplicazione del FOV; priorità solare, soglie di rango, profilo H, pesi, formule SVD, porte e quattro sottosistemi invariati. Nessun MATLAB Function. Tutti gli altri sistemi del modello preservati byte per byte salvo il contatore SID radice.
+
+| ID | Priorità · Stato | File/blocco e fonte | Conseguenza | Correzione e test |
+|---|---|---|---|---|
+| AD-FV-01 | Alta · CLOSED | SVD, `Finite candidate DCM`; banco Infinite_sun_reference | Prima flag vero e DCM NaN. | PASS: flag falso e NaN, nessuna DCM non finita dichiarata valida nelle 21 fixture. |
+| AD-FV-02 | Media · OPEN | SVD, Near_degenerate_above_guard | Divergenza dal comparatore vicino alla soglia ammessa. | Riprodotto 5,9286e-5 Frobenius, errore modello rispetto alla rotazione ideale 2,1425e-11; soglia 1e-6 e SVD preservate. Nessun intervento. |
+| AD-FV-03 | Media · CLOSED | Sun sensor adapter e Magnetometer adapter, Optical_90deg_with_valid_flag e Mag_at_range_with_available_flag | Prima accettati input al limite incoerenti con la validità. | PASS: entrambi flag falso e DCM NaN; `SS_valid` e `Mag_available` continuano a essere utilizzati. Nessuna informazione di verità entra nell'AD. |
+
+MATLAB R2026b Update 1, Simulink 26.2. Stesso banco esistente di 21 condizioni: 21/21 flag attesi, 7 DCM valide finite, 14 invalidi con NaN. Si riproduce il solo rilievo AD-FV-02 vicino alla degenerazione. Compilazione PASS, 11 porte M11 preservate. Singola orbita nominale ON, 59.190 tick: PASS, DCM, flag e tempi AD **identici bit per bit al modello precedente**, 13/13 strutture sensori M11 identiche al riferimento C. Disponibilità 65,443487% (38.736 validi), in luce 100%; 20.454 campioni invalidi in ombra nell'intervallo campionato 1879,3–3924,6 s. P95 3D 0,981633°, P95 direzione solare 0,114368°, max scarto SVD offline nominale 3,7858e-15, ortogonalità 1,6636e-15, max errore determinante 1,3323e-15. Requisito di puntamento del satellite: NOT RUN.
+
+Evidenze, sorgenti e hash dei risultati in `.runtime/ad-fv-corrections/` (`bench/bench.log`, `mission/mission.log`, `mission/comparison.log`, `Evidence.sha256`). Manifest operativo aggiornato al solo SLX autorizzato; nessun altro documento aggiornato.
+
+## Autonomia dei due file — 19 dicembre 2026
+
+Gyroscope e Magnetometer incorporati con i rispettivi 32 e 30 blocchi diretti, nomi, tipi e parametri originali. Modello aperto con workspace vuoto e senza librerie di progetto sul path, prima di eseguire il caller; sottosistemi ispezionabili e link locali assenti. Il caller contiene le funzioni operative precedenti e i 195 coefficienti IGRF-14 2025/SV; dati e librerie originali conservati in archivio. Verifica di autonomia PASS in una cartella con soli `ProjectSimulink_V1.slx` e `SAD53_MAIN_SCRIPT.m`; MATLAB R2026b Update 1, Simulink 26.2. Unica orbita nominale PASS, 59.190 tick, 13/13 strutture e DCM e flag AD identici bit per bit al riferimento AD-FV corretto. 11 porte M11 preservate, disponibilità 65,443487% e P95 3D 0,981633°. Nessun banco isolato ripetuto. SHA-256 operativi nel manifest corrente; manifest precedente e sorgenti in `.runtime/ad-two-files/backup/`, evidenze in `.runtime/ad-two-files/Evidence.sha256`.
+
+PREPARE del 19 dicembre 2026: SHA-256 del modello autonomo `3d496dbdd4079df4580b43fb200b9f4a501cde0027f21219d406ff2b7178c8b9`; caller `0c5d08b0313cbf5057568935329b7b7763ac1850138d791a2e39bacf3b49654c`. Prove autonome PASS e non regressione nominale PASS secondo log [nominale](../audit/ad_autonomous/nominal.log); il [banco precedente](../audit/ad_autonomous/bench_pre_autonomy.log) appartiene alla configurazione 471f039f… e resta evidenza storica. AD-FV-02 OPEN (scarto SVD vicino alla soglia 5,9286e-5), AD-FV-01/03 CLOSED nel perimetro verificato del banco. Eclissi: 20454 tick invalidi, 1879,3–3924,6 s; puntamento controllato e nuovi banchi sulla configurazione autonoma NOT RUN. RV-01, RV-02 storico sul repository e qualifica hardware/fixture restano aperti come nelle sezioni precedenti. [Inventario SHA-256 delle evidenze](../audit/ad_autonomous/Evidence.tsv). Nessuna simulazione effettuata durante PREPARE.

@@ -1,6 +1,6 @@
 # SAD-53 — Decision Log & Handoff
 
-**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 6.10 — 19 dicembre 2026 · candidato funzionale AD autonoma su M11.** Decisioni del gruppo. Baseline funzionale pre-gyro Rev. 5.2. Le prove e i rilievi sono nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Cronologia preservata
 
@@ -123,3 +123,15 @@ L’utente ha approvato l’applicazione esplicita di A_SB e A_mis in due blocch
 ## Pubblicazione M11 e ritorno al clone operativo
 
 Il 16 dicembre 2026 D-M11-09 è stata pubblicata nel checkpoint funzionale `ee07d1aedc57ef763105a706e14b773556891629` su `phase-ii/sensor-suite`. L’avanzamento di HEAD con la Rev. documentale 6.3 registrerà la chiusura M11. L’utente ha approvato il riallineamento fast-forward alla singola radice canonica. QUEST resta nella storia pubblicata fuori dalla radice applicativa. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)
+
+## D-AD-I-02 — AD diretta, 19 dicembre 2026
+
+Approvata la proposta di selezione a priorità fissa SS1–SS5, adattamento di misure e riferimenti, profilo H originale e sostituzione del MATLAB Function SVD con l’equivalente a blocchi standard. Il ramo è incorporato nel modello generale. Il candidato intermedio precedente resta recuperabile.
+
+**D-AD-I-03, 19 dicembre 2026.** Approvato il raggruppamento dei blocchi esistenti in adattatore solare, adattatore magnetometrico, profilo H originale e SVD. Il confronto essenziale conferma l’equivalenza della struttura dopo il raggruppamento.
+
+**Verifica AD congelata, 19 dicembre 2026.** Rilevati AD-FV-01–03, registrati in Verification. Nessuna modifica funzionale autorizzata o eseguita nell’incarico di verifica.
+
+**D-AD-I-04, 19 dicembre 2026.** Autorizzata l’autonomia operativa di due file mediante incorporamento dei sensori e delle dipendenze del caller; non regressione nominale PASS. Originali conservati.
+
+**PREPARE AD autonoma, 19 dicembre 2026.** Il candidato comprende le correzioni autorizzate AD-FV-01/03 e il consolidamento dei due file. AD-FV-02 resta aperto; architettura AD congelata, M12 e M12-S archiviati. Approvazione del pacchetto richiesta prima di PUBLISH.

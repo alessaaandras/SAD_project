@@ -1,6 +1,6 @@
 # SAD-53 — Technical Baseline
 
-**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Checkpoint funzionale Sensor Suite M11 pubblicato, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline funzionale storica pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
+**Rev. documentale 6.10 — 19 dicembre 2026 · candidato funzionale AD autonoma su M11.** Checkpoint funzionale Sensor Suite M11 pubblicato, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline funzionale storica pre-gyro Rev. 5.2. Il modello di riferimento pre-gyro ha SHA-256 `8a69f4b4fe0382e0653b5eaadb58ab54bc3b3dd8b09c8009a7ea5a9b26221d0c`. Configurazione e prove sono descritte nel [Verification Register](SAD53_Verification.md).
 
 ## 1. Requisiti, decisioni e ipotesi
 
@@ -61,7 +61,7 @@ Sia `C_raw` la matrice interna integrata. Il normalizzatore implementa `C_norm=1
 
 `rhat_B=A_BN*rN/norm(rN)`, `M_GG=3*mu/norm(rN)^3 * (rhat_B×I*rhat_B)`. Con Ixx=Iyy diagonale la componente z è nulla. `mu` e r sono entrambi nelle unità km, quindi il fattore ha unità s⁻².
 
-Il caller legge 195 coefficienti IGRF14 da file locale, aggiorna ciascun coefficiente come `coeff2025+(yearDecimal−2025)*SV`. `SAD53_GMST` assume UT1≈UTC. `MagneticField_perturbation` usa r in m, rotazione ECI→ECEF con `theta_G0+7.292115e-5*t`, armoniche Schmidt geocentriche fino a grado 13, raggio di riferimento 6371,2 km e derivata centrale dei Legendre a 1e−5 rad. Riporta B in N in nT; il caller converte a T.
+Il caller autonomo contiene 195 coefficienti IGRF14 derivati dal file locale archiviato, aggiorna ciascun coefficiente come `coeff2025+(yearDecimal−2025)*SV`. `SAD53_GMST` assume UT1≈UTC. `MagneticField_perturbation` usa r in m, rotazione ECI→ECEF con `theta_G0+7.292115e-5*t`, armoniche Schmidt geocentriche fino a grado 13, raggio di riferimento 6371,2 km e derivata centrale dei Legendre a 1e−5 rad. Riporta B in N in nT; il caller converte a T.
 
 `m_res=3.5e-3*980=3.43 A·m²`, `m_res_B=m_res*[1;1;1]/sqrt(3)`, `M_mag=m_res_B×(A_BN*BN)`. Il coefficiente di dipolo è un'ipotesi stimata secondo NASA SP-8018, Class II non spinning, non una misura. La prova del potenziale geomagnetico conferma la sintesi a parità di coefficienti/frame; precisione assoluta ECI/ECEF, EOP, epoca e comportamento ai poli richiedono qualificazione. La funzione rifiuta posizioni troppo vicine al polo geografico.
 
@@ -99,7 +99,7 @@ Drag usa atmosfera corotante, `vRel=vN−omegaEarth×rN` convertiti in SI, `F=�
 
 ### 5.1 Geometria e parametri unici
 
-Fonte unica `SUN_SENSORS/SAD53_Sensors_Init.m`. Il caller aggiunge la cartella tramite fullfile e richiama l'init dentro la funzione locale `initSunSensors`, restituendo solo `Sensors.Sun`. Le variabili intermedie dell'init non sovrascrivono orbita, inerzia o tempi nel caller.
+Il codice originale `SUN_SENSORS/SAD53_Sensors_Init.m` è conservato in archivio. Il caller contiene l’init nella funzione locale `initSunSensors`, restituendo solo `Sensors.Sun`. Le variabili intermedie dell'init non sovrascrivono orbita, inerzia o tempi nel caller.
 
 Gli assi ottici in B sono `[cosd(az);sind(az);0]` con az=[60,180,300]° per SS1–SS3, +z_B per SS4, −z_B per SS5. I laterali sono a distanza 0,854*cos(π/6) m dal centro geometrico. SS4/SS5 sono a z=±0,925 m. Per ciascuno, `z_i=axis_i`, ref=+z_B per laterali e +x_B per assiali, `x_i=normalize(cross(ref,z_i))`, `y_i=cross(z_i,x_i)`, `A_SB(:,:,i)=[x_i';y_i';z_i']`. Gli assert di init verificano ortogonalità e det=+1 a 1e−12.
 
@@ -130,7 +130,7 @@ I dieci sottosistemi `SunSensor_i` ed `Electronics_i` sono copiati dal banco ver
 
 Le porte radice 3–5 espongono rispettivamente `SS_valid` (booleano), `SS_alpha_x` e `SS_alpha_y` (double in gradi). Ogni porta è un vettore 5×1 ordinato da SS1 a SS5. Gli angoli del sensore i sono espressi nel frame locale S_i. Il timestamp coincide con il tick a 10 Hz. Le quindici porte scalari appartengono alla revisione storica S.
 
-La DCM vera serve al generatore e al confronto di verifica. L'estimatore futuro dovrà usare le misure valide. Preparazione ancora pianificata: ricostruire `q=normalize([tand(alpha_x);tand(alpha_y);1])` e `s_B_meas=A_SB(:,:,i)'*q`, con unità e timestamp controllati. Scelta/fusione dei sensori e TRIAD non sono implementati. Più sensori solari osservano lo stesso riferimento fisico; il rollio attorno al Sole richiede un secondo riferimento non parallelo. Gestione eclissi, riacquisizione e qualità dell'osservabilità a livello stima restano da progettare.
+La DCM vera serve al generatore e al confronto di verifica. La determinazione assoluta usa le misure valide. Ricostruzione: ricostruire `q=normalize([tand(alpha_x);tand(alpha_y);1])` e `s_B_meas=A_SB(:,:,i)'*q`, con unità e timestamp controllati. Si usa il primo Sun Sensor valido in ordine SS1–SS5. Più sensori solari osservano lo stesso riferimento fisico; il rollio attorno al Sole richiede un secondo riferimento non parallelo. Gestione eclissi, riacquisizione e qualità dell'osservabilità a livello stima restano da progettare.
 
 ### 5.4 Evidenza geometrica M4
 
@@ -148,7 +148,7 @@ Il banco ASTRIX NS Standard Performance riceve `omega_B` double 3×1 in rad/s e 
 
 ## M9 — Interfaccia gyro integrata
 
-Ramo parallelo da `Governing Equations/1` al link `SAD53_Gyro/Gyroscope` attraverso un adattatore 3×1. Periodo 0,1 s e offset 0. Porte radice 6–8: misura double 3×1 in S [rad/s], range e disponibilità boolean scalari. `Sensors.Gyro` proviene dall’init dedicato. Il ramo non chiude una retroazione verso la pianta. [Contratto e guida M9](../audit/m9_integration/Report.md)
+Ramo parallelo da `Governing Equations/1` al sottosistema incorporato `Gyroscope` attraverso un adattatore 3×1. Periodo 0,1 s e offset 0. Porte radice 6–8: misura double 3×1 in S [rad/s], range e disponibilità boolean scalari. `Sensors.Gyro` proviene dall’init dedicato. Il ramo non chiude una retroazione verso la pianta. [Contratto e guida M9](../audit/m9_integration/Report.md)
 
 ## M10.2 — Contratto del banco magnetometro
 
@@ -156,7 +156,7 @@ Ramo parallelo da `Governing Equations/1` al link `SAD53_Gyro/Gyroscope` attrave
 
 ## M10.3 — Interfaccia magnetometro integrata
 
-Il link `SAD53_Magnetometer/Magnetometer` riceve `BN_ts` con le stesse impostazioni di lettura del ramo Magnetic Torque e la DCM normalizzata passiva N→B da `Kinematics/1`. Usa la sintesi IGRF14 già calcolata dal caller. La forma del campo è double 3×1 in T. Le porte nuove sono 9 `B_M_meas` double 3×1 [T] in M nominale, 10 `Mag_inRangeTruth` e 11 `Mag_available`, entrambe boolean scalari. Rate 0,1 s con offset 0. `B_M_ideal` resta un segnale di verità registrato in T. [Rapporto e manifest](../audit/m10_3/Report.md)
+Il sottosistema incorporato `Magnetometer` riceve `BN_ts` con le stesse impostazioni di lettura del ramo Magnetic Torque e la DCM normalizzata passiva N→B da `Kinematics/1`. Usa la sintesi IGRF14 già calcolata dal caller. La forma del campo è double 3×1 in T. Le porte nuove sono 9 `B_M_meas` double 3×1 [T] in M nominale, 10 `Mag_inRangeTruth` e 11 `Mag_available`, entrambe boolean scalari. Rate 0,1 s con offset 0. `B_M_ideal` resta un segnale di verità registrato in T. [Rapporto e manifest](../audit/m10_3/Report.md)
 
 
 ## M11.8 — Montaggio solare nel modello globale
@@ -175,3 +175,13 @@ Le porte 4 e 5 forniscono in gradi per contratto le proiezioni solari X e Y. Il 
 Product1 produce s_S_nom dalla DCM nominale B→S. Il Product Misalignment applica A_mis al versore nominale e consegna s_S_real al Demux. La matrice composta A_SB_real resta diagnostica. Le due porte angolari 4–5 usano gradi per contratto con unità Simulink ereditata. [Architettura verificata](../audit/m11_architecture/Report.md)
 
 Il checkpoint funzionale M11 pubblicato con D-M11-09 è `ee07d1aedc57ef763105a706e14b773556891629`, riferimento dei sorgenti anche dopo l’avanzamento documentale di HEAD. L’avvio di missione conserva l’impostazione predefinita ON verificata nel clone canonico. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)
+
+## AD diretto — 19 dicembre 2026
+
+Ramo incorporato nel globale M11, senza stati AD, solver della pianta ode4 passo 0,1 s. Ingressi: SS_valid e proiezioni solari in gradi, sunN in N, B_M_meas [T] in M, Mag_available e B_N [T] in N. Si seleziona il primo Sun Sensor valido, si ricostruisce il suo versore e si applica il montaggio nominale inverso. Campo misurato e riferimento magnetico normalizzati; montaggio nominale inverso per il campo misurato. Riferimenti ambientali campionati a 10 Hz. Il sottosistema `Attitude_profile_matrix_H` da AD_test conserva nomi, aritmetica, pesi 0,9/0,1 e 13 connessioni, con quattro Inport al posto delle fixture. Il fattore SVD proprio rango due è equivalente alla formula originale. DCM stimata N→B 3×3 double e flag booleano; NaN se l’assoluta è indisponibile. Indipendenza numerica richiesta nei due frame (norma prodotto vettoriale >1e-6). Nessuna propagazione; flag descrive disponibilità e rango, senza un criterio di accuratezza.
+
+Il raggruppamento grafico successivo distingue i due adattatori, `Attitude_profile_matrix_H` e `SVD`. I blocchi e i collegamenti logici preesistenti sono mantenuti, con porte di interfaccia nei nuovi contenitori. Il contratto funzionale è invariato.
+
+La verifica funzionale del 19 dicembre conferma il contratto nominale. Il flag dipende dalle disponibilità e dalle guardie di rango e norma effettivamente implementate; le guardie aggiuntive chiudono AD-FV-01 e AD-FV-03: dominio aperto degli angoli selezionati, misura magnetica strettamente entro fondo scala, DCM candidata finita. AD-FV-02 resta aperto vicino alla degenerazione. Il modello resta congelato.
+
+Il 19 dicembre 2026 i link dei sottosistemi Gyroscope e Magnetometer sono stati rimossi e le relative implementazioni incorporate nel modello globale. Equazioni, parametri, frame e campionamenti conservati; il caller incorpora gli stessi sorgenti di inizializzazione e propagazione e i coefficienti IGRF utilizzati in missione.

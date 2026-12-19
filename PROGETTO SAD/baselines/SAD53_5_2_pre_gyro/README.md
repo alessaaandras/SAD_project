@@ -1,6 +1,6 @@
 # SAD-53 — Spacecraft Attitude Dynamics & Control
 
-**Rev. documentale 6.3 — 16 dicembre 2026 · Checkpoint M11 pubblicato e riallineato.** Checkpoint Sensor Suite M11 pubblicato e verificato con H01–H06, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
+**Rev. documentale 6.10 — 19 dicembre 2026 · candidato funzionale AD autonoma su M11.** Checkpoint Sensor Suite M11 pubblicato e verificato con H01–H06, architettura D-M11-09. Il precedente checkpoint funzionale era la Rev. 5.4 M10.3. Baseline storica pre-gyro Rev. 5.2. Per convenzioni e passaggio di consegne consultare il [documento per il gruppo](docs/SAD53_Team_Handoff_IT.md).
 
 Politecnico di Milano · Gruppo 53 · A.A. 2026–2027 · Consegna ufficiale 7 gennaio 2027.
 
@@ -16,7 +16,7 @@ La pianta accoppia dinamica e cinematica DCM N→B. Gravity Gradient e Magnetic 
 | SRP / drag | SRP commentata con anomalia del braccio rinviata; drag nello script comparativo |
 | Sun Sensors | Cinque Leonardo S3 con misalignment di montaggio attivo nella missione locale. Banco T01–T13 e integrazione G01–G10 verificati. |
 | Gyro / magnetometro | Gyro ASTRIX NS Standard Performance integrato e verificato in M9. PEGASUS-30K verificato al banco in M10.2 e integrato con non regressione in M10.3. |
-| Attitude Determination | Preparazione misure e TRIAD pianificati |
+| Attitude Determination | Profilo H originale e SVD equivalente nel globale. Orbita nominale, autonomia e non regressione PASS. AD-FV-01/03 chiusi nel banco precedente; AD-FV-02 aperto vicino alla degenerazione. |
 | CMG e controllo | Sviluppi futuri per detumble, slew e puntamento su tre assi |
 
 ## Requisiti e scelte
@@ -29,7 +29,7 @@ Sun-pointing `+z_B`, cinque Leonardo S3 e target proposto P95≤0,5° in luce do
 
 La radice applicativa nel clone è `PROGETTO SAD/baselines/SAD53_5_2_pre_gyro/`. Il branch locale `phase-ii/sensor-suite` parte dal commit `cd026633109ae743d3c4e7725c5c79a04ece38df`. Aprire una sessione MATLAB su questa radice. Sul Mac l’alias Finder `SAD-53 — Avvio MATLAB` nella cartella `~/Desktop/MATLAB/` apre direttamente la radice applicativa. Le istruzioni del clone sono in [AGENTS.md](../../../AGENTS.md).
 
-`SAD53_MAIN_SCRIPT.m` prepara orbita, dati ambientali e parametri sensori. Simulink si avvia separatamente. A livello radice di `ProjectSimulink_V1.slx` sono presenti `Enviroment` (nome effettivo), `Governing Equations`, `Kinematics`, `Sun Sensors`, `Gyroscope` e `Magnetometer`. La DCM vera serve alla generazione fisica delle misure. Le uscite includono validità e due angoli locali dei Sun Sensors, velocità e flag gyro, campo magnetico e flag simulati.
+`SAD53_MAIN_SCRIPT.m` prepara orbita, dati ambientali e parametri sensori. Simulink si avvia separatamente. A livello radice di `ProjectSimulink_V1.slx` sono presenti `Enviroment` (nome effettivo), `Governing Equations`, `Kinematics`, `Sun Sensors`, `Gyroscope` e `Magnetometer`. La DCM vera serve alla generazione fisica delle misure. Le uscite includono validità e due angoli locali dei Sun Sensors, velocità e flag gyro, campo magnetico e flag simulati. Il ramo AD in `ProjectSimulink_V1` usa i riferimenti N, il primo Sun Sensor valido e la misura magnetometrica. Il diagramma separa `Sun sensor adapter`, `Magnetometer adapter`, `Attitude_profile_matrix_H` e `SVD`. Registra `A_BN_hat` e `AD_absolute_valid`.
 
 Dalla radice del progetto, con i file dati già presenti:
 
@@ -40,7 +40,7 @@ out = sim(fullfile(projectRoot,'ProjectSimulink_V1.slx'), ...
     'ReturnWorkspaceOutputs','on');
 ```
 
-Per l'analisi dei momenti usare esplicitamente `run(fullfile(projectRoot,'torque_disturbance.m'))`. Lo script contiene `clear; clc; close all`. La copia Windows è conservata in archivio fuori dal path operativo. Usare il solo file `igrf14coeffs.txt` in radice. Il fallback di download dello script resta presente.
+Per l'analisi dei momenti usare esplicitamente `run(fullfile(projectRoot,'torque_disturbance.m'))`. Lo script contiene `clear; clc; close all`. La copia Windows è conservata in archivio fuori dal path operativo. I coefficienti IGRF-14 operativi sono incorporati nel caller; il file originale resta disponibile per le analisi storiche. Il fallback di download dello script resta presente.
 
 `validation/SAD53_SunSensor_Noise_Test.m` avvia il testbench separato. Coverage effettua un calcolo geometrico, FOV e Sampling preparano gli input e richiedono la configurazione diagnostica del banco descritta nei report. Ambiente effettivamente provato MATLAB R2026b Update 1, Simulink 26.2, Mac `maca64`; batch autorizzato fuori sandbox. Nessun `genpath` su archivio/cache o `savepath`.
 
@@ -60,7 +60,7 @@ M8.1 ha verificato i 17 sorgenti e la risoluzione univoca da directory neutra. L
 - [Decision Log](docs/SAD53_Decision_Log.md) — cronologia, decisioni approvate e rinvii.
 - [Local Workspace](SAD53_Local_Workspace.md) — inventario, hash, entry point e trasferimento ChatGPT.
 
-**Punto di ripartenza.** Workspace canonico al checkpoint M11 pubblicato. Il contributo QUEST resta disponibile fuori dalla radice applicativa. La futura integrazione di Attitude Determination resta un incarico dedicato. Il tracciamento del salvataggio originale della fixture magnetometrica resta aperto.
+**Punto di ripartenza.** Candidato AD autonomo su M11, verificato nel perimetro nominale, in PREPARE per il branch operativo. L’originale è visibile in `PROGETTO SAD/Attitude determination/`. Il tracciamento del salvataggio originale della fixture magnetometrica resta aperto.
 
 **Roadmap — SSFR (PLANNED):** dopo l'integrazione dei Sun Sensors, del giroscopio e del magnetometro e dopo una prima implementazione dell'Attitude Determination, prima della validazione finale della determinazione d'assetto. Riesaminare i datasheet; separare accuratezza complessiva, precisione, rumore casuale ed errori sistematici; valutare bias, misalignment, scale factor, quantizzazione, latenza e fenomeni hardware pertinenti; evitare doppi conteggi; propagare gli errori sensoriali sull'assetto e confrontarli con i requisiti di puntamento. Introdurre solo affinamenti fisicamente giustificati e rilevanti per le prestazioni.
 
@@ -91,3 +91,5 @@ Banco e globale applicano il montaggio nominale e il misalignment in due Product
 ## Checkpoint pubblicato M11
 
 Al riallineamento del 16 dicembre 2026 il clone operativo `SAD53_Phase_II` ha raggiunto il checkpoint funzionale M11 con D-M11-09 `ee07d1aedc57ef763105a706e14b773556891629` su `phase-ii/sensor-suite`. Lo SHA identifica la configurazione funzionale verificata. Con la pubblicazione della Rev. documentale 6.3, HEAD del branch avanzerà al commit dei documenti. L’alias MATLAB punta alla radice applicativa canonica. [Commit pubblicato](https://github.com/alessaaandras/SAD_project/commit/ee07d1aedc57ef763105a706e14b773556891629)
+
+**Avvio autonomo:** `ProjectSimulink_V1.slx` e `SAD53_MAIN_SCRIPT.m` costituiscono i due soli file operativi. I sottosistemi Gyroscope e Magnetometer sono incorporati e ispezionabili prima dell’avvio del caller; le librerie e le funzioni originarie restano come archivio. Autonomia e orbita nominale verificate.
