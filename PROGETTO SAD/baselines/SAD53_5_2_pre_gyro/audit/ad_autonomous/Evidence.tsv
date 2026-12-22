@@ -1,0 +1,14 @@
+Tipo	Percorso originale relativo clone	SHA256 originale	Percorso condiviso relativo app	SHA256 condiviso	Trasformazione
+log	.runtime/ad-two-files/run/mission.log	eb15559f818b6a2bf0d8a683e6cfd900fcc3ff56fa9ef4ea251fe6196ec6c72a	audit/ad_autonomous/nominal.log	26e2e17146e4fe90e8926b99dad2776d6a73bc2ae5e67091d3c827b5fd828e35	Prefisso locale sostituito con <CLONE>
+log	.runtime/ad-fv-corrections/bench/bench.log	2a4495078a90826ba43df2e7ed81450cddf4e8536bccf51781f05474361462ab	audit/ad_autonomous/bench_pre_autonomy.log	2a4495078a90826ba43df2e7ed81450cddf4e8536bccf51781f05474361462ab	Prefisso locale sostituito con <CLONE>
+locale	.runtime/ad-two-files/run/C.mat	2b95faa72a23bda6aa96a5a10c0d236f89e61b8f2ce3c1705815e11f720a758d	-	-	Archivio locale, escluso
+locale	.runtime/ad-two-files/run/comparison.mat	1de9a71159623ba841a84c3104692af5a73abcb7493acca9ce4fcffcafd328f1	-	-	Archivio locale, escluso
+locale	.runtime/ad-fv-corrections/mission/C.mat	9fafd7081823c4fe73fc95cd9bd6dc21e8e70dcf30852d7b200a8623903ba0e3	-	-	Archivio locale, escluso
+locale	.runtime/ad-fv-corrections/bench/bench.mat	9785e99c1964e90152546e130aac0529063db9476a445cb8b8c3078ff3fa65a2	-	-	Archivio locale, escluso
+locale	.runtime/ad-two-files/SAD53_AD_AutonomousAcquire.m	f6af7f54c71b23d381356438c63c43b48d84d36f83e074739c964e9e9591499d	-	-	Archivio locale, escluso
+locale	.runtime/ad-two-files/SAD53_AD_FrozenCompare.m	72241f00dbb0d1e8b95a2dfe4a5ca245619699274e908c2e666c439fa5cbaf85	-	-	Archivio locale, escluso
+locale	.runtime/ad-fv-corrections/SAD53_AD_FrozenBench.m	f5c99c9764b3088bd5f06057e20e178d2e378a7bb9e89b86c516d69dfa2c6be0	-	-	Archivio locale, escluso
+locale	.runtime/ad-fv-corrections/backup/SHA256SUMS	b6b318d430de59c41e71743428879ace15d2de1aabe6cef30c2cca224808ab2e	-	-	Archivio locale, escluso
+locale	.runtime/ad-two-files/backup/SHA256SUMS	10cc02a814c7dea0eb0e08353305bd48c4a54c9d4f0167d60fb2df8b644a36c2	-	-	Archivio locale, escluso
+locale	.runtime/m12-simplification/backup/SHA256SUMS	94a9f8adf9664cda93ce08fe902c75a1d6ebea67ce4838b8342809065cb5f44d	-	-	Archivio locale, escluso
+locale	.runtime/ad-intermediate/M12-S-backup/SHA256SUMS-full	aea41a145bc17f6afe2cf0e91596b311b2ccc7faaacf88537b67f74561675246	-	-	Archivio locale, escluso

@@ -1,0 +1,10 @@
+ID	Status	Details
+I01	PASS	Manifest conformi, link canonico, 15 sorgenti univoci, update, compilazione e 11 porte.
+I02	PASS	10 Hz, offset 0; ingressi double 3×1 [T] e 3×3 N→B, verità e misura in M, due flag booleani.
+I03	PASS	B_N identico alla coppia magnetica su 59190 tick; scarto da interp1(BN_ts) 1.355e-20 T.
+I04	PASS	59190 tick; scarti massimo ideale/analogico/misura 1.455e-11 / 2.91e-11 / 7.276e-12 nT; 0 tick fuori range, 0 al rail, 0 in clipping.
+I05	PASS	7 serie magnetometriche del banco identiche in dati, forme e tipi; max Δt 0 s.
+I06	PASS	26/26 serie M8.1 e 7/7 serie M9 identiche; porte solari e gyro verificate.
+I07	PASS	26 seed univoci, configurazioni Sun e gyro identiche, replica globale bit per bit, RNG globale invariato.
+I08	PASS	T01–T10 ripetuti sulla libreria M10.2 effettivamente collegata, SHA-256 conforme.
+I09	PASS	17 blocchi e 20 connessioni radice preesistenti preservati; aggiunti 7 blocchi e 7 connessioni. Hash protetti conformi.

@@ -1,0 +1,11 @@
+ID	Esito	Risultato
+G01	PASS	Quattro compilazioni, 59.190 tick; config M11.6 e 15 componenti identiche. Max |epsilon| 0.0022945786 rad.
+G02	PASS	11/11 contratti, classi, dimensioni e timestamp identici; 3–5 [5 1], boolean/double/double a 10 Hz.
+G03	PASS	26 M8.1, 7 gyro, 7 magnetometro, 11 porte e tutte le nuove serie solari identiche.
+G04	PASS	Pianta, ambiente, Sole vero in B, luce, ingressi orbitali, gyro e magnetometro identici bit per bit.
+G05	PASS	ON: max versore B 0, versore reale 2.22e-16, angoli [2.1316e-14 2.1316e-14] deg; discord. fuori bordo 0, bordo 0.
+G06	PASS	59.190 tick, flag e 10 raw esatti; Δt 0 s, versori 0, angoli 0 deg.
+G07	PASS	31 seed distinti, RNG intatto, replica esatta; 10 x 59190 campioni raw solari identici OFF/ON.
+G08	PASS	Luce 38736, ombra 20454 tick; copertura OFF/ON 100.000000/100.000000%; persi [0 51 0 0 0], acquisiti [0 0 0 0 0]; riacquisizione luce 3924.7 s.
+G09	PASS	SS con dati [2 4], P95 ON/validi combinato [0.0866081 0.1272553] deg. Metriche per unità, validi e comuni.
+G10	PASS	Cinque sole sostituzioni Value nel pacchetto SLX. Diff caller confinato all’init solare e inventario protetto verificato.

@@ -1,0 +1,17 @@
+ProjectSimulink_V1.slx: OK
+SAD53_MAIN_SCRIPT.m: OK
+SUN_SENSORS/SAD53_Sensors_Init.m: OK
+SUN_SENSORS/SAD53_SunSensor_Testbench.slx: OK
+functions/circularStateECI.m: OK
+functions/inertiaMomentsMatrix.m: OK
+functions/m_mag_functions/MagneticField_perturbation.m: OK
+functions/m_mag_functions/SAD53_GMST.m: OK
+functions/m_mag_functions/SAD53_readIGRF14.m: OK
+functions/nodalRateJ2.m: OK
+functions/twoBodyJ2.m: OK
+igrf14coeffs.txt: OK
+torque_disturbance.m: OK
+validation/SAD53_SunSensor_Coverage_leonardo.m: OK
+validation/SAD53_SunSensor_FOV_Test.m: OK
+validation/SAD53_SunSensor_Noise_Test.m: OK
+validation/SAD53_SunSensor_Sampling_Test.m: OK

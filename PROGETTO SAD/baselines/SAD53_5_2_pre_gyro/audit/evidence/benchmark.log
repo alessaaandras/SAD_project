@@ -1,0 +1,17 @@
+M 980.000000000 rp 1.41458569483 CM [5.09796286818e-18;2.1128223887e-17;-0.015306122449] J [482.250192297 -8.86978120944e-16 -1.87905723231e-16;2.495438776e-15 482.250192297 -5.1762396877e-15;-2.29759967276e-15 1.68612506452e-15 442.732484935] residual 4.99e-13
+TQ time samples 2401 11837.6903054; caller vs TQ r 6.75e-12 km; vz0 -7.4320621 km/s
+energy drift abs 2.73e-11 km2/s2, hz drift 3.64e-09 km2/s
+first return descending node 5914.563518448 s, vs T 5918.845152708 s
+independent gradient/ode45: position 1.58e-06 km velocity 1.7e-09 km/s
+coeff max errors 0 0
+IGRF 21 positions independent Cartesian potential gradient max discrepancy 1.8069034e-05 nT, B range 21.858772 44.298547 uT
+GG nominal component difference 3.93e-19 Nm; GG principal 3.39e-15, z max 1.44e-19
+Eclipse sample fraction 0.345273; range of orbit altitude [km] [686.84889 694]
+Nominal 1 peak 6.6998128e-05 RMS 5.23742859e-05 P95 6.67743355e-05
+Nominal 2 peak 0.000140427472 RMS 0.000102850959 P95 0.000136942078
+Nominal 3 peak 1.83670992e-40 RMS 1.17285932e-41 P95 0
+Nominal 4 peak 8.07092501e-07 RMS 6.08856454e-07 P95 7.98424013e-07
+SRP face +x N [-1.1212056e-05;0;0] Nm [0;-1.7161311e-07;-2.3689084e-22] back Nm [0;0;0]
+Grid 1.00 deg SRP 1.37049404e-06 drag 8.10773113e-07
+Grid 0.50 deg SRP 1.370584507e-06 drag 8.108166685e-07
+Grid 0.25 deg SRP 1.370596189e-06 drag 8.108276709e-07

@@ -1,0 +1,24 @@
+Case	ExpectedValid	ActualValid	FiniteDCM	AllNaN	SVD_Fro	Truth_Fro	Orth_Fro	DetError
+Original_rotation	1	1	1	0	5.9894274e-18	1.6127027e-17	0	0
+Nontrivial_rotation	1	1	1	0	2.1333911e-15	1.5700925e-16	2.3734669e-16	0
+Second_sensor	1	1	1	0	9.7668475e-16	1.5265567e-16	2.3956776e-16	0
+Priority_first_valid	1	1	1	0	2.1333911e-15	1.5700925e-16	2.3734669e-16	0
+Perturbed_measurement	1	1	1	0	7.0994075e-16	0.034601949	2.5832823e-16	2.220446e-16
+No_valid_sun	0	0	0	1	NaN	NaN	NaN	NaN
+Mag_unavailable	0	0	0	1	NaN	NaN	NaN	NaN
+Zero_measured_field	0	0	0	1	NaN	NaN	NaN	NaN
+Zero_field_reference	0	0	0	1	NaN	NaN	NaN	NaN
+Parallel_both	0	0	0	1	NaN	NaN	NaN	NaN
+Antiparallel_both	0	0	0	1	NaN	NaN	NaN	NaN
+Parallel_body_only	0	0	0	1	NaN	NaN	NaN	NaN
+Parallel_reference_only	0	0	0	1	NaN	NaN	NaN	NaN
+Near_degenerate_below_guard	0	0	0	1	NaN	NaN	NaN	NaN
+Near_degenerate_above_guard	1	1	1	0	5.9286136e-05	2.1425167e-11	1.3377188e-12	1.110223e-16
+NaN_angle_with_valid_flag	0	0	0	1	NaN	NaN	NaN	NaN
+NaN_mag_with_available_flag	0	0	0	1	NaN	NaN	NaN	NaN
+Infinite_sun_reference	0	0	0	1	NaN	NaN	NaN	NaN
+Optical_90deg_with_valid_flag	0	0	0	1	NaN	NaN	NaN	NaN
+Mag_at_range_with_available_flag	0	0	0	1	NaN	NaN	NaN	NaN
+Recovery	1	1	1	0	2.1333911e-15	1.5700925e-16	2.3734669e-16	0
+[Warning: Undefined function 'matlab.system.ui.DynDialogManager.onSystemDeleted'
+for input arguments of type 'double'.] 

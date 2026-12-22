@@ -1,0 +1,490 @@
+MATLAB 26.2.0.3433840 (R2026b) Update 1 maca64
+SIMULINK license test 1
+Aerospace Blockset 26.2
+Aerospace Toolbox 26.2
+Control System Toolbox 26.2
+MATLAB 26.2
+MATLAB Copilot 26.2
+Navigation Toolbox 26.2
+Optimization Toolbox 26.2
+Parallel Computing Toolbox 26.2
+Sensor Fusion and Tracking Toolbox 26.2
+Signal Processing Toolbox 26.2
+Simulink 26.2
+Simulink Control Design 26.2
+Simulink Copilot 26.2
+Stateflow 26.2
+Statistics and Machine Learning Toolbox 26.2
+Symbolic Math Toolbox 26.2
+System Identification Toolbox 26.2
+
+=== PATH original cwd ===
+cwd <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work
+SAD53_MAIN_SCRIPT -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/SAD53_MAIN_SCRIPT.m
+ProjectSimulink_V1 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/ProjectSimulink_V1.slx
+torque_disturbance -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/torque_disturbance.m
+circularStateECI -> 
+inertiaMomentsMatrix -> 
+nodalRateJ2 -> 
+twoBodyJ2 -> 
+MagneticField_perturbation -> 
+SAD53_GMST -> 
+SAD53_readIGRF14 -> 
+SAD53_Sensors_Init -> 
+SAD53_SunSensor_Testbench -> 
+SAD53_SunSensor_Coverage_leonardo -> 
+SAD53_SunSensor_FOV_Test -> 
+SAD53_SunSensor_Sampling_Test -> 
+SAD53_SunSensor_Noise_Test -> 
+igrf14coeffs.txt -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/igrf14coeffs.txt
+COMPLETED PATH original cwd
+
+=== MODEL cold ===
+ERROR [MATLAB:MException:MultipleErrors] Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+Error due to multiple causes.
+
+Error in svr_run>check (line 75)
+    action();
+    ^^^^^^^^^
+Error in svr_run (line 17)
+check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Caused by:
+    Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+    Invalid setting in 'ProjectSimulink_V1/Enviroment/From Workspace' for parameter
+    'VariableName'.
+    
+    Error in svr_run>check (line 75)
+        action();
+        ^^^^^^^^^
+    Error in svr_run (line 17)
+    check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+        Error evaluating parameter 'VariableName' in
+        'ProjectSimulink_V1/Enviroment/From Workspace'
+        
+        Error in svr_run>check (line 75)
+            action();
+            ^^^^^^^^^
+        Error in svr_run (line 17)
+        check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+            Unrecognized function or variable 'rN_ts'.
+            
+            Error in svr_run>check (line 75)
+                action();
+                ^^^^^^^^^
+            Error in svr_run (line 17)
+            check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+                Variable 'rN_ts' has been deleted from base workspace.
+                
+                Error in svr_run>check (line 75)
+                    action();
+                    ^^^^^^^^^
+                Error in svr_run (line 17)
+                check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                Suggested Actions:
+                    • Load data from a file into the base workspace. - Fix
+                    • Create a new variable. - Fix
+    Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+    Invalid setting in 'ProjectSimulink_V1/Governing Equations/Constant' for
+    parameter 'Value'.
+    
+    Error in svr_run>check (line 75)
+        action();
+        ^^^^^^^^^
+    Error in svr_run (line 17)
+    check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+        Error evaluating parameter 'Value' in 'ProjectSimulink_V1/Governing
+        Equations/Constant'
+        
+        Error in svr_run>check (line 75)
+            action();
+            ^^^^^^^^^
+        Error in svr_run (line 17)
+        check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+            Unrecognized function or variable 'I'.
+            
+            Error in svr_run>check (line 75)
+                action();
+                ^^^^^^^^^
+            Error in svr_run (line 17)
+            check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+                Variable 'I' has been deleted from base workspace.
+                
+                Error in svr_run>check (line 75)
+                    action();
+                    ^^^^^^^^^
+                Error in svr_run (line 17)
+                check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                Suggested Actions:
+                    • Load data from a file into the base workspace. - Fix
+                    • Create a new variable. - Fix
+    Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+    Invalid setting in 'ProjectSimulink_V1/Kinematics/Constant' for parameter
+    'Value'.
+    
+    Error in svr_run>check (line 75)
+        action();
+        ^^^^^^^^^
+    Error in svr_run (line 17)
+    check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+        Error evaluating parameter 'Value' in 'ProjectSimulink_V1/Kinematics/Constant'
+        
+        Error in svr_run>check (line 75)
+            action();
+            ^^^^^^^^^
+        Error in svr_run (line 17)
+        check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+            Unrecognized function or variable 'A0'.
+            
+            Error in svr_run>check (line 75)
+                action();
+                ^^^^^^^^^
+            Error in svr_run (line 17)
+            check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                Error using svr_run>@()evalin('base',"sim('ProjectSimulink_V1')") (line 17)
+                Variable 'A0' has been deleted from base workspace.
+                
+                Error in svr_run>check (line 75)
+                    action();
+                    ^^^^^^^^^
+                Error in svr_run (line 17)
+                check('MODEL cold',@() evalin('base',"sim('ProjectSimulink_V1')"));
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                Suggested Actions:
+                    • Load data from a file into the base workspace. - Fix
+                    • Create a new variable. - Fix
+
+=== CALLER standalone ===
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+ERROR [MATLAB:UndefinedFunction] Undefined function 'SAD53_readIGRF14' for input arguments of type 'char'.
+
+Error in SAD53_MAIN_SCRIPT (line 117)
+    SAD53_readIGRF14(igrfFile,yearDecimal);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>@()evalin('base','SAD53_MAIN_SCRIPT') (line 18)
+check('CALLER standalone',@() evalin('base','SAD53_MAIN_SCRIPT'));
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>check (line 75)
+    action();
+    ^^^^^^^^
+Error in svr_run (line 18)
+check('CALLER standalone',@() evalin('base','SAD53_MAIN_SCRIPT'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+=== PATH after caller ===
+cwd <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work
+SAD53_MAIN_SCRIPT -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/SAD53_MAIN_SCRIPT.m
+ProjectSimulink_V1 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/ProjectSimulink_V1.slx
+torque_disturbance -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/torque_disturbance.m | <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/torque_disturbance.m
+circularStateECI -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/circularStateECI.m
+inertiaMomentsMatrix -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/inertiaMomentsMatrix.m
+nodalRateJ2 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/nodalRateJ2.m
+twoBodyJ2 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/twoBodyJ2.m
+MagneticField_perturbation -> 
+SAD53_GMST -> 
+SAD53_readIGRF14 -> 
+SAD53_Sensors_Init -> 
+SAD53_SunSensor_Testbench -> 
+SAD53_SunSensor_Coverage_leonardo -> 
+SAD53_SunSensor_FOV_Test -> 
+SAD53_SunSensor_Sampling_Test -> 
+SAD53_SunSensor_Noise_Test -> 
+igrf14coeffs.txt -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/igrf14coeffs.txt | <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/igrf14coeffs.txt
+COMPLETED PATH after caller
+
+=== TORQUE standalone ===
+[Warning: Name is nonexistent or not a directory:
+<HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions\] 
+[> In path (line 89)
+In addpath (line 70)
+In torque_disturbance (line 5)
+In svr_run>@()evalin('base','torque_disturbance') (line 22)
+In svr_run>check (line 75)
+In svr_run (line 22)] 
+ERROR [MATLAB:fzero:InvalidFunctionSupplied] Error using fzero>localFirstFcnEvalError (line 699)
+FZERO cannot continue because supplied function_handle ==>
+@(iDeg)rateFunction(iDeg)-rateSSO failed with the error below.
+
+ Undefined function 'nodalRateJ2' for input arguments of type 'struct'.
+
+Error in fzero (line 156)
+        localFirstFcnEvalError(FunFcn,FunFcnIn,ME);
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in torque_disturbance (line 41)
+iDeg = fzero(@(iDeg) rateFunction(iDeg)-rateSSO, ...
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>@()evalin('base','torque_disturbance') (line 22)
+check('TORQUE standalone',@() evalin('base','torque_disturbance'));
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>check (line 75)
+    action();
+    ^^^^^^^^
+Error in svr_run (line 22)
+check('TORQUE standalone',@() evalin('base','torque_disturbance'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+=== COVERAGE standalone ===
+ERROR [MATLAB:UndefinedFunction] Unrecognized function or variable 'SAD53_Sensors_Init'.
+
+Error in SAD53_SunSensor_Coverage_leonardo (line 4)
+SAD53_Sensors_Init;
+^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>@()evalin('base',"run(fullfile('validation','SAD53_SunSensor_Coverage_leonardo.m'))") (line 24)
+check('COVERAGE standalone',@() evalin('base',"run(fullfile('validation','SAD53_SunSensor_Coverage_leonardo.m'))"));
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>check (line 75)
+    action();
+    ^^^^^^^^
+Error in svr_run (line 24)
+check('COVERAGE standalone',@() evalin('base',"run(fullfile('validation','SAD53_SunSensor_Coverage_leonardo.m'))"));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+=== FOV standalone ===
+ERROR [MATLAB:UndefinedFunction] Unrecognized function or variable 'SAD53_Sensors_Init'.
+
+Error in SAD53_SunSensor_FOV_Test (line 4)
+SAD53_Sensors_Init;
+^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>@()evalin('base',"run(fullfile('validation','SAD53_SunSensor_FOV_Test.m'))") (line 25)
+check('FOV standalone',@() evalin('base',"run(fullfile('validation','SAD53_SunSensor_FOV_Test.m'))"));
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>check (line 75)
+    action();
+    ^^^^^^^^
+Error in svr_run (line 25)
+check('FOV standalone',@() evalin('base',"run(fullfile('validation','SAD53_SunSensor_FOV_Test.m'))"));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+=== SAMPLING standalone ===
+ERROR [MATLAB:UndefinedFunction] Unrecognized function or variable 'SAD53_Sensors_Init'.
+
+Error in SAD53_SunSensor_Sampling_Test (line 3)
+SAD53_Sensors_Init;
+^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>@()evalin('base',"run(fullfile('validation','SAD53_SunSensor_Sampling_Test.m'))") (line 26)
+check('SAMPLING standalone',@() evalin('base',"run(fullfile('validation','SAD53_SunSensor_Sampling_Test.m'))"));
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>check (line 75)
+    action();
+    ^^^^^^^^
+Error in svr_run (line 26)
+check('SAMPLING standalone',@() evalin('base',"run(fullfile('validation','SAD53_SunSensor_Sampling_Test.m'))"));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+=== NOISE standalone ===
+ERROR [MATLAB:UndefinedFunction] Unrecognized function or variable 'SAD53_Sensors_Init'.
+
+Error in SAD53_SunSensor_Noise_Test (line 3)
+SAD53_Sensors_Init;
+^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>@()evalin('base',"run(fullfile('validation','SAD53_SunSensor_Noise_Test.m'))") (line 27)
+check('NOISE standalone',@() evalin('base',"run(fullfile('validation','SAD53_SunSensor_Noise_Test.m'))"));
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in svr_run>check (line 75)
+    action();
+    ^^^^^^^^
+Error in svr_run (line 27)
+check('NOISE standalone',@() evalin('base',"run(fullfile('validation','SAD53_SunSensor_Noise_Test.m'))"));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+=== CALLER diagnostic ===
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+COMPLETED CALLER diagnostic
+cwd <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work
+SAD53_MAIN_SCRIPT -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/SAD53_MAIN_SCRIPT.m
+ProjectSimulink_V1 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/ProjectSimulink_V1.slx
+torque_disturbance -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/torque_disturbance.m | <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/torque_disturbance.m
+circularStateECI -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/circularStateECI.m
+inertiaMomentsMatrix -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/inertiaMomentsMatrix.m
+nodalRateJ2 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/nodalRateJ2.m
+twoBodyJ2 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/twoBodyJ2.m
+MagneticField_perturbation -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/m_mag_functions/MagneticField_perturbation.m
+SAD53_GMST -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/m_mag_functions/SAD53_GMST.m
+SAD53_readIGRF14 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/m_mag_functions/SAD53_readIGRF14.m
+SAD53_Sensors_Init -> 
+SAD53_SunSensor_Testbench -> 
+SAD53_SunSensor_Coverage_leonardo -> 
+SAD53_SunSensor_FOV_Test -> 
+SAD53_SunSensor_Sampling_Test -> 
+SAD53_SunSensor_Noise_Test -> 
+igrf14coeffs.txt -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/igrf14coeffs.txt | <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions/igrf14coeffs.txt
+
+=== TORQUE diagnostic ===
+[Warning: Name is nonexistent or not a directory:
+<HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/functions\] 
+[> In path (line 89)
+In addpath (line 70)
+In torque_disturbance (line 5)
+In svr_run>@()evalin('base','torque_disturbance') (line 37)
+In svr_run>check (line 75)
+In svr_run (line 37)] 
+
+--- GRAVITY GRADIENT ---
+Nominal peak: 6.699813e-05 Nm
+Nominal RMS:  5.237429e-05 Nm
+Worst case:   6.700186e-05 Nm
+
+--- SRP WORST CASE ---
+Worst-case torque: 1.370494e-06 Nm
+Theta worst case: 43.00 deg
+Phi worst case: 90.00 deg
+Torque vector in Body frame [Nm]:
+   1.0e-05 *
+
+   -0.1370
+   -0.0000
+   -0.0000
+
+
+--- AERODYNAMIC DRAG - WORST CASE ---
+Reference density at 694 km: 2.984810e-14 kg/m^3
+Maximum relative velocity: 7604.303 m/s
+Maximum dynamic pressure: 9.194717e-07 N/m^2
+
+Worst-case torque: 8.107731e-07 Nm
+Density x10 scenario: 8.107731e-06 Nm
+
+Worst-case orientation:
+Theta = 137.00 deg
+Phi   = 270.00 deg
+Torque vector in body frame [Nm]:
+   1.0e-06 *
+
+    0.8108
+    0.0000
+   -0.0000
+
+
+--- MAGNETIC TORQUE ---
+Maximum B: 4.597028e-05 T
+Residual dipole: 3.4300 A*m^2
+Worst-case torque: 1.576781e-04 Nm
+Time of max B: 117.47 min
+COMPLETED TORQUE diagnostic
+cwd <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work
+SAD53_MAIN_SCRIPT -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/SAD53_MAIN_SCRIPT.m
+ProjectSimulink_V1 -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/ProjectSimulink_V1.slx
+torque_disturbance -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/torque_disturbance.m
+circularStateECI -> 
+inertiaMomentsMatrix -> 
+nodalRateJ2 -> 
+twoBodyJ2 -> 
+MagneticField_perturbation -> 
+SAD53_GMST -> 
+SAD53_readIGRF14 -> 
+SAD53_Sensors_Init -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/SUN_SENSORS/SAD53_Sensors_Init.m
+SAD53_SunSensor_Testbench -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/SUN_SENSORS/SAD53_SunSensor_Testbench.slx
+SAD53_SunSensor_Coverage_leonardo -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/validation/SAD53_SunSensor_Coverage_leonardo.m
+SAD53_SunSensor_FOV_Test -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/validation/SAD53_SunSensor_FOV_Test.m
+SAD53_SunSensor_Sampling_Test -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/validation/SAD53_SunSensor_Sampling_Test.m
+SAD53_SunSensor_Noise_Test -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/validation/SAD53_SunSensor_Noise_Test.m
+igrf14coeffs.txt -> <HOME>/Desktop/MATLAB/PROGETTO SAD/audit/work/igrf14coeffs.txt
+
+=== COVERAGE diagnostic ===
+All 5 Sun Sensor reference frames initialized
+
+LEONARDO S3 - GEOMETRIC COVERAGE
+Coverage: 100.00000 %
+Uncovered directions: 0 / 50000
+
+PANEL OBSTRUCTION TEST
+Coverage before: 100.00000 %
+Coverage after:  100.00000 %
+Directions lost: 0 / 50000
+Sensor 1: 0 rays obstructed
+Sensor 2: 0 rays obstructed
+Sensor 3: 0 rays obstructed
+Sensor 4: 0 rays obstructed
+Sensor 5: 0 rays obstructed
+COMPLETED COVERAGE diagnostic
+Coverage multiplicity: 0 26106 22938 956 0 0 
+
+=== NOISE original testbench ===
+All 5 Sun Sensor reference frames initialized
+
+SUN SENSOR NOISE VALIDATION
+Mean error X: -0.000082 deg
+Mean error Y: 0.000035 deg
+Standard deviation X: 0.010076 deg
+Standard deviation Y: 0.009946 deg
+Variance X: 0.00010153 deg^2
+Variance Y: 0.00009892 deg^2
+X-Y correlation: 0.062310
+
+ECLIPSE VALIDATION
+Maximum X output: 0.000000 deg
+Maximum Y output: 0.000000 deg
+Eclipse validation passed
+COMPLETED NOISE original testbench
+Noise count 1005 eclipse count 16 dt err 8.52e-15
+
+=== FOV diagnostic ===
+All 5 Sun Sensor reference frames initialized
+    tk        Var2       Var3    vx
+    ___    __________    ____    __
+
+    0.5    3.1806e-15      0     1 
+    1.5            63     63     1 
+    2.5             0      0     0 
+    3.5             0      0     0 
+    4.5           -30     20     1 
+
+FOV max angle error 1.42109e-14 and flag mismatches 0
+COMPLETED FOV diagnostic
+
+=== SAMPLING diagnostic ===
+All 5 Sun Sensor reference frames initialized
+Sampling dt err 3.61e-16, flag at 2.45 = 1, first invalid 2.50, max off 0
+Hold X mismatch 0; max lit residual X/Y 0.0236 0.0187 deg
+COMPLETED SAMPLING diagnostic

@@ -1,0 +1,60 @@
+C | 26.2.0.3433840 (R2026b) Update 1 | Simulink 26.2 | MACA64 | 19-Dec-2026 18:01:19
+Path SAD53_MAIN_SCRIPT <CLONE>/.runtime/ad-two-files/candidate/SAD53_MAIN_SCRIPT.m
+Path ProjectSimulink_V1 <CLONE>/.runtime/ad-two-files/candidate/ProjectSimulink_V1.slx
+Autonomy before caller: Gyroscope has 32 internal blocks
+Autonomy before caller: Magnetometer has 30 internal blocks
+Autonomy before caller: Attitude Determination has 13 internal blocks
+Initial Sun direction in body frame:
+     0
+     0
+     1
+
+
+--- ORBIT ---
+Altitude: 694.0 km
+RAAN: 157.500 deg
+Analytical inclination: 98.163524 deg
+Numerical inclination: 98.127573 deg
+Orbital period: 5918.845 s
+
+--- SSO VALIDATION ---
+Required rate: 0.985647 deg/day
+Numerical rate: 0.985646 deg/day
+Difference: -1.462e-06 deg/day
+All 5 Sun Sensor reference frames initialized
+Update e compilazione completati. 11 porte.
+Porta 01 sunN, label dataset []
+Porta 02 sunVisible, label dataset []
+Porta 03 SS_valid, label dataset [SS_valid]
+Porta 04 SS_alpha_x, label dataset [SS_alpha_x]
+Porta 05 SS_alpha_y, label dataset [SS_alpha_y]
+Porta 06 omega_S_meas, label dataset [omega_S_meas]
+Porta 07 Gyro_inRange, label dataset [Gyro_inRange]
+Porta 08 Gyro_available, label dataset [Gyro_available]
+Porta 09 B_M_meas, label dataset [B_M_meas]
+Porta 10 Mag_inRangeTruth, label dataset [Mag_inRangeTruth]
+Porta 11 Mag_available, label dataset [Mag_available]
+C completato in 22.36 s | 19-Dec-2026 18:01:40 | 59190 tick | validi [0 16140 0 38736 0] | RNG 1/1
+PREVIOUS_AD_EXACT DCM 1 FLAG 1 TIMES 1
+M11 P exact 1
+M11 M exact 1
+M11 S exact 1
+M11 gyro exact 1
+M11 gyroTime exact 1
+M11 solar exact 1
+M11 ports exact 1
+M11 root exact 1
+M11 mission exact 1
+M11 dt exact 1
+M11 tf exact 1
+M11 rngInit exact 1
+M11 rngEnd exact 1
+TICKS 59190 VALID 38736 INVALID 20454 AVAILABLE_PCT 65.443487075520 LIGHT 38736 DARK 20454 LIGHT_VALID 38736 DARK_VALID 0
+VALID_MISMATCH 0 INVALID_NAN 20454 INVALID 20454 FINITE_VALID 38736
+SVD_FRO_MAX 3.78580496807e-15 P95 1.16719950543e-15 ORTH_MAX 1.66361071092e-15 DET_MAX_ERR 1.33226762955e-15 DET_MIN 1 DET_MAX 1
+ATTITUDE_DEG P50 0.165528595814 P95 0.981633064427 MAX 2.15664727409
+SUN_ESTIMATE_DEG P50 0.0863670268766 P95 0.114368266119 MAX 0.147193563544
+TRUE_SUN_TO_PLUS_Z_DEG_VALID P95 57.0502502886
+FRAME_SUN_MAX 0 FRAME_MAG_MAX_T 1.55263703877e-20 SUN_REF_UNIT_ERR 1.11022302463e-16 MIN_VALID_GEOMETRY 0.283683914844
+M11 EXACT 13/13, mag availability 59190, mag truth in range 59190, chosen counts [0 16140 0 22596 0]
+INVALID_INTERVAL 18794 39247 1879.3 3924.6 20454 ticks, dark 20454
