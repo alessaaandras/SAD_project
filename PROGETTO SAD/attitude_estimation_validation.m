@@ -1,21 +1,20 @@
-%% ATTITUDE ESTIMATION VALIDATION
-
 % Extract simulation data
 A_est  = out.A_est_ts.Data;
-A_true = out.A_true_ts.Data;
+A_true = out.A;
 
 time = out.A_est_ts.Time(:);
 
 AE_valid = out.AE_valid_ts.Data(:) == 1;
-AD_valid = out.AD_valid_ts.Data(:) == 1;
+AD_valid = out.AD_absolute_valid(:) == 1;
 
 N = length(time);
 
 %% Check time alignment
 
-assert(all(abs(time - out.A_true_ts.Time(:)) < 1e-8))
-assert(all(abs(time - out.AE_valid_ts.Time(:)) < 1e-8))
-assert(all(abs(time - out.AD_valid_ts.Time(:)) < 1e-8))
+assert(numel(out.tout) == N && all(abs(time - out.tout(:)) < 1e-8))
+assert(numel(out.AE_valid_ts.Time) == N && all(abs(time - out.AE_valid_ts.Time(:)) < 1e-8))
+assert(isequal(size(A_true), [3 3 N]))
+assert(numel(AD_valid) == N)
 
 %% Initialize variables
 
