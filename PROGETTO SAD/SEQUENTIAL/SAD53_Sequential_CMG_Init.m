@@ -21,7 +21,7 @@ function cfg = SAD53_Sequential_CMG_Init(options)
 %   - Frame: Body frame B, DCM N -> B; SI units throughout.
 
 arguments
-    options.Disturbances (1,1) double {mustBeMember(options.Disturbances, [0, 1])} = 0
+    options.Disturbances (1,1) double {mustBeMember(options.Disturbances, [0, 1])} = 1
     options.TimeStep (1,1) double {mustBePositive, mustBeFinite} = 0.1
     options.Duration double = []
     options.PushToBase (1,1) logical = true
